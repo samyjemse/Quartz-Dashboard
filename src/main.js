@@ -449,9 +449,13 @@ const renderVisitorsPivot = (pages) => {
   )
 }
 
+// qds-select has no value until it upgrades, which happens after a deep link loads a panel.
+const DEFAULT_PERIOD_COUNT = 6
+const getPeriodCount = () => Number(document.querySelector('#period-select').value) || DEFAULT_PERIOD_COUNT
+
 const loadGa4Report = async (reportType) => {
   const status = document.querySelector(`#${reportType}-import-status`)
-  const periodCount = Number(document.querySelector('#period-select').value)
+  const periodCount = getPeriodCount()
   status.dataset.state = 'loading'
   status.textContent = 'Loading report from Google Analytics…'
 
@@ -553,7 +557,7 @@ const loadJfrogDownloads = async () => {
     document.querySelector('#period-change').textContent = '—'
     document.querySelector('#period-change-caption').textContent = 'No historical snapshot available'
     document.querySelector('#selected-period').textContent =
-      `GA4: ${document.querySelector('#period-select').value} months · JFrog: cumulative`
+      `GA4: ${getPeriodCount()} months · JFrog: cumulative`
     document.querySelector('#package-empty').hidden = snapshot.items.length > 0
     document.querySelector('#package-table-wrap').hidden = snapshot.items.length === 0
     renderTable(snapshot)
@@ -929,7 +933,7 @@ const loadGithubActions = async () => {
   const status = document.querySelector('#github-actions-status')
   const emptyState = document.querySelector('#github-actions-empty')
   const tableWrap = document.querySelector('#github-actions-table-wrap')
-  const periodCount = Number(document.querySelector('#period-select').value)
+  const periodCount = getPeriodCount()
   status.dataset.state = 'loading'
   status.textContent = 'Loading GitHub Actions and Chromatic runs…'
 
