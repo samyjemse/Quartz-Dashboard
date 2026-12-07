@@ -10,7 +10,8 @@
     "dev:api": "node server/index.js",
     "dev:web": "vite --host 127.0.0.1",
     "build": "vite build",
-    "test": "node --test"
+    "test": "node --test",
+    "publish:data": "node scripts/publish-snapshot.js"
   },
   "dependencies": {
     "@quartzds/core-next": "npm:@quartzds/core@1.1.0-beta.1",

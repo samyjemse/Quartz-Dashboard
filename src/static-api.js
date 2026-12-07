@@ -3,6 +3,8 @@
 // SPDX-License-Identifier: Apache-2.0
 
 // API requests captured by scripts/snapshot-api.js for the static GitHub Pages build.
+export const SCORECARD_REQUEST = '/api/scorecard'
+
 export const SNAPSHOT_REQUESTS = [
   '/api/sources',
   '/api/github/releases',

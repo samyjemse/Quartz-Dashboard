@@ -68,13 +68,37 @@ the `gh-pages` branch:
 
 The site has no live API. During the build, `scripts/snapshot-api.js` starts the
 server, captures every endpoint the UI reads and writes the JSON next to the
-assets. `VITE_STATIC_API=true` makes the UI read those files. An endpoint that
-fails during capture shows an error in its panel.
+assets. `VITE_STATIC_API=true` makes the UI read those files. The workflow first
+restores the files already on `gh-pages`, so an endpoint that fails keeps its
+last published data. `api/snapshot.json` records when each endpoint was captured.
+
+GitHub Actions cannot reach JFrog, Jira or GA4 (company network and local Google
+credentials). Publish them from a machine on the network:
+
+```sh
+corepack yarn publish:data
+```
+
+The command captures every endpoint and pushes `api/` to `gh-pages`. A Windows
+scheduled task, `Quartz Dashboard - publish data`, runs it every day at 08:00
+while the PC is on and writes its output to
+`%LOCALAPPDATA%\Quartz-Dashboard\publish-data.log`.
+
+To publish a survey export, pass the CSV or XLSX file:
+
+```sh
+corepack yarn publish:data --survey "path/to/survey.csv"
+```
+
+Only the aggregated scores leave the machine, never the raw responses. The site
+shows the published survey until someone publishes a newer one. A survey that a
+visitor imports in their browser replaces it for that visitor only, as long as
+it is newer.
 
 The workflow reads tokens from repository secrets (`QUARTZ_PACKAGES_TOKEN`,
-`DASHBOARD_GITHUB_TOKEN`, `JFROG_ACCESS_TOKEN`, `JSM_API_TOKEN`,
-`FIGMA_ACCESS_TOKEN`, `GOOGLE_CREDENTIALS_JSON`) and the rest of the
-configuration from repository variables. Everyone can read the published
+`DASHBOARD_GITHUB_TOKEN`, `DASHBOARD_PROJECT_TOKEN`, `JFROG_ACCESS_TOKEN`,
+`JSM_API_TOKEN`, `FIGMA_ACCESS_TOKEN`, `GOOGLE_CREDENTIALS_JSON`) and the rest
+of the configuration from repository variables. Everyone can read the published
 snapshot.
 
 ## Structure

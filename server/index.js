@@ -74,7 +74,7 @@ const server = createServer((request, response) => {
     void getGithubProjectItems({
       owner: process.env.GITHUB_PROJECT_OWNER,
       projectNumber: Number(process.env.GITHUB_PROJECT_NUMBER),
-      token: process.env.GITHUB_TOKEN,
+      token: process.env.GITHUB_PROJECT_TOKEN || process.env.GITHUB_TOKEN,
       apiUrl: process.env.GITHUB_API_URL,
     }).then(
       (data) => sendJson(response, 200, data),

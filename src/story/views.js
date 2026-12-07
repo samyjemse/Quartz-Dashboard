@@ -656,9 +656,12 @@ const importScorecardFile = async (event) => {
   try {
     setStatus('#scorecard-story-status', 'loading', `Reading ${file.name}…`)
     const isCsv = file.type === 'text/csv' || /\.csv$/i.test(file.name)
-    const report = isCsv
-      ? parseScorecardCsv(decodeCsv(await file.arrayBuffer()))
-      : await parseScorecardWorkbook(await file.arrayBuffer())
+    const report = {
+      ...(isCsv
+        ? parseScorecardCsv(decodeCsv(await file.arrayBuffer()))
+        : await parseScorecardWorkbook(await file.arrayBuffer())),
+      importedAt: new Date().toISOString(),
+    }
     setScorecardReport(report)
     const reasons = report.exclusionReasons ?? []
     const excludedCount = reasons.reduce((total, { count }) => total + count, 0)
@@ -1095,6 +1098,8 @@ const viewLoaders = {
   '#view-experience': loadExperienceView,
   '#view-scorecard': async () => renderScorecardStory(),
 }
+
+export const getScorecardReport = () => scorecardReport
 
 export const setScorecardReport = (report) => {
   scorecardReport = report

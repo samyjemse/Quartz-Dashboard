@@ -15,3 +15,12 @@ export const fingerprintData = (headers, rows) => {
 }
 
 export const fingerprintFile = (buffer) => digest(buffer)
+
+const scorecardDate = (report) => report?.importedAt ?? report?.publishedAt ?? ''
+
+// The published survey stays visible until someone imports or publishes a newer one.
+export const pickLatestScorecard = (stored, published) => {
+  if (!published) return stored ?? null
+  if (!stored) return published
+  return scorecardDate(stored) >= scorecardDate(published) ? stored : published
+}
