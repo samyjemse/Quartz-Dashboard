@@ -62,8 +62,10 @@ yarn test
 yarn build
 ```
 
-The build is generated in `dist/`. Deploy the frontend together with the API,
-or configure your host to forward `/api` requests to the server.
+The build is generated in `dist/`. The published site at
+https://samyjemse.github.io/Quartz-Dashboard/ needs no server: it reads the JSON
+snapshots described below. To host the live version elsewhere, deploy the
+frontend together with the API or forward `/api` requests to the server.
 
 ## Publish on GitHub Pages
 
