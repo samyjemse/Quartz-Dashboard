@@ -6,6 +6,12 @@ SPDX-License-Identifier: Apache-2.0
 
 # Quartz Dashboard
 
+**Open the dashboard: https://samyjemse.github.io/Quartz-Dashboard/**
+
+The site stays online and needs no local install. Each pull request publishes a
+preview at `https://samyjemse.github.io/Quartz-Dashboard/pr-preview/pr-<number>/`.
+See [Publish on GitHub Pages](#publish-on-github-pages) for how the data gets refreshed.
+
 ## Quartz Intelligence
 
 The repository also contains an experimental, offline Python analysis engine and
@@ -41,7 +47,9 @@ authorization for `quartzds`. Set the variable locally before installing;
 never store its value in the repository. Yarn does not read the npm user token automatically.
 On Windows, use `yarn.cmd` if PowerShell blocks `yarn.ps1`.
 
-The UI runs on http://127.0.0.1:5173 and the API on port 4179.
+For development, the UI runs on http://127.0.0.1:5173 and the API on port 4179.
+Share https://samyjemse.github.io/Quartz-Dashboard/ with other people, not the
+local address.
 If the UI port is occupied, Vite reports the available port it selected.
 Configure integrations in `.env` using `.env.example` as the reference.
 Keep credentials outside version control. Any relative credential-file path
@@ -54,15 +62,18 @@ yarn test
 yarn build
 ```
 
-The build is generated in `dist/`. Deploy the frontend together with the API,
-or configure your host to forward `/api` requests to the server.
+The build is generated in `dist/`. The published site at
+https://samyjemse.github.io/Quartz-Dashboard/ needs no server: it reads the JSON
+snapshots described below. To host the live version elsewhere, deploy the
+frontend together with the API or forward `/api` requests to the server.
 
 ## Publish on GitHub Pages
 
 The `Pages` workflow builds a static copy of the dashboard and publishes it to
 the `gh-pages` branch:
 
-- `main` goes to the site root. The workflow also refreshes it every day at 05:00 UTC.
+- `main` goes to the site root, https://samyjemse.github.io/Quartz-Dashboard/.
+  The workflow also refreshes it every day at 05:00 UTC.
 - Each pull request gets a preview under `pr-preview/pr-<number>/`. The workflow
   removes it when the pull request closes.
 
