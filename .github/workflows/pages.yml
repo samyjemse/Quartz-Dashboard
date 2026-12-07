@@ -1,0 +1,99 @@
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: Apache-2.0
+
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, reopened, synchronize, closed]
+  schedule:
+    # Refresh the published data snapshot every day.
+    - cron: '0 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: pages-${{ github.event.pull_request.number || 'main' }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    # Forked pull requests have no access to the data source secrets.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    env:
+      IS_PREVIEW: ${{ github.event_name == 'pull_request' }}
+      PREVIEW_PATH: pr-preview/pr-${{ github.event.pull_request.number }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - if: github.event.action != 'closed'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        if: github.event.action != 'closed'
+        run: |
+          corepack enable
+          yarn install --immutable
+        env:
+          YARN_NPM_AUTH_TOKEN: ${{ secrets.QUARTZ_PACKAGES_TOKEN }}
+
+      - name: Build static site
+        if: github.event.action != 'closed'
+        run: yarn build
+        env:
+          VITE_STATIC_API: 'true'
+          DASHBOARD_BASE_PATH: /${{ github.event.repository.name }}/${{ env.IS_PREVIEW == 'true' && format('{0}/', env.PREVIEW_PATH) || '' }}
+
+      - name: Capture data snapshot
+        if: github.event.action != 'closed'
+        run: |
+          if [ -n "$GOOGLE_CREDENTIALS_JSON" ]; then
+            printf '%s' "$GOOGLE_CREDENTIALS_JSON" > "$RUNNER_TEMP/google-credentials.json"
+            export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/google-credentials.json"
+          fi
+          node scripts/snapshot-api.js dist
+        env:
+          GOOGLE_CREDENTIALS_JSON: ${{ secrets.GOOGLE_CREDENTIALS_JSON }}
+          GOOGLE_AUTH_MODE: adc
+          GA4_PROPERTY_ID: ${{ vars.GA4_PROPERTY_ID }}
+          GA4_HOSTNAME: ${{ vars.GA4_HOSTNAME }}
+          GITHUB_ORG: ${{ vars.DASHBOARD_GITHUB_ORG }}
+          GITHUB_TOKEN: ${{ secrets.DASHBOARD_GITHUB_TOKEN }}
+          GITHUB_REPOSITORIES: ${{ vars.DASHBOARD_GITHUB_REPOSITORIES }}
+          GITHUB_ADOPTION_REPOSITORIES: ${{ vars.DASHBOARD_GITHUB_ADOPTION_REPOSITORIES }}
+          GITHUB_PROJECT_OWNER: ${{ vars.DASHBOARD_GITHUB_PROJECT_OWNER }}
+          GITHUB_PROJECT_NUMBER: ${{ vars.DASHBOARD_GITHUB_PROJECT_NUMBER }}
+          JFROG_BASE_URL: ${{ vars.JFROG_BASE_URL }}
+          JFROG_ACCESS_TOKEN: ${{ secrets.JFROG_ACCESS_TOKEN }}
+          JFROG_REPOSITORIES: ${{ vars.JFROG_REPOSITORIES }}
+          JSM_BASE_URL: ${{ vars.JSM_BASE_URL }}
+          JSM_EMAIL: ${{ vars.JSM_EMAIL }}
+          JSM_API_TOKEN: ${{ secrets.JSM_API_TOKEN }}
+          FIGMA_ACCESS_TOKEN: ${{ secrets.FIGMA_ACCESS_TOKEN }}
+          FIGMA_TEAM_ID: ${{ vars.FIGMA_TEAM_ID }}
+
+      - name: Publish main site
+        if: env.IS_PREVIEW != 'true'
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          folder: dist
+          branch: gh-pages
+          clean-exclude: pr-preview/
+          force: false
+
+      - name: Publish pull request preview
+        if: env.IS_PREVIEW == 'true'
+        uses: rossjrw/pr-preview-action@v1
+        with:
+          source-dir: dist
+          preview-branch: gh-pages
+          umbrella-dir: pr-preview

@@ -57,6 +57,26 @@ yarn build
 The build is generated in `dist/`. Deploy the frontend together with the API,
 or configure your host to forward `/api` requests to the server.
 
+## Publish on GitHub Pages
+
+The `Pages` workflow builds a static copy of the dashboard and publishes it to
+the `gh-pages` branch:
+
+- `main` goes to the site root. The workflow also refreshes it every day at 05:00 UTC.
+- Each pull request gets a preview under `pr-preview/pr-<number>/`. The workflow
+  removes it when the pull request closes.
+
+The site has no live API. During the build, `scripts/snapshot-api.js` starts the
+server, captures every endpoint the UI reads and writes the JSON next to the
+assets. `VITE_STATIC_API=true` makes the UI read those files. An endpoint that
+fails during capture shows an error in its panel.
+
+The workflow reads tokens from repository secrets (`QUARTZ_PACKAGES_TOKEN`,
+`DASHBOARD_GITHUB_TOKEN`, `JFROG_ACCESS_TOKEN`, `JSM_API_TOKEN`,
+`FIGMA_ACCESS_TOKEN`, `GOOGLE_CREDENTIALS_JSON`) and the rest of the
+configuration from repository variables. Everyone can read the published
+snapshot.
+
 ## Structure
 
 ```text
