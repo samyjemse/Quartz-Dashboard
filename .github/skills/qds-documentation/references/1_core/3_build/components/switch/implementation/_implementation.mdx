@@ -1,0 +1,78 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Writing settings
+intent: Use
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+
+# Content overview
+summary:
+  This page provides implementation guidelines for the Switch component,
+  including importing, API references (events, methods), and customization tips
+  like setting a custom width.
+answersTo:
+  - How do I import and use the Switch component in my project?
+  - What events does the Switch component emit?
+  - What methods can I call on the Switch component?
+  - How do I set a custom width for the Switch component?
+  - What are the best practices for implementing Switches?
+  - How do I ensure Switches are visually consistent and functional?
+topics:
+  - Switch component importing
+  - Events API reference
+  - Methods API reference
+  - Custom width and styling
+  - Implementation best practices
+  - Visual consistency and functionality
+---
+
+import CherryPickComponent from '@site/src/CherryPickComponent'
+import stencilDocs from '@quartzds/core/docs.json'
+import StencilApiTable from '@site/src/StencilApiTable'
+
+## Importing
+
+<CherryPickComponent component="QdsSwitch"></CherryPickComponent>
+
+## API
+
+### Events
+
+<StencilApiTable
+  componentTag="qds-switch"
+  category="events"
+  data={stencilDocs}
+/>
+
+### Methods
+
+<StencilApiTable
+  componentTag="qds-switch"
+  category="methods"
+  data={stencilDocs}
+/>
+
+### Custom width
+
+By default, switches size themselves to fit their content. Use the `width` CSS
+property as you usually do to set a custom width.
+
+For example, you can use the `w-full` or `flex-1` utility classes from our
+[Tailwind preset](/build/installation/web-platform-setup#install-tailwind):
+
+```jsx live
+<div class="qds-controls qds-unrelated">
+  <qds-button text="Default fitting behavior"></qds-button>
+  <qds-button text="Full width" class="w-full"></qds-button>
+  <div class="qds-controls qds-related flex-row w-full">
+    <qds-button class="flex-1" text="Flex"></qds-button>
+    <qds-button class="flex-1" text="Layout"></qds-button>
+    <qds-button class="flex-1" text="Buttons"></qds-button>
+  </div>
+</div>
+```

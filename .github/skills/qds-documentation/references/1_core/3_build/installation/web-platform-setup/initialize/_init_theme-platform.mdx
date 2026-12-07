@@ -1,0 +1,63 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: Initialize theme and platform
+
+# Writing settings
+intent: Use
+voice: Useful
+tone: Neutral
+density: Concise
+audience: Beginner
+
+# Content overview
+summary:
+  Guide to initializing Quartz theme and platform using setTheme() and
+  setPlatform() helpers, including how to apply them globally or to specific
+  elements.
+answersTo:
+  - How do I set the theme in Quartz?
+  - How do I set the platform in Quartz?
+  - How do I apply theme and platform to a specific element?
+  - What is the setTheme() function?
+  - What is the setPlatform() function?
+  - How do I change theme dynamically?
+  - How do I change platform dynamically?
+topics:
+  - Theme initialization
+  - Platform initialization
+  - setTheme() function
+  - setPlatform() function
+  - CSS classes
+  - Dynamic theme switching
+  - Scoped theme/platform
+---
+
+Enable theme and platform design tokens by applying their classes to the root
+element where they should apply. Use the Core `setTheme()` and `setPlatform()`
+helpers to initialize or change the current theme and platform dynamically:
+
+```js
+import { setTheme, setPlatform } from '@quartzds/core'
+
+setTheme('dark')
+setPlatform('desktop')
+```
+
+By default, theme and platform classes are applied to the root `<html>` element,
+enabling Quartz across the page. To limit the scope, pass a [CSS selector][] or
+an [Element][] instance as the second parameter:
+
+```js
+import { setTheme, setPlatform } from '@quartzds/core'
+
+setTheme('dark', '#app-root') // CSS selector
+setPlatform('desktop', document.body) // Element instance
+```
+
+[CSS selector]:
+  https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Selectors/Selectors_and_combinators
+[Element]: https://developer.mozilla.org/en-US/docs/Web/API/Element

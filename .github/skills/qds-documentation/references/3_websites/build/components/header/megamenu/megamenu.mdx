@@ -1,0 +1,315 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: Megamenu
+
+# Writing settings
+intent: Use
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+
+# Content overview
+summary:
+  Implementation and reference guide for the Megamenu component, covering
+  responsive platform behavior, anatomy, slots, and component API for website
+  navigation.
+answersTo:
+  - How do I implement the Megamenu component on a website?
+  - What are the implementation constraints for the Megamenu and its
+    sub-components?
+  - What are the supported slots in the Megamenu component?
+  - What are the responsive platform sizes for the Megamenu?
+  - What are the anatomy parts of the Megamenu navigation and content areas?
+  - What properties and events are available for Megamenu-related components?
+  - What are the recommended content limits for Megamenu banner items and links?
+topics:
+  - Megamenu anatomy
+  - Responsive breakpoints
+  - Slot configuration
+  - Component properties
+  - Component events
+  - Content banner behavior
+  - Navigation area and content area
+---
+
+import stencilDocs from '@quartzds/websites/docs.json'
+import CherryPickComponent from '@site/src/CherryPickComponent'
+import StencilApiTable from '@site/src/StencilApiTable'
+import StorybookComponentPreview from '@site/src/StorybookComponentPreview'
+import ApplyWebsitesStyles from '@site/src/ApplyWebsitesStyles'
+
+<ApplyWebsitesStyles />
+
+A mega menu is a navigation component used for sites with many pages or
+categories. Instead of opening small dropdowns, it expands into a large panel
+that shows multiple sections at once, making it easier for users to explore
+everything quickly.
+
+## Implementation tips
+
+### `qds-web-megamenu`
+
+- The Mega Menu component should only be used with the Header component.
+
+### `qds-web-megamenu-content-banner`
+
+- The `qds-web-megamenu-content-banner` green banner inside the megamenu content
+  can either include an image or a button on desktop.
+- On mobile it may not include an image. If the banner has an `href` without an
+  image or button, the whole banner is clickable. If it has a button with or
+  without an `href`, only the button is clickable. If it has an image then the
+  whole banner is clickable.
+- The recommended max size for `text` property is 1 line.
+- The recommended max size for `description` property is 2 lines.
+- Leave `alt` property empty unless the image is meaningful and requires
+  alternative text for accessibility.
+
+### Slots
+
+#### side-nav
+
+Could include these elements:
+
+- qds-web-megamenu-item
+
+The recommended max number of megamenu-items is 9 and each megamenu-item is
+recommended to have max two lines of text
+
+#### side-links (optional)
+
+Could include these elements:
+
+- qds-web-title-link
+
+The recommended max number of title-links is two with one line limit for text
+
+#### default
+
+Could include these elements:
+
+- qds-web-megamenu-content
+  - qds-web-megamenu-list
+  - qds-web-megamenu-list-group
+  - qds-web-megamenu-list-item
+  - qds-web-megamenu-content-banner
+
+## Importing
+
+<CherryPickComponent component="QdsWebMegamenu" prism="websites" />
+
+## Platforms
+
+The Mega Menu component exists in three sizes:
+
+- Desktop for 1024 px to 1536 px (max)
+
+![Platform Desktop](platform-desktop.svg)
+
+- Tablet for 768 px to 1023 px
+- Mobile for 360 px to 767 px
+
+Currently, tablet and mobile have the same view.
+
+![Platform Mobile](platform-mobile.svg)
+
+## Anatomy
+
+The mega menu consists of the following parts:
+
+- Navigation area
+- Content area
+
+### Navigation area
+
+The navigation area consists of:
+
+1. **Navigation items** (mandatory): which are displayed in the content area and
+   allow users to easily navigate between categories
+2. **Dividers**: that group link items on the bottom (a divider should not be
+   used to separate every link item)
+3. **Links**: which are used for navigation to the related materials (proposed
+   with and without an external icon)
+
+![Anatomy Navigation](anatomy-navigation.svg)
+
+### Content area
+
+The content area consists of:
+
+1. **Country selector**: that allows users to make a single selection from a
+   list of countries
+2. **Titles** (mandatory): that briefly and clearly describe the mega menu
+   categories and can be clickable (always with the right chevron icon) or
+   non-clickable (without an icon)
+3. **Text** (mandatory): that includes a summary or description of the category
+4. **List items** (mandatory): that organize and present information in a
+   structured way (there are two types – compact and extended)
+5. **A banner**: that displays content or actions related to a single topic
+6. **The close icon** (mandatory): which closes the mega menu without submitting
+   any data
+7. **A carousel**: for multiple-line list items and/or showing a collection of
+   items that can be scrolled on and off the content area
+
+![Anatomy Content](anatomy-content.svg)
+
+## Component reference
+
+### Properties
+
+#### qds-web-megamenu
+
+<StencilApiTable
+  componentTag="qds-web-megamenu"
+  category="props"
+  data={stencilDocs}
+/>
+
+<br />
+<br />
+
+#### qds-web-megamenu-item
+
+<StencilApiTable
+  componentTag="qds-web-megamenu-item"
+  category="props"
+  data={stencilDocs}
+/>
+
+<br />
+<br />
+
+#### qds-web-megamenu-content
+
+<StencilApiTable
+  componentTag="qds-web-megamenu-content"
+  category="props"
+  data={stencilDocs}
+/>
+
+<br />
+<br />
+
+#### qds-web-megamenu-list
+
+<StencilApiTable
+  componentTag="qds-web-megamenu-list"
+  category="props"
+  data={stencilDocs}
+/>
+
+<br />
+<br />
+
+#### qds-web-megamenu-list-group
+
+<StencilApiTable
+  componentTag="qds-web-megamenu-list-group"
+  category="props"
+  data={stencilDocs}
+/>
+
+<br />
+<br />
+
+#### qds-web-megamenu-list-item
+
+<StencilApiTable
+  componentTag="qds-web-megamenu-list-item"
+  category="props"
+  data={stencilDocs}
+/>
+
+<br />
+<br />
+
+#### qds-web-megamenu-content-banner
+
+<StencilApiTable
+  componentTag="qds-web-megamenu-content-banner"
+  category="props"
+  data={stencilDocs}
+/>
+
+<br />
+<br />
+
+### Events
+
+#### qds-web-megamenu
+
+<StencilApiTable
+  componentTag="qds-web-megamenu"
+  category="events"
+  data={stencilDocs}
+/>
+
+<br />
+<br />
+
+#### qds-web-megamenu-item
+
+<StencilApiTable
+  componentTag="qds-web-megamenu-item"
+  category="events"
+  data={stencilDocs}
+/>
+
+<br />
+<br />
+
+#### qds-web-megamenu-content
+
+<StencilApiTable
+  componentTag="qds-web-megamenu-content"
+  category="events"
+  data={stencilDocs}
+/>
+
+<br />
+<br />
+
+#### qds-web-megamenu-list
+
+<StencilApiTable
+  componentTag="qds-web-megamenu-list"
+  category="events"
+  data={stencilDocs}
+/>
+
+<br />
+<br />
+
+#### qds-web-megamenu-list-group
+
+<StencilApiTable
+  componentTag="qds-web-megamenu-list-group"
+  category="events"
+  data={stencilDocs}
+/>
+
+<br />
+<br />
+
+#### qds-web-megamenu-list-item
+
+<StencilApiTable
+  componentTag="qds-web-megamenu-list-item"
+  category="events"
+  data={stencilDocs}
+/>
+
+<br />
+<br />
+
+#### qds-web-megamenu-content-banner
+
+<StencilApiTable
+  componentTag="qds-web-megamenu-content-banner"
+  category="events"
+  data={stencilDocs}
+/>

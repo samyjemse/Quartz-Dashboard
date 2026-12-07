@@ -1,0 +1,276 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: Pagination
+
+# Writing settings
+intent: Use
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+
+# Content overview
+summary:
+  Learn how to use numbered Websites pagination to break large result sets into
+  manageable pages and configure URLs, page state, and item counts.
+answersTo:
+  - What is the Pagination component used for?
+  - When should I use pagination instead of navigation or progress controls?
+  - Which pagination variants are currently available?
+  - How do I configure the baseHref for pagination links?
+  - How do I set the current page and total items?
+  - How do itemsPerPage and itemsPerPageOptions work?
+  - When is compressed pagination useful?
+topics:
+  - Pagination
+  - Numbered pagination
+  - Result sets
+  - Page navigation
+  - baseHref
+  - Items per page
+  - Compressed mode
+---
+
+import stencilDocs from '@quartzds/websites/docs.json'
+import CherryPickComponent from '@site/src/CherryPickComponent'
+import StencilApiTable from '@site/src/StencilApiTable'
+import StorybookComponentPreview from '@site/src/StorybookComponentPreview'
+import ApplyWebsitesStyles from '@site/src/ApplyWebsitesStyles'
+
+<ApplyWebsitesStyles />
+
+> The **Pagination** control helps users move between chunks of information. Use
+> it when there are too many results to show on one page without overwhelming
+> the reader.
+
+## Overview
+
+<StorybookComponentPreview
+  component="pagination-numbered"
+  prism="websites"
+  story="default"
+></StorybookComponentPreview>
+
+:::important
+
+Currently, `qds-web-pagination` is available only in its numbered/compressed
+version, **chunks and load more versions are not available yet**.
+
+:::
+
+## Definition
+
+Pagination is commonly used for table listings, search results, and directories.
+The point at which a result set becomes too large for one page depends on:
+
+- System load times.
+- The amount of data in each entry.
+- The available screen space.
+
+## Common usage
+
+### When to use
+
+- When it will take a long time to load/render all items.
+- To divide large amounts of data into manageable chunks.
+- If you want to let the user browse the data by navigating through pages.
+- If you want to engage the user in exploration of huge content.
+
+### When not to use
+
+- If the content is not part of the same set, consider using **Navigation**
+  instead.
+- If you need to navigate between steps in a flow, consider using the **Progress
+  indicator** or **Buttons** instead.
+
+## Properties
+
+The following properties are available for `qds-web-pagination`.
+
+### baseHref
+
+The base URL template for pagination links. Use `{page}` as a placeholder, which
+will be replaced with the actual page number.
+
+```jsx live
+<qds-web-pagination
+  base-href="https://se.com/products?page={page}"
+  items-per-page="2"
+  total-items="10"
+></qds-web-pagination>
+```
+
+### compressed
+
+Enables compressed mode for the pagination component, displaying a more compact
+UI suitable for smaller screens or space-constrained layouts.
+
+### currentPage
+
+Sets the current active page in the pagination component. This value is
+one-based, the first and default page is 1.
+
+```jsx live
+<qds-web-pagination
+  current-page="3"
+  items-per-page="2"
+  total-items="10"
+  compressed
+></qds-web-pagination>
+```
+
+### totalItems
+
+The total number of items across all pages. Used to calculate the total number
+of pages when combined with `itemsPerPage` property.
+
+### itemsPerPage
+
+The amount of items displayed per page. If `itemsPerPageOptions` are set, it
+should match one of the options.
+
+### itemsPerPageOptions
+
+Defines the selectable options for the number of items displayed per page. This
+property accepts either an array of numbers or a JSON string representing an
+array of numbers.
+
+- When used as an **HTML attribute**, provide a stringified array (e.g.,
+  `'[10, 20, 50]'`).
+- When set **as a property** in JavaScript or JSX, you may use a native array
+  (e.g., `[10, 20, 50]`).
+
+:::important
+
+`showRange` property needs to be set for the range and options to show.
+
+:::
+
+```jsx live
+<qds-web-pagination
+  items-per-page="2"
+  items-per-page-options="[2,5]"
+  total-items="10"
+  compressed
+  show-range
+></qds-web-pagination>
+```
+
+### labels
+
+Defines the labels used for pagination controls and range display.
+
+This property accepts either a `Labels` object or a JSON string representing a
+`Labels` object.
+
+- When used as an **HTML attribute**, provide a stringified object (e.g.,
+  `'{"itemsPerPage":"Items per page","page":"Page","range":"{range} of {totalItems} items"}'`).
+- When set as a **property** in JavaScript or JSX, you may use a plain object
+  e.g:
+  ```js
+  {
+      itemsPerPage: "Items per page",
+      page: "Page",
+      range: "{range} of {totalItems} items"
+  }
+  ```
+
+```jsx live
+<qds-web-pagination
+  items-per-page="2"
+  items-per-page-options="[2,5]"
+  labels='{"itemsPerPage":"Productos por página","page":"Página","range":"{range} de {totalItems} productos"}'
+  total-items="10"
+  compressed
+  show-range
+></qds-web-pagination>
+```
+
+### showRange
+
+Determines whether the range of items and the items per page selector are
+displayed in the pagination component.
+
+- When set to `true`, the component will show the current item range (e.g.,
+  "1-10 of 100") and allow users to select the number of items per page.
+- When set to `false`, these controls will be hidden.
+
+## Advanced topics
+
+### Layout
+
+### Placing and Stretching rules
+
+The pagination bar should be part of the same container where the content sits
+and fill the full width of it.
+
+The components in the Pagination bar are aligned to the left and stacked
+horizontally.
+
+**Only variants called Chunks and mobile numbered pagination have two bars.**
+One that loads previous items should be placed right at the top of the content.
+The second bar with total number indicator, progress bar and 'Load More' CTA
+should be placed at the bottom of the content. Both bars should be part of the
+same container where the content sits and fill the full width of it. The
+components are aligned in the centre and stacked vertically.
+
+**All other types of pagination** should be placed at the bottom of the content.
+This allows the user to see all the details and content before moving on to more
+information.
+
+**Load More Infinite** should be placed at the bottom of the content as well.
+This allows the user to see all the details and content before moving on to more
+information.
+
+The bar should be part of the same container where the content sits and fill the
+full width of it. The components in the load more bar are aligned in the centre
+and stacked vertically.
+
+Use 'scroll to top' button with 'load more' approach when more than 100 items
+are loaded.
+
+### Responsivity behavior
+
+The component is designed for 2 viewports:
+
+**Desktop** - Different resolutions affect numbered pagination mostly, as load
+more scales easily. When there is not enough space to fit the default numbered
+pagination, it switches to the compressed version.
+
+**Tablet and mobile** - The pagination for tablet and mobile takes different
+approach. Numbered pagination for mobile devices integrates Load more with
+standard pagination approaches to keep the benefits of standard numbered
+pagination and adapt them to a more mobile-friendly pattern that loads more
+results on the page.
+
+Items-per-page limits are also reduced for the mobile breakpoint, as described
+in the Defaults section.
+
+The standard Load more option is also provided as the mobile version of the
+desktop Load more pattern.
+
+## Importing
+
+<CherryPickComponent
+  component="QdsWebPagination"
+  coreLibrary="@quartzds/websites"
+  isWebsites={true}
+/>
+
+## Anatomy
+
+![Pagination Anatomy](pagination-anatomy.svg)
+
+## Component reference
+
+### `qds-web-pagination`
+
+<StencilApiTable
+  componentTag="qds-web-pagination"
+  category="props"
+  data={stencilDocs}
+/>

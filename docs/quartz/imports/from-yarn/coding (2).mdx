@@ -1,0 +1,72 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: Icon button
+hide_title: true
+hide_table_of_contents: true
+
+# Writing settings
+intent: Use
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+
+# Content overview
+summary:
+  The icon button component provides a clickable icon for performing actions
+  without text labels. This documentation includes an overview, properties,
+  implementation guidelines, and accessibility considerations.
+answersTo:
+  - What is the purpose of the icon button component?
+  - How do I implement an icon button in my project?
+  - What properties can be customized for an icon button?
+  - What are the accessibility guidelines for icon buttons?
+  - How do I ensure an icon button is usable without a text label?
+  - What are the best practices for using icon buttons in a user interface?
+  - How do I handle events and interactions with icon buttons?
+topics:
+  - Icon button overview and usage
+  - Customizable properties and states
+  - Implementation and integration
+  - Accessibility and usability
+  - Event handling and interactions
+  - Best practices for icon buttons
+  - Icon button customization
+---
+
+import { QdsTab, QdsTabbar, QdsTitle } from '@quartzds/core-react'
+
+import Accessibility from './accessibility/_accessibility.mdx'
+import Implementation from './implementation/_implementation.mdx'
+import Overview from './overview/_overview.mdx'
+import Properties from './properties/_properties.mdx'
+
+<div className="page-nav">
+  <QdsTitle>Icon button</QdsTitle>
+  <QdsTabbar>
+    <QdsTab text="Overview" panel="#tab-overview" />
+    <QdsTab text="Properties" panel="#tab-properties" />
+    <QdsTab text="Implementation" panel="#tab-implementation" />
+    {/* <QdsTab text="🚧 Accessibility" panel="#tab-accessibility" /> */}
+  </QdsTabbar>
+</div>
+
+<div id="tab-overview">
+  <Overview />
+</div>
+
+<div id="tab-properties">
+  <Properties />
+</div>
+
+<div id="tab-implementation">
+  <Implementation />
+</div>
+
+<div id="tab-accessibility">
+  <Accessibility />
+</div>

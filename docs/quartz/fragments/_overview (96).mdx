@@ -1,0 +1,393 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+intent: Discover
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+
+# Content overview
+summary:
+  Comprehensive overview of the button component, covering usage guidelines,
+  anatomy, design and writing guidelines with examples and best practices.
+answersTo:
+  - What is a button component?
+  - When should I use a button?
+  - What is the difference between button and icon button?
+  - What is the difference between button and link?
+  - What is the anatomy of a button?
+  - What are the design guidelines for buttons?
+  - What are the writing guidelines for button labels?
+topics:
+  - Button definition
+  - When to use buttons
+  - Button vs icon button
+  - Button vs link
+  - Component anatomy
+  - Design guidelines
+  - Writing guidelines
+---
+
+import { TwoCols } from '@site/src/Columns'
+import { Careful, Do, Dont, Example } from '@site/src/DoDont'
+import StorybookComponentPreview from '@site/src/StorybookComponentPreview'
+
+> The button is an interactive element activated by a user with a mouse,
+> keyboard, finger, voice command, or other assistive technology. Once
+> activated, it then performs a programmable action, such as submitting a form
+> or opening a dialog.
+
+<StorybookComponentPreview
+  component="button"
+  story="button"
+></StorybookComponentPreview>
+
+## General usage
+
+### When to use
+
+- To trigger an action or event (submit a form, open a dialog, save a file)
+- When you need a clear CTA (call to action) that stands out from other elements
+
+### Common mistakes
+
+<TwoCols>
+
+<div>
+
+#### Button vs. icon button
+
+Use icon buttons for simple, recognizable actions without a text label. Use
+standard buttons for actions that need clear labeling.
+
+</div>
+
+<div>
+
+#### Button vs. link
+
+Use a button for actions (e.g., “Save”, “Delete”), not for navigation. Use a
+link to navigate to another page or section.
+
+</div>
+
+</TwoCols>
+
+## Anatomy
+
+Each Quartz component is built on the atomic design approach. Elements
+highlighted refer to nested components that come from Quartz Open.
+
+<figure className="qds-main-subsection qds-theme-light">
+
+![](anatomy.webp)
+
+<figcaption>Anatomy of the `qds-button` component</figcaption>
+</figure>
+
+1. Icon (optional)
+2. Label text
+3. qds-badge-counter (optional)
+4. Action icon (optional)
+5. Focus ring
+6. qds-badge-indicator (optional)
+7. Dropdown icon (optional)
+8. qds-loader
+
+## Guidelines
+
+:::info Images may not match actual Quartz components
+
+The guidelines demonstrate recommended and discouraged practices concerning the
+use of a component. They shouldn’t be viewed as templates.
+
+:::
+
+### Design guidelines
+
+#### Indicate hierarchy and emphasis
+
+In order to maintain a clear and consistent information hierarchy, make sure to
+visually distinguish between different levels of actions on a page. Highlight
+the most important actions with colors and buttons. Use text links for less
+prominent actions you want to de-emphasize.
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-indicate-hierarchy-and-emphasis.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-indicate-hierarchy-and-emphasis.webp)
+
+</Do>
+
+</TwoCols>
+
+#### Maintain consistent sizing
+
+Keep all buttons the same size. This ensures visual harmony and provides a
+consistent reading experience.
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-maintain-consistent-sizing.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-maintain-consistent-sizing.webp)
+
+</Do>
+
+</TwoCols>
+
+#### Differentiate between illustrative and action icons
+
+The Quartz button lets you add an icon to the left or right side of the
+component. For consistency and usability, we recommend **using illustrative
+icons to the left of the label**. The action icon, on the other hand, is very
+limited in its customization.
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-differentiate-between-illustrative-and-action-icons.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-differentiate-between-illustrative-and-action-icons.webp)
+
+</Do>
+
+</TwoCols>
+
+<TwoCols>
+
+<div>
+
+#### Use appropriate icons
+
+**Relevant, familiar iconography** is important to help represent the purpose
+and result of the button. Avoid abstract, gimmicky icons to minimize the risk of
+confusion.
+
+</div>
+
+<Example theme="light">
+
+![](neutral-use-appropriate-icons.webp)
+
+</Example>
+
+</TwoCols>
+
+<TwoCols>
+
+<div>
+
+#### Avoid visual overload
+
+**Don’t add too much text or too many icons**. It makes the page look
+distracting and overcrowded, and you end up losing clarity.
+
+</div>
+
+<Dont theme="light">
+
+![](dont-avoid-visual-overload.webp)
+
+</Dont>
+
+</TwoCols>
+
+#### Group actions in a single dropdown
+
+We recommend placing secondary actions in a dropdown menu to maintain a lighter
+visual density.
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-group-actions-in-a-single-dropdown.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-group-actions-in-a-single-dropdown.webp)
+
+</Do>
+
+</TwoCols>
+
+<TwoCols>
+
+<div>
+
+#### Do not multiply dropdowns
+
+Especially not side by side. This will make your UI look overcrowded, and it may
+confuse the user regarding the button’s content.
+
+</div>
+
+<Dont theme="light">
+
+![](dont-dont-multiply-dropdowns.webp)
+
+</Dont>
+
+</TwoCols>
+
+<TwoCols>
+
+<div>
+
+#### Truncate with tooltips
+
+Your button labels should be short (one to three words max). If the label does
+exceed a certain length, apply truncation with an ellipsis (“...”). A tooltip
+will display the full text on hover, in focus states, and for the long press on
+mobile.
+
+:::info
+
+The tooltip has set default behavior. It should be placed according to the
+component's position.
+
+:::
+
+</div>
+
+<Example theme="light">
+
+![](neutral-truncate-with-tooltips.webp)
+
+</Example>
+
+</TwoCols>
+
+### Writing guidelines
+
+Make sure to review the general guidelines for **Writing for User Interface**.
+
+#### Use action verbs
+
+Buttons should use action verbs in the active imperative form (like "Buy now" or
+"Submit form").
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-use-action-verbs.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-use-action-verbs.webp)
+
+</Do>
+
+</TwoCols>
+
+<TwoCols>
+
+<div>
+
+#### Avoid ambiguity
+
+What will happen when the user clicks the button? The label needs to let them
+know in a precise, explicit way. Avoid vague, non-specific phrases like “Learn
+more.” Focus on the action instead.
+
+</div>
+
+<Dont theme="light">
+
+![](dont-avoid-ambiguity.webp)
+
+</Dont>
+
+</TwoCols>
+
+#### Keep it short
+
+Single words or simple phrases should be enough for most button labels. Whenever
+possible, avoid full sentences or long, compound phrases.
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-keep-it-short.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-keep-it-short.webp)
+
+</Do>
+
+</TwoCols>
+
+#### Keep it simple
+
+Your labels should be clear, concise and easy to understand. Go for plain
+language (like “get” instead of “obtain”). Avoid jargon, acronyms, idioms or
+phrasal verbs.
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-keep-it-simple.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-keep-it-simple.webp)
+
+</Do>
+
+</TwoCols>
+
+#### Use sentence case
+
+To maintain consistency, accessibility, and readability, we recommend writing
+all form labels and helper text in sentence case (“Buy now”) rather than title
+case (“Buy Now”).
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-use-sentence-case.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-use-sentence-case.webp)
+
+</Do>
+
+</TwoCols>

@@ -1,0 +1,410 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: Tab bar
+
+# Writing settings
+intent: Use
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+
+# Content overview
+summary:
+  The tabbar component allows users to navigate between related content sections
+  within a single page, ensuring a seamless and organized user experience. It
+  supports horizontal and vertical orientations, layer/level configurations, and
+  responsive behaviors like scrolling arrows.
+aswersTo:
+  - What is the purpose of the tabbar component in a user interface?
+  - How do I choose between horizontal and vertical tabbar orientations?
+  - What are the layer and level configurations for the tabbar, and how do they
+    affect content organization?
+  - How do scrolling arrows work in horizontal tabbars for desktop and mobile?
+  - What are the writing guidelines for tab labels in a tabbar?
+  - How can I implement a sticky tabbar, and what are its design constraints?
+  - What are the accessibility guidelines for the tabbar component?
+topics:
+  - Tabbar usage and purpose
+  - Horizontal and vertical tabbar orientations
+  - Layer and level configurations
+  - Scrolling arrows and responsiveness
+  - Writing guidelines for tab labels
+  - Sticky tabbar implementation
+  - Accessibility guidelines
+---
+
+import stencilDocs from '@quartzds/core/docs.json'
+import StencilApiTable from '@site/src/StencilApiTable'
+import StorybookComponentPreview from '@site/src/StorybookComponentPreview'
+import CherryPickComponent from '@site/src/CherryPickComponent'
+import { Do, Dont } from '@site/src/DoDont'
+import { TwoCols } from '@site/src/Columns'
+
+> The **tabbar** lets the user navigate between groups of related content within
+> a single page. This can make navigation easier, as it eliminates the need to
+> go to a different website.
+
+Keep in mind that:
+
+- tabs are hierarchically equal to one another in the navigational structure
+- tabs should keep the user on the page. Only the URL changes during the switch
+  from one tab to another
+- content within a set of tabs should be organized under a larger, logical
+  principle of related elements
+- going to a new tab should reveal new content
+- only one tab can be opened at a time.
+
+<StorybookComponentPreview
+  component="tabbar"
+  story="tabbar"
+></StorybookComponentPreview>
+
+## Common usage
+
+Use the tabbar to:
+
+- group related but unique content for a single idea or subject into different
+  categories
+- organize related content within a single page
+- alternate between related views within the same context.
+
+Do **not** use the tabbar to:
+
+- navigate to other pages
+- initiate actions (use a button for that)
+- navigate beyond a few closely related categories (use links or a navigation
+  bar instead)
+- break up a page with a tabbar if users need to compare information for
+  multiple categories at once
+- indicate progress
+- anchor content on the page.
+- group content that is too similar
+
+## Usability guidelines
+
+Don't:
+
+- Change the breadcrumbs or main navigation. Keep users on the same page or app
+  visually. The URL or hash are the only things that should change when a tab is
+  switched.
+- Break the component if it doesn't allow something. In such cases, contact the
+  Design System Team instead.
+
+Do:
+
+- In cases where the tabs don't fit the screen, use arrows or vertical tabbars.
+- Make sure to put all the tab labels within one line.
+
+## Properties
+
+### Anatomy
+
+**Mandatory** elements:
+
+- tabs
+- tab titles
+
+**Optional** elements:
+
+- scroll arrows
+- tags
+- icons
+- subtitles
+- counters
+- action icons
+- indicators
+
+### Organization and main properties
+
+The tabbar has three main properties. Their use should be considered based on
+particular use cases.
+
+1. **Layer**
+
+To choose the right tab, it's necessary to consider which layer it occupies
+alongside other content. You can use the tabbar component in the following
+layers:
+
+- Main
+- Panel
+- Popup
+- Accessory
+
+Do **not** use the tabbar on the Navigation layer. That is reserved for the
+Navigation bar, which serves a different purpose.
+
+2. **Level**
+
+You can put the tabbar on different levels within the Main and Popup layers
+only. Otherwise, the tabbar always occupies the Root level.
+
+Levels available for the **Main layer**:
+
+- **Root**
+
+The Root level tab is horizontal and sits at the top of the page (or on the left
+if we use a vertical bar), just below the main navigation. It affects the entire
+page: switching a tab will change the entire content of the page. (The indicator
+is only restricted to 'default'.)
+
+- **Section**
+
+The Section level tab only affects the contents of a particular section. The
+rest of the content remains the same.
+
+In case of a vertical bar, you can change the indicator position.
+
+- **Subsection**
+
+The subsection level tab only affects a particular subsection of a page. The
+rest of the content remains the same. For this level, the tab may only have a
+title; do not use additional icons, arrows, counters and other design elements
+here.
+
+In case of a vertical bar, you can change the indicator position.
+
+Levels available for the **Popup layer**:
+
+- **Root**
+
+The Root level tab is horizontal and sits at the top of the popup. It affects
+the entire popup: switching a tab will change the content. (The indicator is
+only restricted to 'default'.)
+
+- **Section**
+
+The section level tab is vertical, and may occupy the left or right part of the
+popup section. The indicator position may be changed based on the side, or based
+on the design decision. Switching tabs will affect the content of the entire
+section.
+
+The **Subsection** level is not supported for the Popup layer.
+
+The Panel and Accessory layers only support tabbars on the Root level.
+
+3. **Orientation**
+
+The tabbar orientation depends on the layer/level combination. In some cases,
+you can use both the horizontal and vertical tabbars.
+
+The **horizontal** tabbar should have between 2 to 8 tabs in a single row.
+
+The **vertical** tabbar possesses the same functionalities and properties as the
+horizontal one, but is displayed in a vertical space. Use the vertical tab bar
+for a large number of tabs (over 8) if you wish to avoid a truncated display.
+
+Do **not** use the vertical tabbar for mobile.
+
+```tsx live
+<qds-checkbox text="This is a live code example"></qds-checkbox>
+```
+
+### Writing guidelines
+
+Make sure to first review the
+[_Writing for user interfaces_ general guidelines](/learn/guiding-principles/writing/).
+
+- Keep the tab labels short. Single words or simple phrases should be enough.
+  Avoid full sentences or compound phrases.
+- Use clear, specific and familiar wording. Avoid jargon, acronyms, phrasal
+  verbs or idioms.
+- Front-load key terms. If your label consists of more than one word, make sure
+  to put the most important one first.
+- Keep the labels grammatically consistent. If most of the tab labels consist of
+  nouns (eg. "Store," "Settings," "Billing") then keep that pattern for all of
+  them.
+- Wherever possible, go for plain language (eg."get" instead of "obtain").
+- Use **title case** for tab labels ("Account Settings" rather than "Account
+  settings").
+
+### Accessibility guidelines
+
+Make sure to first review the
+[_Accessibility_ general guidelines](/learn/guiding-principles/accessibility/).
+
+For the tabbar, we recommend that you study the [Tab guidelines from Web
+Accessibility Initiative (https://www.w3.org/WAI/ARIA/apg/patterns/tabs/)] for
+additional details and guidelines.
+
+## Advanced topics
+
+### Layout
+
+#### Behavior
+
+Users can navigate to a tab by tapping it or clicking on it. A tab then reveals
+its content when activated.
+
+When the user selects a tab item, the selection indicator slides along the base
+of the tabbar to the newly selected tab. The selected tab is always visually
+different, using the 'Selected' state.
+
+Only one tab can be selected at a time.
+
+#### Placing, stretching and responsiveness
+
+**Horizontal tabbars**
+
+- _Desktop_ - the component should be stretched across the layer/level width and
+  have the fill container property. The padding isn't defined in the component,
+  and it will be inherited from the layer/level where it sits. In rare and edge
+  cases, alignment can be changed to center as well.
+- _Tablet and mobile_ - the component stretches on a layer/level to the edges.
+  It's not affected by padding.
+
+**Vertical tabbars**
+
+- _Desktop and tablet_ - the component should stick to the side edge of a
+  layer/level and have fixed width.
+- _Mobile_ - do not use the tabbar in mobile. Use the Vertical list component
+  instead.
+
+The tabbar is designed for 3 platforms:
+
+- desktop - 1280 px and higher
+- tablet - 768 px to 1199 px
+- mobile (including tablet) - 360 px to 767 px
+
+#### Scrolling arrows
+
+Horizontal tabbars may have horizontally scrolling arrows if all the tabs don’t
+fit on the screen.
+
+There are two different arrows for desktop and tablet/mobile. Enabling the
+‘arrows’ property will show the specific arrow based on what platforms you've
+enabled in the Platform property.
+
+**Desktop arrows** - both arrow buttons are placed together at the end of the
+tabbar.
+
+- By default, the ‘scroll towards start’ arrow is in disabled state, and the
+  ‘scroll towards end’ is in default state.
+- If the user clicks on the ‘scroll towards end’ arrow, and at least 1 Tab is
+  fully hidden at the start, the ‘scroll towards start’ arrow state should
+  change to default.
+- When the user reaches the end of tabs and none of the tabs are hidden, the
+  ‘scroll towards end’ arrow state should change to Disabled.
+
+**Mobile/Tablet arrows** - the 'scroll towards start' arrow sits before the
+first tab. The 'scroll towards end' arrow sits after the last tab. You can
+enable them separately based on the following rules:
+
+- If there are no partially hidden tabs at the start of the tabbar. the 'scroll
+  towards start' arrow should be hidden. We don't use the disabled state for
+  mobile arrows.
+- If the user clicks the 'scroll towards end' arrow, and at least one tab is
+  fully hidden at the start, the 'scroll towards start' arrow should appear.
+- When the user reaches the end of tabs and none of the tabs are hidden, the
+  ‘scroll towards end’ arrow state should change to Disabled.
+
+Important rules:
+
+- If all the tabs fit the screen, arrows should be hidden.
+- If a tab is only partially hidden either to the left or to the right, arrows
+  should be hidden. Selecting the partially hidden tab will cause the horizontal
+  scrolling of the tabbar.
+
+#### Sticky tabbar
+
+Only the Main/Root horizontal tabbar can stick at the top of the page under the
+page header.
+
+Due to Figma limitations, we can't provide a proper sticky tabbar component. The
+designer will have to adjust the existing tabbar component with the following
+steps:
+
+1. Add the fill to the tabbar component with the color that corresponds to the
+   background it's placed on.
+2. Add the **light/navigation/elevation** shadow from the _Effect_ styles in
+   Figma.
+
+When the tabbar isn't stuck to the top or bottom of the page, the menu shouldn't
+have a shadow in the background. The shadow will appear if the menu sticks to
+the top.
+
+#### Stacking
+
+Do **not** stack tabbars.
+
+For the Main and Popup layers, you can use different level tabbars after each
+other; but they should sit in the right level wrapper and consider the rules of
+affected content.
+
+#### Label overflow
+
+Single-line labels are strongly recommended! Use the `ellipsis` and `multiline`
+overflow options only to ease the migration of existing product.
+
+### Additional properties
+
+To configure the tabbar:
+
+1. Decide which **layer** it should occupy.
+2. Identify the content area it should affect on the selected layer. Then,
+   choose the **level**. (If your chosen configuration isn't allowed, consider
+   other organizational forms, or contact the QDS team.)
+3. Decide what orientation best fits your needs and layout.
+4. Choose the **number** of tabs you need. You should have at least two.
+5. Configure each tab. The **customizable properties** are defined by your
+   chosen layer/level combination. They can all be customized separately for
+   each tab.
+6. Decide if you need **arrows** for scrolling the tabbar. The arrows are used
+   differently in desktop and mobile, so make sure to implement the appropriate
+   behavior for each.
+
+#### Custom width
+
+By default, components size themselves to fit their content. Use the `width` CSS
+property as you usually do to set a custom width.
+
+For example, you can use the `w-full` or `flex-1` utility classes from our
+[Tailwind preset](/build/installation/web-platform-setup#install-tailwind):
+
+```jsx live
+<div class="qds-controls qds-related">
+  <qds-button text="Default fitting behavior"></qds-button>
+  <qds-button text="Full width" class="w-full"></qds-button>
+  <div class="qds-controls qds-related flex-row w-full">
+    <qds-button class="flex-1" text="Flex"></qds-button>
+    <qds-button class="flex-1" text="Layout"></qds-button>
+    <qds-button class="flex-1" text="Buttons"></qds-button>
+  </div>
+</div>
+```
+
+### Importing
+
+<CherryPickComponent
+  importScriptName="qds-tabbar"
+  bundlerFunctionName="defineCustomElementQdsTabbar"
+  frameworksComponentName="QdsTabbar"
+></CherryPickComponent>
+
+### Properties
+
+<StencilApiTable
+  componentTag="qds-tabbar"
+  category="props"
+  data={stencilDocs}
+/>
+
+### Events
+
+<StencilApiTable
+  componentTag="qds-tabbar"
+  category="events"
+  data={stencilDocs}
+/>
+
+### Methods
+
+<StencilApiTable
+  componentTag="qds-tabbar"
+  category="methods"
+  data={stencilDocs}
+/>

@@ -1,0 +1,64 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+intent: Use
+
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+---
+
+import CherryPickComponent from '@site/src/CherryPickComponent'
+import stencilDocs from '@quartzds/core/docs.json'
+import StencilApiTable from '@site/src/StencilApiTable'
+
+## Importing
+
+<CherryPickComponent component="QdsListItem"></CherryPickComponent>
+
+## API
+
+### Properties
+
+<StencilApiTable
+  componentTag="qds-list-item"
+  category="props"
+  data={stencilDocs}
+/>
+
+### Events
+
+<StencilApiTable
+  componentTag="qds-list-item"
+  category="events"
+  data={stencilDocs}
+/>
+
+### Methods
+
+<StencilApiTable
+  componentTag="qds-list-item"
+  category="methods"
+  data={stencilDocs}
+/>
+
+## Implementation tips
+
+### Truncation
+
+List item has 3 sections of text.
+
+- `text` is truncated in 2 lines
+- `subtitle` is truncated in 5 lines
+- `kicker` is truncated in 1 line.
+
+```tsx live
+<qds-list-item
+  text="Text: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Aliquam sem fringilla ut morbi tincidunt. Faucibus vitae aliquet nec ullamcorper sit amet. Aliquam faucibus purus in massa tempor nec feugiat nisl pretium. Turpis massa sed elementum tempus egestas. Tincidunt nunc pulvinar sapien et ligula ullamcorper malesuada proin libero. Ac tincidunt vitae semper quis lectus nulla at. Morbi non arcu risus quis. Quam pellentesque nec nam aliquam. Curabitur gravida arcu ac tortor. Eget lorem dolor sed viverra ipsum nunc aliquet. Mi proin sed libero enim sed. Egestas purus viverra accumsan in nisl nisi scelerisque eu ultrices. Enim sed faucibus turpis in eu mi bibendum. Quis vel eros donec ac odio tempor."
+  subtitle="Subtitle: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Aliquam sem fringilla ut morbi tincidunt. Faucibus vitae aliquet nec ullamcorper sit amet. Aliquam faucibus purus in massa tempor nec feugiat nisl pretium. Turpis massa sed elementum tempus egestas. Tincidunt nunc pulvinar sapien et ligula ullamcorper malesuada proin libero. Ac tincidunt vitae semper quis lectus nulla at. Morbi non arcu risus quis. Quam pellentesque nec nam aliquam. Curabitur gravida arcu ac tortor. Eget lorem dolor sed viverra ipsum nunc aliquet. Mi proin sed libero enim sed. Egestas purus viverra accumsan in nisl nisi scelerisque eu ultrices. Enim sed faucibus turpis in eu mi bibendum. Quis vel eros donec ac odio tempor."
+  kicker="Kicker: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+></qds-qds-list-item>
+```

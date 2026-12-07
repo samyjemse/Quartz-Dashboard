@@ -1,0 +1,241 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: Do / Don't
+
+# Writing settings
+intent: Use
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Expert
+
+# Content overview
+summary:
+  Use the Do and Dont components to present recommended and discouraged
+  practices side by side with instructions, examples, and optional custom
+  content styling.
+answersTo:
+  - How do I use the Do and Dont components?
+  - How do I display Do and Don't examples side by side?
+  - How do I add instructions to a Do or Don't block?
+  - What kind of content can I place inside Do and Dont blocks?
+  - How does the Dont component show the strike-through line?
+  - How do I customize the content classes of a Do or Don't block?
+  - When should I use Do and Don't examples in Quartz docs?
+topics:
+  - Do and Dont components
+  - Writing guidelines
+  - Example blocks
+  - Instructions
+  - Illustrative content
+  - Side-by-side layouts
+  - Custom content classes
+---
+
+import IconHeader from '@site/src/IconHeader'
+import { TwoCols } from '@site/src/Columns'
+import { Do, Dont } from '@site/src/DoDont'
+
+<IconHeader icon="check-circle">
+
+# Do / Don't
+
+Highlight important guidelines with examples.
+
+</IconHeader>
+
+## Setup
+
+First, import the Card component at the top of your Markdown content:
+
+{/* prettier-ignore-start */}
+```md title="myPage.mdx"
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+title: My markdown page
+---
+
+import { TwoCols } from '@site/src/Columns'
+import { Do, Dont } from '@site/src/DoDont'
+```
+{/* prettier-ignore-end */}
+
+:::careful Mind the `{` curly braces `}`!
+
+Because both components are grouped into the same package, we must add curly
+braces around the name of the components we import.
+
+:::
+
+Then, add the `<Do>` and `<Dont>` components in your content:
+
+{/* prettier-ignore-start */}
+```jsx
+<Do>
+
+This the **good** example. Don't forget empty lines around Markdown content.
+
+</Do>
+<Dont>
+
+This the **bad** example. Don't forget empty lines around Markdown content.
+
+</Dont>
+```
+{/* prettier-ignore-end */}
+
+## Displaying in columns
+
+Most of the time, you want to display Do and Don't on the same line. Use [Column
+components][] with their `nomargin` flag to display them side-by-side:
+
+{/* prettier-ignore-start */}
+```jsx
+<TwoCols>
+<Do>
+
+This the **good** example. Don't forget empty lines around Markdown content.
+
+</Do>
+<Dont>
+
+This the **bad** example. Don't forget empty lines around Markdown content.
+
+</Dont>
+</TwoCols>
+```
+{/* prettier-ignore-end */}
+
+<TwoCols>
+<Do>
+
+This the **good** example. Don't forget empty lines around Markdown content.
+
+</Do>
+<Dont>
+
+This the **bad** example. Don't forget empty lines around Markdown content.
+
+</Dont>
+</TwoCols>
+
+## Instructions
+
+Use the `instructions` property to describe the practice of the Do/Don't block:
+
+{/* prettier-ignore-start */}
+```jsx
+<TwoCols>
+<Do instructions="Follow the guidelines">
+
+This the **good** example. Don't forget empty lines around Markdown content.
+
+</Do>
+<Dont instructions="Break from the guidelines">
+
+This the **bad** example. Don't forget empty lines around Markdown content.
+
+</Dont>
+</TwoCols>
+```
+{/* prettier-ignore-end */}
+
+<TwoCols>
+<Do instructions="Follow the guidelines">
+
+This the **good** example. Don't forget empty lines around Markdown content.
+
+</Do>
+<Dont instructions="Break from the guidelines">
+
+This the **bad** example. Don't forget empty lines around Markdown content.
+
+</Dont>
+</TwoCols>
+
+## Illustrative content
+
+Add illustrative content between the `<Do>`/`<Dont>` tags. It can be anything
+from a simple image to a complex code constructs. When examples are simple
+enough, use Markdown as usual.
+
+Content is centered horizontally and vertically by default. You can change that
+using [custom content classes](#custom-classes).
+
+Note that the `<Dont>` component automatically draws the red strike-through
+line:
+
+{/* prettier-ignore-start */}
+```jsx
+<TwoCols>
+<Do instructions="Follow the guidelines">
+
+![](do-example.svg)
+
+</Do>
+<Dont instructions="Break from the guidelines">
+
+![](dont-example.svg)
+
+</Dont>
+</TwoCols>
+```
+{/* prettier-ignore-end */}
+
+<TwoCols>
+<Do instructions="Follow the guidelines">
+
+![](do-example.svg)
+
+</Do>
+<Dont instructions="Break from the guidelines">
+
+![](dont-example.svg)
+
+</Dont>
+</TwoCols>
+
+## Advanced options
+
+These options help adjusting to specific contexts. Use them with care and ask
+for a developer review.
+
+### Custom content classes
+
+Use the `contentClassName` property to set additional classes to the
+illustrative content (e.g. within the box), typically Tailwind layout helpers.
+
+This is useful to change alignment, background, etc. for non-trivial examples
+built from code:
+
+```jsx
+<Dont
+  instructions="Mix sizes between controls"
+  contentClassName="qds-controls !flex-row flex-wrap"
+>
+  <qds-label inline text="Standard"></qds-label>
+  <qds-switch inline></qds-switch>
+  <qds-input size="large" value="Large"></qds-input>
+  <qds-button size="small" text="Small"></qds-button>
+</Dont>
+```
+
+<Dont
+  instructions="Mix sizes between controls"
+  contentClassName="qds-controls !flex-row flex-wrap"
+>
+  <qds-label inline text="Standard"></qds-label>
+  <qds-switch inline></qds-switch>
+  <qds-input size="large" value="Large"></qds-input>
+  <qds-button size="small" text="Small"></qds-button>
+</Dont>
+
+[Column components]:
+  /contribute/writing-for-quartz/docusaurus-components/columns/

@@ -1,0 +1,189 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+intent: Use
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+
+# Content overview
+summary:
+  Detailed guide to button properties, covering text, icons, importance levels,
+  actions, disabled state, and platform/theme variations.
+answersTo:
+  - What properties are available for buttons?
+  - How do I set button text?
+  - How do I add icons to buttons?
+  - What importance levels are available?
+  - What action types can buttons have?
+  - How do I disable a button?
+  - What platforms and themes are supported?
+topics:
+  - Button properties
+  - Text labels
+  - Icon configuration
+  - Importance levels
+  - Button actions
+  - Disabled state
+  - Platform and theme support
+---
+
+import { TwoCols } from '@site/src/Columns'
+import { Careful, Do, Dont, Example } from '@site/src/DoDont'
+import stencilDocs from '@quartzds/core/docs.json'
+import StencilApiTable from '@site/src/StencilApiTable'
+
+- Buttons follow the transversal [Control size][size-principle] principles. Use
+  the `standard` size unless you're in one of the specific contexts described on
+  that page.
+- Buttons follow the transversal [Importance][] principle through the
+  `importance` property. Use the `standard` importance for the majority of
+  buttons.
+
+## Available component properties
+
+<StencilApiTable
+  componentTag="qds-button"
+  category="props"
+  data={stencilDocs}
+/>
+
+## Property details
+
+### Text
+
+This property defines the label within the component.
+
+```tsx live
+<qds-button text="Button"></qds-button>
+```
+
+### Icon
+
+The `icon-name` property defines the visual icon that will go with the
+component.
+
+**Note:** Quartz pulls from the `default` icon library. To use a different one,
+specify another library using the `icon-library` property.
+
+```tsx live
+<qds-button icon-name="alarm-clock" text="Set alarm"></qds-button>
+```
+
+### Importance
+
+The `importance` property defines the item’s visual style. Use it to convey its
+level of emphasis or semantic meaning within the interface.
+
+```tsx live
+<qds-button importance="emphasized" text="Save and exit"></qds-button>
+```
+
+### Action
+
+The `action` property defines what the button will do upon activating.
+
+#### Next
+
+```tsx live
+<qds-button href="https://example.com/" action="next" text="Next"></qds-button>
+```
+
+#### Dropdown
+
+```tsx live
+<div class="qds-controls qds-related flex-col">
+  <qds-button
+    id="simple-multi-select"
+    text="Select"
+    action="dropdown"
+  ></qds-button>
+  <qds-dropdown target="#simple-multi-select">
+    <div class="flex flex-col">
+      <qds-list-item
+        list-action="multiselect"
+        divider="hide"
+        text="This is option 1"
+      ></qds-list-item>
+      <qds-list-item
+        list-action="multiselect"
+        divider="hide"
+        text="This is option 2"
+      ></qds-list-item>
+    </div>
+  </qds-dropdown>
+</div>
+```
+
+### Disabled
+
+Use this property to render a button inactive.
+
+```tsx live
+<qds-button disabled text="Save"></qds-button>
+```
+
+## Themes and responsiveness
+
+Quartz offers different modes to customize the component’s appearance:
+
+- two collections with four modes for different **platforms**
+- two modes for **themes**.
+
+:::tip Figma tip
+
+In Figma, the mode change is done via the Apply variable mode icon button within
+the Appearance section in the right-hand panel:
+
+![](figma-tip-variable-mode.webp)
+
+:::
+
+### Platforms
+
+Quartz offers distinct desktop and mobile versions of its components for
+improved accessibility and usability. The differences include: spacing, gaps,
+padding, font sizes, trigger sizes, etc.
+
+<TwoCols>
+  
+<Example chipText='Smartphone • 320–767px' chipIcon='mobile-phone' contentClassName="qds-platform-mobile" theme="light">
+
+![](https://placehold.co/322x200/webp?text=Smartphone%0Acode%20example)
+
+</Example>
+
+<Example chipText='Desktop • > 1280px' chipIcon='laptop-front' theme="light">
+
+![](https://placehold.co/322x200/webp?text=Desktop%0Acode%20example)
+
+</Example>
+
+</TwoCols>
+
+### Themes
+
+Quartz components are available in both Light and Dark mode for all their
+variants.
+
+<TwoCols>
+
+<Example chipText='Light'  chipIcon='sun' theme="light">
+
+![](https://placehold.co/322x200/webp?text=Light%20theme%0Acode%20example)
+
+</Example>
+
+<Example chipText='Dark'  chipIcon='moon' theme="dark">
+
+![](https://placehold.co/322x200/black/gray/webp?text=Dark%20theme%0Acode%20example)
+
+</Example>
+
+</TwoCols>
+
+[importance]: /learn/design-essentials/importance/
+[size-principle]: /learn/design-essentials/controls#size/

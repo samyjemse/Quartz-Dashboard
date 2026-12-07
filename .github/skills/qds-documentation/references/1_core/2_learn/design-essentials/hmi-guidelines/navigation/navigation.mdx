@@ -1,0 +1,141 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: Navigation
+sidebar_position: 500
+
+# Writing settings
+intent: Learn
+voice: Authoritative
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+
+# Content overview
+summary:
+  Defines navigation as the set of actions and techniques to guide users within
+  an application, covering HMI navigation principles, functional consistency,
+  hierarchical menus, and key interactions.
+answersTo:
+  - What is navigation in HMI design?
+  - How should navigation reflect operator needs?
+  - What is functional consistency in navigation?
+  - What are the benefits of hierarchical menu interfaces?
+  - How do short press and long press work on keys?
+  - What keys are used for navigation?
+  - How many keys are needed for hierarchical navigation?
+topics:
+  - Navigation definition
+  - HMI navigation
+  - Functional consistency
+  - Hierarchical menus
+  - Key interactions
+  - Short press
+  - Long press
+---
+
+import IconHeader from '@site/src/IconHeader'
+import { ThreeCols } from '@site/src/Columns'
+import Card from '@site/src/Card'
+
+<IconHeader icon="arrows-horizontal-vertical">
+
+# Navigation
+
+Navigation is the set of actions and techniques used to guide users within an
+application so they can achieve their goals and interact effectively with the
+product.
+
+Efficient navigation plays a central role in a positive user experience. Users
+approach an application with specific goals and expectations, and navigation
+helps them solve problems and meet their needs.
+
+</IconHeader>
+
+## Navigation through HMI
+
+Navigation must be simple and efficient.
+
+![](navigation-illustration.svg#center)
+
+The most important information and actions are those that can be accessed most
+quickly (home page or first level of navigation).
+
+Navigation must reflect the operator's needs, i.e., meet their most important
+needs in the upper levels of navigation. All information and functions within
+the application should be categorized and organized in a logical tree.
+
+## Functional Consistency
+
+For a seamless user experience, all our applications should maintain consistent
+functionality across platforms.
+
+This includes:
+
+<ThreeCols>
+
+<Card center icon="scenery-multiple">
+
+Uniform pictograms, menu nomenclature, wording, and functional definitions.
+Across applications, these elements should remain identical.
+
+</Card>
+
+<Card center icon="dots-9-grid">
+
+Consistent navigation structure and menu layout. For functions that serve the
+same purpose, the navigation and menu layout should be identical.
+
+</Card>
+
+<Card center icon="pages-clock">
+
+Use a limited number of screen templates and help users identify navigation
+patterns more easily.
+
+</Card>
+
+</ThreeCols>
+
+## Hierarchical menu interfaces
+
+Hierarchical menu interfaces are efficient, reduce cognitive load, and manage
+complex information in a user-friendly way.
+
+![](hierarchical-menu.svg#center)
+
+A hierarchical navigation tree facilitates user exploration of the interface by
+presenting options in a well-organized and structured manner.
+
+This approach offers several advantages:
+
+- **Enhanced usability**: it simplifies navigation and makes the interface more
+  intuitive.
+- **Reduced errors**: the structured layout reduces the potential for user
+  mistakes during interaction.
+- **Proven effectiveness**: hierarchical navigation trees are a widely adopted
+  design pattern.
+- **Efficient interaction**: with only four keys required for navigation, a
+  clear information hierarchy supports efficient use.
+
+This model is well suited to the context of an embedded HMI.
+
+## Keys
+
+The "OK", "back", and directional arrow keys can be operated using either a
+short press or a long press.
+
+A long press, as defined by the ISO 9241-410:2008 standard, refers to a key
+actuation lasting beyond 500 milliseconds, with an upper threshold set at 750
+milliseconds.
+
+![](keys-illustration.svg#center)
+
+| Keys            | Short press                       | Long press                        |
+| --------------- | --------------------------------- | --------------------------------- |
+| OK              | validate                          | save changes                      |
+| Back            | unvalidate, go back               | exit changes, return to main page |
+| Navigation keys | move focus, change value settings | fast scroll                       |

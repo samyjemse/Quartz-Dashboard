@@ -1,0 +1,124 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+intent: Use
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+---
+
+import CherryPickComponent from '@site/src/CherryPickComponent'
+import stencilDocs from '@quartzds/core/docs.json'
+import StencilApiTable from '@site/src/StencilApiTable'
+
+## Importing
+
+### Tabbar
+
+<CherryPickComponent component="qds-tabbar"></CherryPickComponent>
+
+### Tab
+
+<CherryPickComponent component="qds-tab"></CherryPickComponent>
+
+### Icon tab
+
+<CherryPickComponent component="qds-icon-tab"></CherryPickComponent>
+
+## API
+
+### Events
+
+#### Tabbar
+
+<StencilApiTable
+  componentTag="qds-tabbar"
+  category="events"
+  data={stencilDocs}
+/>
+
+#### Tab
+
+<StencilApiTable componentTag="qds-tab" category="events" data={stencilDocs} />
+
+#### Icon tab
+
+<StencilApiTable
+  componentTag="qds-icon-tab"
+  category="events"
+  data={stencilDocs}
+/>
+
+## Implementation tips
+
+### Consistent usage
+
+Use `qds-tab` for most tab bars, including: tabs that combine text with badges,
+supporting icons, subtitles, or tags. Use `qds-icon-tab` only when the icon is
+the primary recognition cue, and the interface is designed to be scanned
+visually.
+
+Avoid mixing `qds-tab` and `qds-icon-tab` within the same tab bar. Keeping one
+tab type per bar makes the navigation pattern easier to scan. It also preserves
+visual consistency.
+
+### Expandable and closable tabs
+
+Use the `action` property when a tab needs an additional action, such as an
+"Expand" indicator or a "Close" control. Use `action="expandable"` when the tab
+switches or reveals related content, and `action="closable"` when users must be
+able to remove a tab from the set.
+
+Closable tabs emit the `qdsClose` event, which you can use to remove the tab or
+trigger application-specific cleanup. Expandable tabs provide the visual cue,
+but the expanded behavior still needs to be implemented in your application
+logic.
+
+### Truncation
+
+Tab labels are not truncated by default. Keep tab text short and scannable, and
+avoid using long labels that force the tabbar to grow or overflow unnecessarily.
+
+When a label needs more context, consider rewriting it, moving details into a
+subtitle, or exposing the full text in the associated panel instead.
+
+### Custom width
+
+By default, tab bars size themselves to fit their content. Use the `width` CSS
+property as you usually do to set a custom width.
+
+For example, you can use the `w-full` or `flex-1` utility classes from our
+[Tailwind preset](/build/installation/web-platform-setup#install-tailwind):
+
+```jsx live
+<div class="qds-controls qds-unrelated">
+  <qds-tabbar>
+    <qds-tab
+      text="Default width"
+      panel="#default-width-panel"
+      selected
+    ></qds-tab>
+    <qds-tab text="Details" panel="#default-width-details"></qds-tab>
+  </qds-tabbar>
+
+  <qds-tabbar class="w-full">
+    <qds-tab text="Full width" panel="#full-width-panel" selected></qds-tab>
+    <qds-tab text="Details" panel="#full-width-details"></qds-tab>
+    <qds-tab text="History" panel="#full-width-history"></qds-tab>
+  </qds-tabbar>
+
+  <div class="qds-controls qds-related flex-row w-full">
+    <qds-tabbar class="flex-1">
+      <qds-tab text="Flex item" panel="#flex-item-panel" selected></qds-tab>
+      <qds-tab text="Details" panel="#flex-item-details"></qds-tab>
+    </qds-tabbar>
+    <qds-tabbar class="flex-1">
+      <qds-tab text="Second item" panel="#second-item-panel" selected></qds-tab>
+      <qds-tab text="Details" panel="#second-item-details"></qds-tab>
+    </qds-tabbar>
+  </div>
+</div>
+```

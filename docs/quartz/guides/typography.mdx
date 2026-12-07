@@ -1,0 +1,318 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: Quartz in a nutshell
+hide_table_of_contents: true
+
+# Writing settings
+intent: Grow
+voice: Inspiring
+tone: Casual
+density: Concise
+audience: Beginner
+
+# Content overview
+summary:
+  'An overview of the Quartz ecosystem, its four pillars, core values, and how
+  teams can engage with the system.'
+answersTo:
+  - 'What is Quartz and what does it provide?'
+  - 'Why should teams use Quartz?'
+  - 'What are the core values of Quartz?'
+  - 'How does Quartz use Facets to stay flexible?'
+  - 'What is the Quartz Core team and what does it do?'
+  - 'How can people get involved with Quartz?'
+  - 'What projects are already using Quartz?'
+topics:
+  - Quartz ecosystem
+  - Quartz pillars
+  - Guidelines
+  - Designer Kit
+  - Developer Kit
+  - Community
+  - Facets
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl'
+import Card from '@site/src/Card'
+import { FourCols, ThreeCols, TwoCols } from '@site/src/Columns'
+import IconHeader from '@site/src/IconHeader'
+import LottiePlayer from '@site/src/LottiePlayer'
+
+import BannerAlign from './banner-align.svg'
+import BannerImprove from './banner-improve.svg'
+import BannerSpeedUp from './banner-speed-up.svg'
+import GreenPath1 from './green-path-1.svg'
+import GreenPath2 from './green-path-2.svg'
+import GreenPath3 from './green-path-3.svg'
+import GreenPath4 from './green-path-4.svg'
+import GreenPath5 from './green-path-5.svg'
+import GreenPath6 from './green-path-6.svg'
+import PatternConsistency from './pattern-consistency.png'
+import PatternEfficiency from './pattern-efficiency.png'
+import PatternTransparency from './pattern-transparency.png'
+import QuartzLogoCoreTeam from './quartz_logo_core_team.json'
+import QuartzLogoFacets from './quartz_logo_facets.json'
+
+<IconHeader icon="sparkles">
+
+# Quartz in a nutshell
+
+Quartz is an ecosystem that turns Schneider Electric digital standards into
+shared, ready-to-use assets, guidance, and support for designers and developers.
+
+</IconHeader>
+
+<GreenPath1 className="block mx-auto" />
+
+<FourCols>
+  <Card subdued center title="Guidelines" icon="compasses">
+
+Documentation that explains Schneider&nbsp;Electric digital standards and how to
+apply them.
+
+  </Card>
+  <Card subdued center title="Designer Kit" icon="squares-right-angles">
+
+Figma libraries that help designers build user interfaces quickly and
+consistently.
+
+  </Card>
+  <Card subdued center title="Developer Kit" icon="spanner-hammer">
+
+Libraries and tools that help developers implement user interfaces consistently.
+
+  </Card>
+  <Card subdued center title="Community" icon="waves-left-right">
+
+A welcoming network where teams can ask questions, share practices, and support
+each other.
+
+  </Card>
+</FourCols>
+
+<Card title="Quartz is **open, neat**, and **steady**">
+  <ThreeCols nomargin level="subsection">
+    <Card subdued heroImage={PatternTransparency}>
+
+Quartz promotes **transparency** so teams can share work, learn from one
+another, and move forward together.
+
+    </Card>
+    <Card subdued heroImage={PatternEfficiency}>
+
+Quartz improves **efficiency** by bringing assets, documentation, and support
+into one ecosystem.
+
+    </Card>
+    <Card subdued heroImage={PatternConsistency}>
+
+Quartz builds on proven standards and practices to support **consistency** and
+long-term scale.
+
+    </Card>
+
+  </ThreeCols>
+</Card>
+
+---
+
+<TwoCols ratio="2-3" className="items-center">
+
+<LottiePlayer src={QuartzLogoFacets} loop autoplay />
+
+<Card subdued title="Quartz uses the concept of **Facets**">
+
+Facets help Quartz stay flexible without losing cohesion. Built around the
+Quartz Core, they let teams extend the system for specific contexts and domains.
+Teams can reuse Facets across products, move faster within a focused scope, and
+bring widely adopted patterns back into the Quartz Core.
+
+<qds-button size="large" text="Discover our Facets"
+href={useBaseUrl('/learn/system-foundations/facets/')}/>
+
+</Card>
+
+</TwoCols>
+<TwoCols ratio="2-3" className="items-center">
+
+<LottiePlayer src={QuartzLogoCoreTeam} loop autoplay />
+
+<Card subdued title="Introducing the **Quartz Core team**">
+
+The Quartz Core team includes a design system manager, designers, and developers
+who work full time on Quartz. The team:
+
+- **Designs**, builds, and maintains the Core libraries
+- **Onboards** and supports project teams
+- **Guides** the evolution of Quartz
+- **Maintains** the quality of Quartz assets
+
+<qds-button className="self-start" size="large" text="Connect with the Team"
+href={useBaseUrl('/interact/join-the-community/')}/>
+
+</Card>
+
+</TwoCols>
+
+<GreenPath2 className="block mx-auto" />
+
+## **Why** use Quartz
+
+<ThreeCols>
+
+<Card
+  heroImage={BannerSpeedUp}
+  title="**Speed up** your process"
+>
+
+**Reduce project costs** with reusable libraries for designers and developers.
+
+Faster implementation shortens time to market.
+
+</Card>
+
+<Card
+  heroImage={BannerImprove}
+  title="**Improve** your user experience"
+>
+
+Spend less time rebuilding common screens and more time focusing on **user
+needs**.
+
+Quartz helps teams deliver a **consistent brand experience** across applications
+and websites.
+
+</Card>
+
+<Card
+  heroImage={BannerAlign}
+  title="**Align** design and code"
+>
+
+Use a **shared language** across design and development to reduce handoff
+friction.
+
+Connect with the Quartz community for support and to help improve the system.
+
+</Card>
+
+<IconHeader icon="light-bulb-on" level="section" className="md:col-span-2 xl:col-span-3" nomargin>
+
+### Quartz supports **your expertise**
+
+Quartz supports UX work; it does not replace it. By handling shared patterns and
+assets, Quartz gives teams more time to research and solve user problems.
+
+Quartz also makes room for domain expertise. Facets help teams share specialized
+knowledge and proven patterns in one place.
+
+</IconHeader>
+</ThreeCols>
+
+<GreenPath3 className="block mx-auto" />
+
+## What **people are saying** about Quartz
+
+<TwoCols ratio="2-3">
+
+<div>
+
+**Peter Von Lochow** \
+Technical Manager at Building Advisor
+
+</div>
+
+> "Quartz Design System **helped us kickstart the development**. Getting a first
+> PoC deployed that we then could then iteratively add features to instead of
+> spending a lot of time implementing infrastructure."
+
+<div>
+
+**Benjamin Hamelin** \
+Product Owner at DCES
+
+</div>
+
+> "Quartz allows to use **consistent UI components** between SE applications."
+
+<div>
+
+**Guillaume Brialon** \
+Lead Developer at EcoStruxure Microgrid Advisor
+
+</div>
+
+> "Using the Quartz Design System really **sped up our development workflow** by
+> two months. The flexibility of the library helps us achieve our goals very
+> easily, thereby the UX/UI guidelines were **easy to reach, understand, and
+> implement**. Thank you for this great initiative."
+
+</TwoCols>
+
+## Projects already using Quartz
+
+:::soon
+
+Discover how teams across Schneider Electric are building with Quartz.
+
+<qds-button size="large" text="Visit the Projects Gallery"
+href={useBaseUrl('/interact/project-gallery/')}
+className="self-start"></qds-button>
+
+:::
+
+---
+
+<GreenPath4 />
+
+## Navigate the **Quartz platform**
+
+<GreenPath5 />
+
+<Card title="**Learn** the foundations">
+
+Start with Quartz foundations, guiding principles, and core design concepts.
+
+<qds-button importance="emphasized" size="large" text="Start learning"
+href={useBaseUrl('/learn/first-steps/')}/>
+
+</Card>
+
+<GreenPath6 />
+
+<Card subdued title="**Build** with the reference materials">
+
+Set up your environment and use Quartz templates, components, and reference
+material.
+
+<qds-button size="large" text="Setup your project"
+href={useBaseUrl('/build/quick-start/')}/>
+
+</Card>
+
+<GreenPath6 />
+
+<Card subdued title="**Interact** with the community">
+
+Meet contributors, users, and ambassadors, get support, and help shape the
+future of Quartz.
+
+<qds-button size="large" text="Connect with the community"
+href={useBaseUrl('/interact/join-the-community/')}/>
+
+</Card>
+
+<GreenPath6 />
+
+<Card subdued title="**Stay** up to date">
+
+Stay current with releases and announcements.
+
+<qds-button size="large" text="Discover what's new"
+href={useBaseUrl('/discover/whats-new/')}/>
+
+</Card>

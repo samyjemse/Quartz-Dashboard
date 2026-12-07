@@ -1,0 +1,298 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+intent: Discover
+
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+---
+
+import { TwoCols } from '@site/src/Columns'
+import { Careful, Do, Dont, Example } from '@site/src/DoDont'
+import StorybookComponentPreview from '@site/src/StorybookComponentPreview'
+
+> A list item is a modular UI element used within lists to display a single
+> piece of information, often accompanied by supporting visuals (such as icons
+> or avatars), metadata, and actions. List items help users scan, compare, and
+> interact with sets of related content efficiently.
+
+<StorybookComponentPreview
+  component="listitem"
+  story="list-item"
+></StorybookComponentPreview>
+
+## General usage
+
+### When to use
+
+- To present a collection of related data, objects, or actions in a list
+- To improve scannability on your page
+- To break down content into bite-sized chunks for easier retention
+
+### Common mistakes
+
+<TwoCols>
+
+<div>
+
+#### List item vs. action item
+
+Action items are typically used for prominent, standalone actions. List items
+are for repeated, contextual actions within a group displaying content to
+interact with.
+
+</div>
+
+<div>
+
+#### List item vs. menu item
+
+Menu items are reserved for navigation or command menus. They often come with a
+distinct interaction pattern (e.g. dropdowns). List items are used for
+presenting data or content.
+
+</div>
+
+</TwoCols>
+
+## Anatomy
+
+Each Quartz component is built on the atomic design approach. Elements
+highlighted refer to nested components that come from Quartz Open.
+
+<figure className="qds-main-subsection qds-theme-light">
+
+![](anatomy.webp)
+
+<figcaption>Anatomy of the `qds-list-item` component</figcaption>
+</figure>
+
+1. Container
+2. Picture (optional)
+3. Icon (optional)
+4. qds-avatar-media (optional)
+5. Kicker (optional)
+6. Title
+7. Subtitle (optional)
+8. qds-badge-counter (optional)
+9. qds-icon-button (optional)
+10. Navigation (optional)
+11. qds-divider (optional)
+12. Focus ring
+
+## Guidelines
+
+:::info Images may not match actual Quartz components
+
+The guidelines demonstrate recommended and discouraged practices concerning the
+use of a component. They shouldn’t be viewed as templates.
+
+:::
+
+### Design guidelines
+
+#### Maintain consistent sizing
+
+Keep your list items the same size. This ensures visual harmony and provides a
+consistent reading experience.
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-maintain-consistent-sizing.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-maintain-consistent-sizing.webp)
+
+</Do>
+
+</TwoCols>
+
+#### Group by content
+
+We recommend grouping items with similar subjects in the same lists. This will
+improve readability and information retention. If you need to create a list with
+various topic-related items, you can add a divider.
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-group-by-content.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-group-by-content.webp)
+
+</Do>
+
+</TwoCols>
+
+#### Use appropriate icons
+
+Clear, familiar iconography is important to help represent the purpose and
+result of the action. Avoid abstract, gimmicky icons to minimize the risk of
+confusion.
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-use-appropriate-icons.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-use-appropriate-icons.webp)
+
+</Do>
+
+</TwoCols>
+
+<TwoCols>
+
+<div>
+
+#### Truncate with tooltips
+
+Your labels should be short (one to three words max). If the label does exceed a
+certain length, apply truncation with an ellipsis (“...”). A tooltip will
+display the full text on hover, in focus states, and for the long press on
+mobile.
+
+:::info
+
+The tooltip has set default behavior. It should be placed according to the
+qds-list-item’s position.
+
+:::
+
+</div>
+
+<Example theme="light">
+
+![](neutral-truncate-with-tooltips.webp)
+
+</Example>
+
+</TwoCols>
+
+<TwoCols>
+
+<div>
+
+#### Avoid visual overload
+
+Don’t add too much text or too many icons. It makes the page look distracting
+and overcrowded, and you end up losing clarity.
+
+</div>
+
+<Dont theme="light">
+
+![](dont-avoid-visual-overload.webp)
+
+</Dont>
+
+</TwoCols>
+
+<TwoCols>
+
+<div>
+
+#### Keep the visuals consistent
+
+Avoid using different templates, or types of visuals, between items in the same
+list. The consistency of illustrations allows the user to focus, capture and
+retain information more easily.
+
+</div>
+
+<Dont theme="light">
+
+![](dont-keep-the-visuals-consistent.webp)
+
+</Dont>
+
+</TwoCols>
+
+### Writing guidlines
+
+#### Keep it short
+
+Single words or simple phrases should be enough for most list labels. Whenever
+possible, avoid full sentences or long, compound phrases.
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-keep-it-short.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-keep-it-short.webp)
+
+</Do>
+
+</TwoCols>
+
+#### Keep it simple
+
+Your labels should be clear, concise and easy to understand. Go for plain
+language (like “get” instead of “obtain”). Avoid jargon, acronyms, idioms or
+phrasal verbs.
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-keep-it-simple.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-keep-it-simple.webp)
+
+</Do>
+
+</TwoCols>
+
+<TwoCols>
+
+<div>
+
+#### Keep it consistent
+
+Sometimes you’ll have single-word lists, sometimes you’ll need full sentences.
+The important thing is to make sure you use consistent punctuation throughout
+your entire interface. We recommend that:
+
+- For single-word lists, or simple phrases, use **lowercase** (unless you’re
+  listing proper nouns and names)
+- For longer sentences, use **sentence case**
+- **Don’t use periods** at the end of your list item sentences
+
+</div>
+
+<Dont theme="light">
+
+![](dont-keep-it-consistent.webp)
+
+</Dont>
+
+</TwoCols>

@@ -1,0 +1,176 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: Guiding principle
+
+# Writing settings
+intent: Use
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Expert
+
+# Content overview
+summary:
+  Learn how to use the GuidingPrinciple component to present principle cards
+  with titles, subtitles, icons, and optional tags such as Quick win, High
+  impact, and In Quartz.
+answersTo:
+  - How do I use the GuidingPrinciple component?
+  - How do I set the title, subtitle, and kicker on a guiding principle card?
+  - How do I add an icon to a guiding principle?
+  - Which tags can I show on a GuidingPrinciple card?
+  - How do I mark a guiding principle as Quick win or High impact?
+  - What kind of content can I place inside GuidingPrinciple?
+  - When should I use the GuidingPrinciple component in Quartz docs?
+topics:
+  - GuidingPrinciple component
+  - Principle cards
+  - Titles and subtitles
+  - Icons
+  - Quick win tag
+  - High impact tag
+  - In Quartz tag
+---
+
+import IconHeader from '@site/src/IconHeader'
+import GuidingPrinciple from '@site/src/GuidingPrinciple'
+import { TwoCols } from '@site/src/Columns'
+
+<IconHeader icon="stars-small-3">
+
+# Guiding principle
+
+Standardized card for guiding principles.
+
+</IconHeader>
+
+## Setup
+
+First, import the Card component at the top of your Markdown content:
+
+```md title="myPage.mdx"
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+title: My markdown page
+---
+
+import GuidingPrinciple from '@site/src/GuidingPrinciple'
+```
+
+Then, add the `<GuidingPrinciple>` component in your content:
+
+{/* prettier-ignore-start */}
+```jsx
+<GuidingPrinciple...options... >
+
+Don't forget empty lines around Markdown content.
+
+</GuidingPrinciple>
+```
+{/* prettier-ignore-end */}
+
+## Title
+
+Use the `title`, `subtitle` and `kicker` properties to set the heading text:
+
+<TwoCols>
+
+{/* prettier-ignore-start */}
+```jsx
+<GuidingPrinciple
+  kicker="A kicker"
+  title="A guiding principle"
+  subtitle="With a short description in subtitle"
+>
+
+Don't forget empty lines around Markdown content.
+
+Use any Markdown content except titles.
+
+</GuidingPrinciple>
+```
+{/* prettier-ignore-end */}
+
+<GuidingPrinciple
+  kicker="A kicker"
+  title="A guiding principle"
+  subtitle="With a short description in subtitle"
+>
+
+Don't forget empty lines around Markdown content.
+
+Use any Markdown content except titles.
+
+</GuidingPrinciple>
+
+</TwoCols>
+
+## Icon
+
+Use the `icon` property to display a large icon to the left of the card. Give
+the name of an icon from the global library:
+
+{/* prettier-ignore-start */}
+```jsx
+<GuidingPrinciple
+  kicker="A kicker"
+  title="A guiding principle"
+  subtitle="With a short description in subtitle"
+  icon="magic-wand"
+>
+
+Don't forget empty lines around Markdown content.
+
+</GuidingPrinciple>
+```
+{/* prettier-ignore-end */}
+
+<GuidingPrinciple
+  kicker="A kicker"
+  title="A guiding principle"
+  subtitle="With a short description in subtitle"
+  icon="magic-wand"
+>
+
+Don't forget empty lines around Markdown content.
+
+</GuidingPrinciple>
+
+## Tags
+
+Set any of the following flags to display their matching tags:
+
+- `quickWin`: Quick win
+- `highImpact`: High impact
+- `inQuartz`: In Quartz
+
+{/* prettier-ignore-start */}
+```jsx
+<GuidingPrinciple
+  title="A guiding principle"
+  icon="cloud-check"
+  quickWin highImpact inQuartz
+>
+
+Don't forget empty lines around Markdown content.
+
+</GuidingPrinciple>
+```
+{/* prettier-ignore-end */}
+
+<GuidingPrinciple
+  title="A guiding principle"
+  icon="cloud-check"
+  quickWin highImpact inQuartz
+>
+
+Don't forget empty lines around Markdown content.
+
+</GuidingPrinciple>

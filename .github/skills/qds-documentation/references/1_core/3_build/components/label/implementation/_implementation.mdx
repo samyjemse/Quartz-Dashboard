@@ -1,0 +1,72 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Writing settings
+intent: Use
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+
+# Content overview
+summary:
+  Implementation guide for the Label component, covering importing, API
+  reference for properties, events, methods, and truncation behavior.
+answersTo:
+  - How do I import the Label component?
+  - What properties are available for Label components?
+  - What events does the Label component emit?
+  - What methods are available for the Label component?
+  - How does truncation work for Labels?
+  - What are implementation tips for Labels?
+topics:
+  - Label importing
+  - Properties API
+  - Events API
+  - Methods API
+  - Truncation behavior
+  - Component implementation
+---
+
+import stencilDocs from '@quartzds/core/docs.json'
+import CherryPickComponent from '@site/src/CherryPickComponent'
+import StencilApiTable from '@site/src/StencilApiTable'
+
+## Importing
+
+<CherryPickComponent component="QdsLabel"></CherryPickComponent>
+
+## API
+
+### Properties
+
+<StencilApiTable componentTag="qds-label" category="props" data={stencilDocs} />
+
+### Events
+
+<StencilApiTable
+  componentTag="qds-label"
+  category="events"
+  data={stencilDocs}
+/>
+
+### Methods
+
+<StencilApiTable
+  componentTag="qds-label"
+  category="methods"
+  data={stencilDocs}
+/>
+
+### Truncation
+
+Your labels will be truncated if they exceed 1 line.
+
+```jsx live
+<qds-label
+  class="w-[100px]"
+  text="A very long text for label which can take several lines"
+></qds-label>
+```

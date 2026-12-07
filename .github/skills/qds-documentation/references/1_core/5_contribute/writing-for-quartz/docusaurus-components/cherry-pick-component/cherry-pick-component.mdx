@@ -1,0 +1,119 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: Cherry pick component
+
+# Writing settings
+intent: Use
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Expert
+
+# Content overview
+summary:
+  Show developers how to import an individual component by using the
+  CherryPickComponent helper with the correct prism and component name.
+answersTo:
+  - How do I use the CherryPickComponent helper?
+  - How do I show cherry-pick import instructions for a component?
+  - How do I choose the correct prism in CherryPickComponent?
+  - What values can I use for the prism property?
+  - How do I set the component property in CherryPickComponent?
+  - How do I document a Core component import?
+  - How do I document a Websites component import?
+topics:
+  - CherryPickComponent
+  - Import instructions
+  - Prism selection
+  - Component property
+  - Core Storybook
+  - Websites Storybook
+  - Developer documentation
+---
+
+import IconHeader from '@site/src/IconHeader'
+import CherryPickComponent from '@site/src/CherryPickComponent'
+
+<IconHeader icon="light-bulb-on">
+
+# Cherry pick component
+
+Tell developers how to import a single component.
+
+</IconHeader>
+
+## Setup
+
+First, import the component at the top of your Markdown content:
+
+```md title="myPage.mdx"
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+title: My markdown page
+---
+
+import CherryPickComponent from '@site/src/CherryPickComponent'
+```
+
+Then, add the `<CherryPickComponent>` component in your content:
+
+{/* prettier-ignore-start */}
+```jsx
+<CherryPickComponent ...options... />
+```
+{/* prettier-ignore-end */}
+
+## Prism
+
+Set the `prism` property to indicate which Storybook should be imported:
+
+- `core` (default): Core prism Storybook
+- `websites`: Websites prism Storybook
+
+{/* prettier-ignore-start */}
+```jsx
+<CherryPickComponent prism="websites"/>
+```
+{/* prettier-ignore-end */}
+
+:::info Websites prism does not display framework integrations
+
+This may change in the future.
+
+:::
+
+## Component
+
+Set the `component` property to the technical name of the component **without
+its prefix**:
+
+{/* prettier-ignore-start */}
+```jsx
+<CherryPickComponent component="button"/>
+```
+{/* prettier-ignore-end */}
+
+## Examples
+
+### Button (core)
+
+```jsx
+<CherryPickComponent component="button" />
+```
+
+<CherryPickComponent component="button" />
+
+### Carousel (websites)
+
+```jsx
+<CherryPickComponent prism="websites" component="block-carousel" />
+```
+
+<CherryPickComponent prism="websites" component="block-carousel" />

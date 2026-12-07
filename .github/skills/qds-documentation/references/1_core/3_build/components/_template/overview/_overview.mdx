@@ -1,0 +1,157 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Writing settings
+intent: Discover
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+
+# Content overview
+summary:
+  This template provides a structured approach for documenting component
+  overviews, including definitions, usage guidelines, anatomy, and design and
+  writing best practices. It includes examples and placeholders for
+  customization.
+answersTo:
+  - What is the purpose and definition of this component?
+  - When should I use this component in my design?
+  - What are common mistakes to avoid when using this component?
+  - What is the anatomy of this component, and how is it structured?
+  - What are the design guidelines for this component?
+  - What are the writing guidelines for this component?
+  - How can I demonstrate best practices and common mistakes for this component?
+topics:
+  - Component definition and purpose
+  - Usage guidelines and best practices
+  - Common mistakes and pitfalls
+  - Component anatomy and structure
+  - Atomic design approach
+  - Design and writing guidelines
+  - Do's and don'ts examples
+---
+
+import { TwoCols } from '@site/src/Columns'
+import { Careful, Do, Dont, Example } from '@site/src/DoDont'
+import StorybookComponentPreview from '@site/src/StorybookComponentPreview'
+
+> Put here the definition of the component.
+>
+> — <cite>Quote the source of the definition with a link.</cite>
+
+<StorybookComponentPreview
+  component="component$"
+  story="component$"
+></StorybookComponentPreview>
+
+## General usage
+
+### When to use
+
+Describe the expected use cases.
+
+### Common mistakes
+
+<TwoCols>
+
+<div>
+
+#### Example mistake
+
+Duplicate this `<div>...</div>` block to add more examples. They will
+automatically distribute over two columns.
+
+</div>
+
+</TwoCols>
+
+## Overview
+
+### Anatomy
+
+Each Quartz component is built on the atomic design approach. Elements
+highlighted refer to nested components that come from Quartz Open.
+
+<figure className="qds-main-subsection qds-theme-light">
+
+![](anatomy.webp)
+
+<figcaption>Anatomy of the `qds-component$` component</figcaption>
+</figure>
+
+1. Element
+2. [`qds-NESTED`](../NESTED/)
+3. Element
+
+## Guidelines
+
+:::info Images may not match actual Quartz components
+
+The guidelines demonstrate recommended and discouraged practices concerning the
+use of a component. They shouldn’t be viewed as templates.
+
+:::
+
+### Design guidelines
+
+Copy/paste template props from below to here.
+
+### Writing guidelines
+
+Copy/paste template props from below to here.
+
+---
+
+#### Two examples
+
+Intro paragraph.
+
+<TwoCols>
+<Dont theme="light">
+
+![](https://placehold.co/300x200/webp?text=Don't)
+
+</Dont>
+<Do theme="light">
+
+![](https://placehold.co/300x200/webp?text=Do)
+
+</Do>
+</TwoCols>
+
+---
+
+<TwoCols>
+<div>
+
+### Single example
+
+Intro paragraph.
+
+</div>
+<Example theme="light">
+
+![](https://placehold.co/300x200/webp?text=Example)
+
+</Example>
+</TwoCols>
+
+---
+
+<TwoCols>
+<div>
+
+### Single Be careful
+
+Intro paragraph.
+
+</div>
+<Careful theme="light">
+
+![](https://placehold.co/300x200/webp?text=Example)
+
+</Careful>
+</TwoCols>

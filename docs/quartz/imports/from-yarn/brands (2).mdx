@@ -1,0 +1,201 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: Color
+sidebar_position: 210
+
+# Writing settings
+intent: Learn
+voice: Authoritative
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+
+# Content overview
+summary:
+  Guidelines for using the color palette in the Quartz design system, including
+  signature colors, themes, status colors, and specialized palettes for alarms,
+  data visualization, and brand communications.
+answersTo:
+  - What colors should I use for the Schneider Electric brand in my application?
+  - How do I implement dark and light themes in the UI?
+  - When and how should I use status colors like red and green?
+  - What are the signature colors and their variations?
+  - How do I ensure color contrast ratios work across themes?
+  - Where can I find color palettes for data visualization and alarms?
+  - How should I use signature colors within an application interface?
+topics:
+  - Signature colors
+  - Theme colors
+  - Status colors
+  - Light and dark modes
+  - Color contrast ratios
+  - Brand identity
+  - Color accessibility
+---
+
+import Card from '@site/src/Card'
+import { ThreeCols } from '@site/src/Columns'
+import IconHeader from '@site/src/IconHeader'
+
+import BannerSignature from './banner-signature.jpg'
+import BannerStatus from './banner-status.jpg'
+import BannerThemes from './banner-themes.jpg'
+
+<IconHeader icon="palette">
+
+# Color
+
+The user interface color palette extends the Schneider&nbsp;Electric palette.
+
+:::careful
+
+This page is currently **under review** and will be updated soon. The contents
+may not reflect the latest state of work.
+
+:::
+
+</IconHeader>
+
+Color expresses our brand values and helps users understand the interface by
+creating visual hierarchy, differentiating information, and drawing attention to
+specific elements.
+
+<ThreeCols>
+  <Card heroImage={BannerSignature} title="Signature">
+    The primary color and its variations that represent Schneider&nbsp;Electric.
+  </Card>
+  <Card heroImage={BannerThemes} title="Themes">
+    Neutral colors used as the foundation of dark and light modes.
+  </Card>
+  <Card heroImage={BannerStatus} title="Status">
+    Colors used to emphasize elements that convey a specific state or type of
+    information.
+  </Card>
+</ThreeCols>
+
+## Signature
+
+The signature colors identify the Schneider Electric brand. The signature colors
+are part of the brand assets and are used in the Schneider Electric logo system.
+
+<figure>
+
+![](signature-palette.svg)
+
+  <figcaption>
+    Original Signature colors: SE Logo Green and SE Life Green.
+  </figcaption>
+</figure>
+
+### Usage in applications
+
+As an extension of the global brand identity, signature colors are used in the
+initial experience: application icons, splash screens, and login or registration
+windows.
+
+Within the application, use signature colors sparingly and concentrate them in
+interactive elements. This reinforces the idea of a brand that is energetic,
+responsive, and lively.
+
+<figure>
+
+![](signature-in-app.svg)
+
+  <figcaption>
+    Signature Green used to highlight core interactive elements on a screen.
+  </figcaption>
+</figure>
+
+To support different interactions and component variants, the signature palette
+has been extended:
+
+<figure>
+
+![](signature-palette-extended.svg)
+
+  <figcaption>Full signature colors palette.</figcaption>
+</figure>
+
+The palette respects color contrast ratios across both dark and light themes:
+
+<figure>
+
+![](signature-palette-themes.svg)
+
+  <figcaption>
+    Signature color distribution across light and dark themes.
+  </figcaption>
+</figure>
+
+## Theme
+
+The theme combines color palettes and attributes. The application theme should
+always follow the user's operating system settings. Themes are mainly composed
+of neutral and grayscale colors:
+
+<figure>
+
+![](theme-palette-full.svg)
+
+  <figcaption>
+    Full theme palette ranging from pure white to pure black.
+  </figcaption>
+</figure>
+
+These colors are distributed across light and dark modes:
+
+<figure>
+
+![](theme-palettes.svg)
+
+  <figcaption>
+    Theme color distribution across light and dark modes.
+  </figcaption>
+</figure>
+
+These colors are applied to UI elements to create depth on the screen and bring
+forward the most important elements.
+
+## Status
+
+Status colors reinforce the meaning of specific types of information.
+
+<figure>
+
+![](status-palettes.svg)
+
+  <figcaption>Status colors on light and dark theme.</figcaption>
+</figure>
+
+Colors can be interpreted differently depending on culture and industry. Some
+users with color vision deficiencies may also have difficulty distinguishing
+certain colors, especially red and green.
+
+For these reasons, status colors should always be accompanied by a symbol
+(shape) or text (description). Refer to the [Accessibility guiding
+principles][accessibility] for additional guidance.
+
+## More Colors
+
+Additional color palettes are available by application domain. The list below is
+not exhaustive and may evolve over time.
+
+### Alarms
+
+This color palette represents alarm levels.
+
+### Data Visualization
+
+These palettes are used in dashboards and charts.
+
+### Brand palette
+
+The brand palette is used for marketing communication. Visit the [Brand
+Portal][brand-colors] for more guidelines.
+
+[accessibility]: /learn/guiding-principles/accessibility/
+[brand-colors]: https://brand.se.com/content/color-palette

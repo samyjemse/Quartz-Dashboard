@@ -1,0 +1,72 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+intent: Use
+
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+---
+
+import CherryPickComponent from '@site/src/CherryPickComponent'
+import stencilDocs from '@quartzds/core/docs.json'
+import StencilApiTable from '@site/src/StencilApiTable'
+
+## Importing
+
+<CherryPickComponent component="QdsMenuItem"></CherryPickComponent>
+
+## API
+
+### Properties
+
+<StencilApiTable
+  componentTag="qds-menu-item"
+  category="props"
+  data={stencilDocs}
+/>
+
+### Events
+
+<StencilApiTable
+  componentTag="qds-menu-item"
+  category="events"
+  data={stencilDocs}
+/>
+
+### Methods
+
+<StencilApiTable
+  componentTag="qds-menu-item"
+  category="methods"
+  data={stencilDocs}
+/>
+
+## Implementation tips
+
+### Truncation
+
+Quartz components all come with specified truncation behavior.
+
+```jsx live
+<qds-menu-item
+  class="w-[100px]"
+  text="A long text for menu item"
+></qds-menu-item>
+```
+
+### Submenu
+
+You can add a submenu to your menu items by inserting other `qds-menu-item`
+components as children.
+
+```jsx live
+<qds-menu-item text="Menu item">
+  <qds-menu-item text="Sub menu item 1"></qds-menu-item>
+  <qds-menu-item text="Sub menu item 2"></qds-menu-item>
+  <qds-menu-item text="Sub menu item 3"></qds-menu-item>
+</qds-menu-item>
+```

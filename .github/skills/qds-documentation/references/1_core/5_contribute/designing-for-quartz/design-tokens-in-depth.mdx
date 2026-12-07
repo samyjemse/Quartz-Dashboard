@@ -1,0 +1,1143 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: Design tokens architecture
+
+# Writing settings
+intent: Learn
+voice: Authoritative
+tone: Neutral
+density: Detailed
+audience: Expert
+
+# Content overview
+summary:
+  A deep dive into Quartz design tokens, covering their architecture, semantic
+  layers, themes, platforms, prisms, brands, infrastructure, and maintenance
+  best practices.
+answersTo:
+  - What are design tokens in Quartz?
+  - How are design tokens structured in Quartz?
+  - What are the semantic layers in Quartz design tokens?
+  - How do themes and platforms work in Quartz?
+  - How do prisms specialize design tokens in Quartz?
+  - How are brands implemented in Quartz design tokens?
+  - How are design tokens transformed into Figma and code assets?
+  - What are the best practices for maintaining design tokens in Quartz?
+  - How are design tokens governed in Quartz?
+topics:
+  - Design tokens
+  - Token architecture
+  - Semantic layers
+  - Themes and platforms
+  - Prisms
+  - Brands
+  - Token transformation
+  - Token governance
+  - Token maintenance
+---
+
+Design tokens are one of the cornerstones of Quartz. They serve the following
+high-level goals:
+
+- **increase design consistency** by organizing design _options_ and _decisions_
+  semantically and using them across the entire system
+- **ensure design and code alignment** by sharing the same vocabulary
+- enable creating themes, platforms, and even brands in a consistent and
+  decoupled way
+
+Design tokens for the whole system are centralized in the Core libraries. The
+Core team maintains them in collaboration with the design leads of the Prism
+teams. The [Tokens governance][tokens-governance] section provides details on
+this topic.
+
+:::note
+
+Diagrams on this page are slightly simplified to keep them easy to read and
+understand. Check the real assets to see the exact implementation.
+
+:::
+
+## What are design tokens?
+
+> Design tokens are a methodology for expressing design decisions in a
+> platform-agnostic way so that they can be shared across different disciplines,
+> tools, and technologies. They help establish a common vocabulary across
+> organizations.
+
+— Definition from the [W3C draft specification][w3c-definition]
+
+:::todo
+
+Quick intro + links to articles
+
+[css-custom-props][]
+
+:::
+
+## Semantic architecture
+
+There are many different ways to organize design tokens. This section describes
+how they're structured in Quartz.
+
+### Semantic layers
+
+Quartz tokens are organized in **semantic layers** that build on top of an
+internal **private** layer:
+
+```mermaid
+flowchart TB
+accTitle: Semantic layers build on top the private primitive layer.
+
+classDef semantic fill:#A8C6D538, stroke:#1664A1, color:#1664A1, stroke-dasharray: 8 4
+
+subgraph primitives["Primitives (design options)"]
+  private["Private tokens"]
+end
+
+subgraph semantic["Semantic (design decisions)"]
+  direction TB
+  Controls:::semantic-->private
+  Common:::semantic-->private
+  content[Content hierarchy]:::semantic-->private
+end
+```
+
+The **Private** layer (also called _Primitives_) defines the exhaustive list of
+**design options** available to build the system: color palettes, font sizes,
+borders, elevations, etc. Tokens in this layer are internal and **can't be used
+directly by consumers**.
+
+Building on top of it, several **semantic layers** organize the **design
+decisions** around several topics:
+
+- the _Content hierarchy_ layer specifies the visual styles reflecting the
+  [Content hierarchy][content-hierarchy] principles;
+- the _Controls_ layer specifies the design decisions shared across interactive
+  controls;
+- the _Common_ layer specifies global design decisions like brand signature
+  colors and shapes, body content, feedback colors, etc.
+
+:::tip Semantic layers don't exist in reality
+
+We use these layers to reason about how we organize tokens from a semantic
+perspective. They do not translate into actionable assets.
+
+Also, we don't include semantic layers in token names to keep them as short as
+possible.
+
+:::
+
+With this approach, components and content elements consume tokens from the
+_semantic layers_ only. In other words, they **build on top of shared design
+decisions** rather than defining specific tokens:
+
+```mermaid
+flowchart TB
+accTitle: Components and templates build on top of
+
+classDef semantic fill:#A8C6D538, stroke:#1664A1, color:#1664A1, stroke-dasharray: 8 4
+
+subgraph semantic["Semantic (design decisions)"]
+  content[Content hierarchy]:::semantic
+  Common:::semantic
+  Controls:::semantic
+end
+
+subgraph components["Components"]
+  Checkbox-->Controls
+  Button-->Controls
+  Button-->Common
+end
+
+subgraph templates["Content elements"]
+  Sections-->content
+  Sections-->Common
+  Panels-->content
+end
+
+```
+
+### Themes and platforms
+
+**Themes** and **Platforms** are the building blocks hosting all the tokens.
+Contrary to the semantic layers, they are real assets consumed by component
+libraries:
+
+- [variable collections][figma-cols-groups] in Figma
+- [CSS stylesheets][css-custom-props] in code (for the web platform)
+
+The semantic layers described before are a way to organize theme and platform
+tokens from a semantic perspective:
+
+```mermaid
+flowchart LR
+accTitle: How tokens from distinct theme and platform sets can belong to the same semantic layer.
+
+classDef commonConcept fill:#C9B6D438, stroke:#7A3898, color:#7A3898, stroke-dasharray: 8 4
+classDef commonToken fill:#C9B6D438, stroke:#7A3898, color:#7A3898
+classDef contentConcept fill:#BBC7A938, stroke:#4D750E, color:#4D750E, stroke-dasharray: 8 4
+classDef contentToken fill:#BBC7A938, stroke:#4D750E, color:#4D750E
+classDef controlsConcept fill:#A8C6D538, stroke:#1664A1, color:#1664A1, stroke-dasharray: 8 4
+
+subgraph semantic[Semantic layers]
+  Controls:::controlsConcept
+  Common:::commonConcept
+  Content:::contentConcept
+end
+
+subgraph Platform
+  text.standard.font.size([text.standard.font.size]):::commonToken
+  main.subsection.border.radius([main.subsection.border.radius]):::contentToken
+  control.border.width([control.border.width])
+end
+
+subgraph Theme
+  text.standard.color([text.standard.color]):::commonToken
+  main.subsection.background.color([main.subsection.background.color]):::contentToken
+  control.border.color([control.border.color])
+end
+
+Common-->text.standard.font.size
+Common-->text.standard.color
+Content-->main.subsection.border.radius
+Content-->main.subsection.background.color
+Controls-->control.border.color
+Controls-->control.border.width
+
+linkStyle 0,1 stroke:#7A3898, stroke-dasharray: 8 4
+linkStyle 2,3 stroke:#4D750E, stroke-dasharray: 8 4
+linkStyle 4,5 stroke:#1664A1, stroke-dasharray: 8 4
+```
+
+There can be any number of themes, sharing the exact same list of tokens, but
+with different values. For example:
+
+| Token name                       | Light   | Dark    |
+| -------------------------------- | ------- | ------- |
+| text.standard.color              | #090B0C | #FFFFFF |
+| main.subsection.background.color | #FAFAFA | #151A1C |
+| control.border.color             | #676F73 | #ABB3B8 |
+
+Similarly, there can be any number of platforms sharing the same list of tokens:
+
+| Token name                    | Desktop | Mobile |
+| ----------------------------- | ------- | ------ |
+| text.standard.font.size       | 16px    | 17px   |
+| main.subsection.border.radius | 12px    | 8px    |
+| control.border.width          | 1px     | 1px    |
+
+:::rule Tokens belong either to themes OR platforms
+
+A token can only belong to themes **OR** platforms, not both. This is why
+**[naming conventions][naming-conventions] are crucial** to avoid naming
+collisions between themes and platforms.
+
+:::
+
+### Prism specialization
+
+Quartz's [layered architecture][quartz-architecture] is (partially) reflected in
+the design tokens: the **Core defines foundational tokens** used accross the
+entire system, but the **Prisms can add or tweak tokens** for their specific
+needs.
+
+This adds another level of organization of the tokens, above the themes and
+platforms. However, **only the differences** are included in the Prism token
+sets (new tokens or overrides). This keeps Prism token sets small:
+
+```mermaid
+flowchart RL
+accTitle: The Websites prism override some core token values and provides additional tokens
+
+classDef core fill:#C9B6D438, stroke:#7A3898, color:#7A3898
+classDef websites fill:#A8C6D538, stroke:#1664A1, color:#1664A1
+classDef websitesOverride fill:#A8C6D538, stroke:#1664A1, color:#1664A1, stroke-dasharray: 8 4
+
+
+subgraph Core
+  subgraph Core-Platform[Platform]
+    direction RL
+    core.text.standard.font.size([text.standard.font.size]):::core
+    core.main.subsection.border.radius([main.subsection.border.radius]):::core
+    core.control.border.width([control.border.width]):::core
+  end
+  subgraph Core-Theme[Theme]
+    core.control.border.color([control.border.color]):::core
+    core.text.standard.color([text.standard.color]):::core
+    core.main.subsection.background.color([main.subsection.background.color]):::core
+  end
+end
+
+subgraph Websites
+  subgraph Web-Platform[Platform]
+    web.main.section-hero.border.radius([main.section-hero.border.radius]):::websites
+  end
+  subgraph Web-Theme[Theme]
+    web.control.border.color([control.border.color]):::websitesOverride
+    web.main.section-hero.background.color([main.section-hero.background.color]):::websites
+  end
+end
+
+web.control.border.color -- overrides --> core.control.border.color
+Websites ~~~ Core
+
+linkStyle 0,1 stroke:#1664A1, color:#1664A1, stroke-dasharray: 8 4
+```
+
+On the consumer side, tokens from a prism will be **merged with the core** to
+provide a **single value for every token**. Looking at the examples above, let's
+assume the following token values:
+
+|          |         | Token                                  | Core    | Websites    |
+| -------- | ------- | -------------------------------------- | ------- | ----------- |
+| Theme    | Light   | control.border.color                   | #676F73 | **#000066** |
+|          |         | text.standard.color                    | #090B0C |             |
+|          |         | main.subsection.background.color       | #FAFAFA |             |
+|          |         | **main.section-hero.background.color** |         | **#F0F1F2** |
+|          | Dark    | (...ditto...)                          |         |             |
+| Platform | Desktop | text.standard.color                    | 16px    |             |
+|          |         | main.subsection.border.radius          | 12px    |             |
+|          |         | control.border.width                   | 1px     |             |
+|          |         | **main.section-hero.border.radius**    |         | **32px**    |
+|          | Mobile  | (...ditto...)                          |         |             |
+
+Someone consuming the Light+Desktop sets **from the Core** will get the
+following 6 tokens:
+
+|          |         | Token                            | Resolved value |
+| -------- | ------- | -------------------------------- | -------------- |
+| Theme    | Light   | control.border.color             | #676F73        |
+|          |         | text.standard.color              | #090B0C        |
+|          |         | main.subsection.background.color | #FAFAFA        |
+| Platform | Desktop | text.standard.color              | 16px           |
+|          |         | main.subsection.border.radius    | 12px           |
+|          |         | control.border.width             | 1px            |
+
+Whereas consuming the Light+Desktop sets **from Core and Websites combined**
+will get the following 8 tokens, one of them being overridden:
+
+|          |         | Token                                  | Resolved value |
+| -------- | ------- | -------------------------------------- | -------------- |
+| Theme    | Light   | control.border.color                   | **#000066**    |
+|          |         | text.standard.color                    | #090B0C        |
+|          |         | main.subsection.background.color       | #FAFAFA        |
+|          |         | **main.section-hero.background.color** | **#F0F1F2**    |
+| Platform | Desktop | text.standard.color                    | 16px           |
+|          |         | main.subsection.border.radius          | 12px           |
+|          |         | control.border.width                   | 1px            |
+|          |         | **main.section-hero.border.radius**    | **32px**       |
+
+This example summarizes how Prism overrides work:
+
+- tokens belonging only to the Core are kept as they are
+- Prism overrides take precedence over existing Core tokens
+- tokens existing only in the Prism scope are invisible to consumers not using
+  that prism.
+
+:::info About Facet overrides
+
+Because Prism overrides already introduce some complexity to the tokens, Quartz
+does not support Facet overrides.
+
+Also, Facets should focus on higher-level patterns and guidelines, building
+mostly on top of the Core and Prism foundations.
+
+If a Facet need specific token adjustments, they must first discuss them with
+the Prism team. If the requested change makes sense, the Prism owners will in
+turn ask the Core team to apply that change, either in the Prism or the Core
+tokens.
+
+:::
+
+### Brands
+
+Finally, **Brands** are the highest level of token organization. A brand
+provides as many themes and platforms as necessary to inject its identity into
+components and templates:
+
+```mermaid
+flowchart
+accTitle: The Schneider Electric brand provides themes and platforms for multiple Prisms
+
+classDef core fill:#C9B6D438, stroke:#7A3898, color:#7A3898
+classDef websites fill:#A8C6D538, stroke:#1664A1, color:#1664A1
+classDef websitesOverride fill:#A8C6D538, stroke:#1664A1, color:#1664A1, stroke-dasharray: 8 4
+
+subgraph Schneider Electric
+direction RL
+
+subgraph Core
+  subgraph Core-Platform[Platform]
+    Core-Desktop(Desktop):::core
+    Core-Mobile(Mobile):::core
+  end
+  subgraph Core-Theme[Theme]
+    Core-Light(Light):::core
+    Core-Dark(Dark):::core
+  end
+end
+
+subgraph Websites
+  subgraph Web-Platform[Platform]
+    Web-Desktop(Desktop):::core
+    Web-Mobile(Mobile):::core
+  end
+  subgraph Web-Theme[Theme]
+    direction RL
+    Web-Light(Light):::core
+    Web-Dark(Dark):::core
+  end
+end
+
+subgraph Applications
+  subgraph Apps-Platform[Platform]
+    Apps-Desktop(Desktop):::core
+    Apps-Mobile(Mobile):::core
+  end
+  subgraph Apps-Theme[Theme]
+    direction RL
+    Apps-Light(Light):::core
+    Apps-Dark(Dark):::core
+  end
+end
+
+end
+
+Websites -- extends and overrides --> Core
+Applications -- extends and overrides --> Core
+```
+
+:::tip Multi-brand capability
+
+With this advanced architecture, any brand can customize the entire Quartz
+ecosystem by cloning the _Schneider Electric_ or _Generic_ brand repository and
+tweaking the design tokens.
+
+Brand customization is described in the _Managing your brand_ (TODO Link)
+section.
+
+:::
+
+## Infrastructure
+
+Design tokens must be the **single source of truth** for both design and code.
+To achieve that, they are specified using JSON files stored in the `tokens`
+package of brand repositories. See the [Generic brand
+tokens][brand-generic-tokens] for an example.
+
+:::careful Known limitation
+
+Currently, consumers can use only the Themes and Platforms from one Prism at a
+time. Because there maybe conflicting Prism overrides for the same token, only
+one Prism can be used.
+
+This causes a problem for projects needing to consume components from multiple
+prisms.
+
+We will investigate this limitation in [this GitHub epic][gh-task-multi-prism].
+
+:::
+
+:::info Design tokens are being standardized
+
+The W3C is [working on a standard JSON format][w3c-tokens-group] for specifying
+design tokens. That format is very close to the current state of Quartz' tokens.
+
+:::
+
+### JSON files
+
+Design tokens are stored in several JSON files, mimicing the [architectural
+principles][tokens-architecture] described before:
+
+- subfolders store the tokens for the Core and the Prism scopes
+- each subfolder provides the following files:
+  - the `private.json` file to store private tokens
+  - the `platform/*.json` files to store the tokens for each platform
+  - the `theme/*.json` files to store the tokens for each theme
+
+In these JSON files, the tokens are in a **raw state**: they can't be consumed
+directly by designers or developers. They must be first [transformed into
+actionable assets][tokens-transforms] for the platforms that Quartz supports.
+
+In the following, we will use this example JSON file tree:
+
+```text
+tokens/
+├─ core/
+│  ├─ platform/
+│  │  ├─ desktop.json
+│  │  └─ mobile.json
+│  ├─ theme/
+│  │  ├─ dark.json
+│  │  └─ light.json
+│  └─ private.json
+│
+├─ websites/
+│  ├─ platform/
+│  │  ├─ desktop.json
+│  │  └─ mobile.json
+│  ├─ theme/
+│  │  ├─ dark.json
+│  │  └─ light.json
+│  └─ private.json
+│
+└─ applications/
+   ├─ platform/
+   │  ├─ desktop.json
+   │  └─ mobile.json
+   ├─ theme/
+   │  ├─ dark.json
+   │  └─ light.json
+   └─ private.json
+```
+
+### Figma assets
+
+In Figma, the Core team uses the [Tokens Studio plugin][tokens-studio-figma] to
+[transform the raw JSON tokens][tokens-transforms-figma] into [variables,
+collections, modes][figma-vars] and [styles][figma-styles].
+
+**All of them are stored in the [Core library][figma-core-lib]**, including the
+specialized ones from the Prisms. This makes consuming the tokens very easy from
+anywhere in and out of the system.
+
+There are two collections in the library: _Theme_ and _Platform_. To account for
+Prism specialization, their modes are combined with each targeted Prism:
+
+- **Theme**
+  - **Dark app**: _Dark_ theme for _Applications_ prism
+  - **Dark website**: _Dark_ theme for _Websites_ prism
+  - **Light app**: _Light_ theme for _Applications_ prism
+  - **Light website**: _Light_ theme for _Websites_ prism
+- **Platform**
+  - **Desktop app**: Desktop theme for _Applications_ prism
+  - **Desktop website**: Desktop theme for _Websites_ prism
+  - **Mobile app**: _Mobile_ theme for _Applications_ prism
+  - **Mobile website**: _Mobile_ theme for _Websites_ prism
+
+:::info Why tokens are centralized in the Core library
+
+Although it would be _conceptually cleaner_ to store Prism variables into their
+respective Prism libraries, Core components must still reflect the overrides
+from those Prisms (for example, the Websites Prism uses a different font).
+
+Figma doesn't provide a way to indicate that a variable from a Prism library
+should override the same variable from the Core library. This behavior can only
+be achieved through collection _modes_, which forces us to put all the tokens in
+the same place.
+
+:::
+
+### Code assets
+
+On the code side, **design tokens are managed by Brand repositories**—for
+example, [the Generic brand repository][brand-generic].
+
+Brand repositories are [monorepos][] providing a `tokens` package storing the
+raw tokens in JSON files, [transforming them into actionable code
+assets][tokens-transforms-code], and releasing those into the
+`@quartzds/<brand>-tokens` package.
+
+This tokens package provides _Theme_ and _Platform_ assets for the Core and
+Prism scopes:
+
+```text
+/packages/tokens/
+├─ tokens/  => JSON files containing the raw tokens (described earlier)
+│  └─ ...
+│
+└─ dist/    => Generated code assets
+   ├─ applications/
+   │  ├─ platforms/
+   │  │  └─ ...
+   │  └─ theme/
+   │      └─ ...
+   ├─ core/
+   │  ├─ platforms/
+   │  │  └─ ...
+   │  └─ theme/
+   │      └─ ...
+   └─ websites/
+       ├─ platforms/
+       │  └─ ...
+       └─ theme/
+           └─ ...
+```
+
+:::important Prism assets already include Core tokens
+
+Assets in the prism folders combine Core tokens with Prism overrides.
+**Consumers must import only the assets from their prism.**
+
+Assets in the `core` folder are provided for projects not using any prism, which
+is highly unlikely in the Schneider Electric context but could make sense for
+some external products.
+
+:::
+
+## Tokens transformation
+
+The raw JSON tokens can't be consumed directly in Figma or code. This section
+explains how they are transformed into actionable assets for each target
+platform.
+
+### Into Figma assets
+
+Raw design tokens are transformed into Figma [variables, collections,
+modes][figma-vars] and [styles][figma-styles] using the [Tokens Studio
+plugin][tokens-studio-figma]. Raw JSON files are displayed as [token
+sets][studio-token-sets] following the same folder hierarchy:
+
+![Tokens sets in the Tokens Studio Figma plugin](assets/tokens-studio-token-sets.jpg)
+
+The _[Multi-dimentional themes][studio-multi-dim]_ plugin feature allows merging
+these token sets into the _Theme_ and _Platform_ collections and modes.
+Individual tokens become variables in those collections.
+
+#### Themes and platforms
+
+The following diagram shows how the token sets are combined to generate the
+_Theme_ and _Platform_ collection and modes for the _Application_ prism:
+
+```mermaid
+flowchart LR
+accTitle: How token sets are combined to generate collections and modes for the _Applications_ prism
+
+classDef tokenSet fill:#C9B6D438, stroke:#7A3898, color:#7A3898
+
+subgraph core
+  core-private[private]:::tokenSet
+  core-theme-dark[theme/dark]:::tokenSet
+  core-theme-light[theme/light]:::tokenSet
+  core-platform-desktop[platform/desktop]:::tokenSet
+  core-platform-mobile[platform/mobile]:::tokenSet
+end
+
+subgraph applications
+  prism-private[private]:::tokenSet
+  prism-theme-dark[theme/dark]:::tokenSet
+  prism-theme-light[theme/light]:::tokenSet
+  prism-platform-desktop[platform/desktop]:::tokenSet
+  prism-platform-mobile[platform/mobile]:::tokenSet
+end
+
+subgraph _Theme_ collection
+  dark-prism[Dark app]
+  light-prism[Light app]
+end
+
+subgraph _Platform_ collection
+  desktop-prism[Desktop app]
+  mobile-prism[Mobile app]
+end
+
+core-private -. ➕ .-> prism-private
+
+core-theme-dark -. ➕ ..-> prism-theme-dark
+core-theme-light -. ➕ ..-> prism-theme-light
+prism-private -. ➕ ..-> prism-theme-dark == generates ==> dark-prism
+prism-private -. ➕ ..-> prism-theme-light == generates ==> light-prism
+
+core-platform-desktop -. ➕ ..-> prism-platform-desktop
+core-platform-mobile -. ➕ ..-> prism-platform-mobile
+prism-private -. ➕ ..-> prism-platform-desktop == generates ==> desktop-prism
+prism-private -. ➕ ..-> prism-platform-mobile == generates ==> mobile-prism
+```
+
+Similarly for the _Websites_ prism:
+
+```mermaid
+flowchart LR
+accTitle: How token sets are combined to generate collections and modes for the _Websites_ prism
+
+classDef tokenSet fill:#C9B6D438, stroke:#7A3898, color:#7A3898
+
+subgraph core
+  core-private[private]:::tokenSet
+  core-theme-dark[theme/dark]:::tokenSet
+  core-theme-light[theme/light]:::tokenSet
+  core-platform-desktop[platform/desktop]:::tokenSet
+  core-platform-mobile[platform/mobile]:::tokenSet
+end
+
+subgraph websites
+  prism-private[private]:::tokenSet
+  prism-theme-dark[theme/dark]:::tokenSet
+  prism-theme-light[theme/light]:::tokenSet
+  prism-platform-desktop[platform/desktop]:::tokenSet
+  prism-platform-mobile[platform/mobile]:::tokenSet
+end
+
+subgraph _Theme_ collection
+  dark-prism[Dark website]
+  light-prism[Light website]
+end
+
+subgraph _Platform_ collection
+  desktop-prism[Desktop website]
+  mobile-prism[Mobile website]
+end
+
+core-private -. ➕ .-> prism-private
+
+core-theme-dark -. ➕ ..-> prism-theme-dark
+core-theme-light -. ➕ ..-> prism-theme-light
+prism-private -. ➕ ..-> prism-theme-dark == generates ==> dark-prism
+prism-private -. ➕ ..-> prism-theme-light == generates ==> light-prism
+
+core-platform-desktop -. ➕ ..-> prism-platform-desktop
+core-platform-mobile -. ➕ ..-> prism-platform-mobile
+prism-private -. ➕ ..-> prism-platform-desktop == generates ==> desktop-prism
+prism-private -. ➕ ..-> prism-platform-mobile == generates ==> mobile-prism
+```
+
+#### Styles
+
+While basic token types are covered by the previous case, **composed tokens also
+need _styles_** to be generated. For example, a typography token is composed of
+several subvalues: font family, font size, font weight, line height, etc.
+
+We use a specific approach for such composed tokens:
+
+- subvalues are transformed into _private variables_ (prefixed with `private`)
+  in the _Theme_ or _Platform_ collections. They are hidden when publishing the
+  library, so that consumers won't be able to use them directly in their
+  designs.
+- the typography token itself is transformed into a Figma _style_, which
+  properties are linked to these variables.
+
+For example, a typography token would generate its subvalues as private
+variables in the _Platform_ collection, as well as a matching Text style to be
+used directly by consumers:
+
+```mermaid
+flowchart LR
+accTitle: How typography tokens are transformed into variables and styles
+
+classDef token fill:#C9B6D438, stroke:#7A3898, color:#7A3898
+
+subgraph _Platform_ tokens
+  subgraph tokens-private[Hidden _private.*_ tokens]
+    token.text.standard.font-family[text.standard.font-family]:::token
+    token.text.standard.font-size[text.standard.font-size]:::token
+    token.text.standard.font-weight[text.standard.font-weight]:::token
+    token.text.standard.line-height[text.standard.line-height]:::token
+  end
+
+  token.text.standard[text.standard]:::token
+
+  token.text.standard -.-> token.text.standard.font-family
+  token.text.standard -.-> token.text.standard.font-size
+  token.text.standard -.-> token.text.standard.font-weight
+  token.text.standard -.-> token.text.standard.line-height
+
+  token.text.standard ~~~ tokens-private
+end
+
+subgraph _Platform_ collection
+  subgraph Hidden _private.*_ variables
+    text.standard.font-family
+    text.standard.font-size
+    text.standard.font-weight
+    text.standard.line-height
+  end
+end
+
+subgraph Text styles
+  text.standard
+end
+
+token.text.standard == generates ==> text.standard
+token.text.standard.font-family == generates ==> text.standard.font-family
+token.text.standard.font-size == generates ==> text.standard.font-size
+token.text.standard.font-weight == generates ==> text.standard.font-weight
+token.text.standard.line-height == generates ==> text.standard.line-height
+text.standard.font-family -.-> text.standard
+text.standard.font-size -.-> text.standard
+text.standard.font-weight -.-> text.standard
+text.standard.line-height -.-> text.standard
+```
+
+With this approach, **when a Platform mode is set on a frame, all labels used in
+content and components are updated**. This is especially useful to toggle
+typographic styles between desktop and mobile platforms.
+
+#### Figma-only tokens
+
+As described before, the same raw tokens are used to generate both Figma and
+code assets. However, some code features do not exist in Figma and we use
+Figma-specific tokens to provide the same experience to Figma users.
+
+These rare tokens are stored in the `tokens/figma-only/*.json` files, which are
+consumed only by the Tokens Studio plugin (they're ignored during code assets
+generation).
+
+For example, the generated CSS stylesheets use the special
+[`system-ui`][css-system-ui] font family to tell the browser to use the
+operating system font of the user. This allows us to use the same _mobile.css_
+stylesheet for all mobile OSes. User's browser will automatically pick the
+appropriate font for its system.
+
+Figma does not provide a similar feature, so we have to define precisely the
+font to use for each mobile platform. To do so, the `tokens/figma-only/ios.json`
+and `tokens/figma-only/android.json` files contain internal token overrides used
+by Tokens Studio when generating the collections.
+
+This leads to additional modes in the _Platform_ collection, which exist only in
+Figma: `Android app`, `Android website`, `iOS app`, and `iOS website`.
+
+### Into code assets
+
+Brand repositories use [Style Dictionary][style-dictionary] to generate
+actionable code assets. Style Dictionary combines the JSON files containing the
+raw tokens and apply [transforms][sd-transforms] to output assets for every
+Prism and target technology.
+
+:::note
+
+Quartz uses [specific transforms from Token Studio][tokens-studio-sd-transforms]
+as well as [custom transform rules][qds-transform-rules] implemented in the
+[`style-dictionary-extensions`][qds-sd-extensions] package.
+
+:::
+
+The Core assets are generated by combining only the JSON files from the `core/`
+subfolder:
+
+```mermaid
+flowchart LR
+accTitle: How tokens JSON files are combined to generate Core assets for developers
+
+classDef json fill:#C9B6D438, stroke:#7A3898, color:#7A3898
+
+subgraph tokens/core/
+  core-private[private.json]:::json
+  core-platform@{shape: st-rect, label: "_Platform_.json"}
+  core-platform:::json
+  core-theme@{shape: st-rect, label: "_Theme_.json"}
+  core-theme:::json
+end
+
+subgraph out-core-platform[dist/core/platform/]
+  css-core-platform@{shape: st-rect, label: "_Platform_.css"}
+  ios-core-platform@{shape: st-rect, label: "_Platform_.swift"}
+  android-core-platform@{shape: st-rect, label: "_Platform_.xml"}
+end
+subgraph out-core-theme[dist/core/theme/]
+  css-core-theme@{shape: st-rect, label: "_Theme_.css"}
+  ios-core-theme@{shape: st-rect, label: "_Theme_.swift"}
+  android-core-theme@{shape: st-rect, label: "_Theme_.xml"}
+end
+
+core-private -. ➕ ..-> core-platform == generates ==> out-core-platform
+core-private -. ➕ ..-> core-theme == generates ==> out-core-theme
+```
+
+Assets for the Websites prism are generated by combining the JSON files from
+both the `core/` and `websites/` folders:
+
+```mermaid
+flowchart LR
+accTitle: How tokens JSON files are combined to generate Websites prism assets for developers
+
+classDef json fill:#C9B6D438, stroke:#7A3898, color:#7A3898
+
+subgraph tokens/core/
+  core-private[private.json]:::json
+  core-platform@{shape: st-rect, label: "_Platform_.json"}
+  core-platform:::json
+  core-theme@{shape: st-rect, label: "_Theme_.json"}
+  core-theme:::json
+end
+
+subgraph tokens/websites/
+  web-private[private.json]:::json
+  web-platform@{shape: st-rect, label: "_Platform_.json"}
+  web-platform:::json
+  web-theme@{shape: st-rect, label: "_Theme_.json"}
+  web-theme:::json
+end
+
+subgraph out-web-platform[dist/websites/platform/]
+  css-web-platform@{shape: st-rect, label: "_Platform_.css"}
+  ios-web-platform@{shape: st-rect, label: "_Platform_.swift"}
+  android-web-platform@{shape: st-rect, label: "_Platform_.xml"}
+end
+subgraph out-web-theme[dist/websites/theme/]
+  css-web-theme@{shape: st-rect, label: "_Theme_.css"}
+  ios-web-theme@{shape: st-rect, label: "_Theme_.swift"}
+  android-web-theme@{shape: st-rect, label: "_Theme_.xml"}
+end
+
+core-private -. ➕ .-> web-private
+core-platform -. ➕ ..-> web-platform
+web-private -. ➕ .-> web-platform == generates ==> out-web-platform
+web-private -. ➕ .-> web-theme == generates ==> out-web-theme
+core-theme -. ➕ ..-> web-theme
+```
+
+Similarly, assets for the Applications prism are generated by combining the JSON
+files from both the `core/` and `applications/` folders:
+
+```mermaid
+flowchart LR
+accTitle: How tokens JSON files are combined to generate Applications prism assets for developers
+
+classDef json fill:#C9B6D438, stroke:#7A3898, color:#7A3898
+
+subgraph tokens/core/
+  core-private[private.json]:::json
+  core-platform@{shape: st-rect, label: "_Platform_.json"}
+  core-platform:::json
+  core-theme@{shape: st-rect, label: "_Theme_.json"}
+  core-theme:::json
+end
+
+subgraph tokens/applications/
+  app-private[private.json]:::json
+  app-platform@{shape: st-rect, label: "_Platform_.json"}
+  app-platform:::json
+  app-theme@{shape: st-rect, label: "_Theme_.json"}
+  app-theme:::json
+end
+
+subgraph out-app-platform[dist/applications/platform/]
+  css-app-platform@{shape: st-rect, label: "_Platform_.css"}
+  ios-app-platform@{shape: st-rect, label: "_Platform_.swift"}
+  android-app-platform@{shape: st-rect, label: "_Platform_.xml"}
+end
+
+subgraph out-app-theme[dist/applications/theme/]
+  css-app-theme@{shape: st-rect, label: "_Theme_.css"}
+  ios-app-theme@{shape: st-rect, label: "_Theme_.swift"}
+  android-app-theme@{shape: st-rect, label: "_Theme_.xml"}
+end
+
+core-private -. ➕ .-> app-private
+core-platform -. ➕ ..-> app-platform
+app-private -. ➕ .-> app-platform == generates ==> out-app-platform
+app-private -. ➕ .-> app-theme == generates ==> out-app-theme
+core-theme -. ➕ ..-> app-theme
+```
+
+Running all the transformations on the [JSON files describe
+above][example-json-tree] would generate this list of outputs:
+
+```text
+dist/
+├─ applications/
+│  ├─ platform/
+│  │  ├─ desktop.css
+│  │  ├─ desktop.swift
+│  │  ├─ desktop.xml
+│  │  ├─ mobile.css
+│  │  ├─ mobile.swift
+│  │  └─ mobile.xml
+│  └─ theme/
+│     ├─ dark.css
+│     ├─ dark.swift
+│     ├─ dark.xml
+│     ├─ light.css
+│     ├─ light.swift
+│     └─ light.xml
+├─ core/
+│  ├─ platform/
+│  │  ├─ desktop.css
+│  │  ├─ desktop.swift
+│  │  ├─ desktop.xml
+│  │  ├─ mobile.css
+│  │  ├─ mobile.swift
+│  │  └─ mobile.xml
+│  └─ theme/
+│     ├─ dark.css
+│     ├─ dark.swift
+│     ├─ dark.xml
+│     ├─ light.css
+│     ├─ light.swift
+│     └─ light.xml
+└─ websites/
+   ├─ platform/
+   │  ├─ desktop.css
+   │  ├─ desktop.swift
+   │  ├─ desktop.xml
+   │  ├─ mobile.css
+   │  ├─ mobile.swift
+   │  └─ mobile.xml
+   └─ theme/
+      ├─ dark.css
+      ├─ dark.swift
+      ├─ dark.xml
+      ├─ light.css
+      ├─ light.swift
+      └─ light.xml
+```
+
+## Maintaining design tokens
+
+Quartz design tokens are the cornerstone of the system foundations. They
+articulate design decisions in a structured way that ensures the system stays
+internally and externally consistent.
+
+We achieve better consistency by **abstracting design decisions into shared
+concepts**. Instead of being _specific_ to a single element in the system (for
+example, the specific corner radius of a button), an _abstract concept_ applies
+to elements sharing the same trait (for example, the user can enter data into
+_inputs_ that share the same background color).
+
+### About abstractions
+
+In practice, **every component is the sum of a several abstractions combined
+together**. These abstractions define which tokens apply to Take, for example, a
+_Text input_ control. There isn't any token specific to the _Text input_ only.
+Instead, it is a combination of the following abstractions:
+
+- it is an _interactive control_ (vs. static content). As such, it consumes
+  text, border and focus styles and provides the `state` and `focus` properties.
+- it is an _input control_, sharing specialized padding, background, and focus
+  styles with other inputs. Also, it provides the `placeholder` and `value`
+  properties.
+- it is a _sizable control_, sharing height, padding, icon and text sizes with
+  other sizable controls. Also, it provides a `size` property with the same 3
+  options (small, standard, large) as the others.
+
+Creating abstractions has several benefits:
+
+- it improves the system's **internal consistency** (coherence among the
+  elements of the system) by ensuring that components sharing the same traits
+  have **consistent styles and behaviors**.
+- it improves the **_surface_ consistency** (coherence of the properties exposed
+  to our consumers) by ensuring components sharing the same traits have
+  **consistent naming, properties and options**.
+- it **reduces the number of tokens** to maintain, by reusing them accross many
+  components
+- it **accelerates the design of new components**, by starting from a ground of
+  existing design decisions
+- it makes the **system more scalable**, because new components will build on
+  top of existing abstractions instead of redefining new ones every time.
+- it improves system's **resilience to contributions**, because contributors can
+  directly reuse the foundational abstractions to build their components
+- it makes the **system more future-proof**, because abstractions represent
+  transversal design decisions that are meant to stay over time
+- it makes **design updates more reliable**, because we change the decision at
+  the tokens level, and the change spreads to all components implementing the
+  abstraction
+
+By creating more and more abstractions, we also increase the overall complexity
+of the tokens. Maintaining abstract tokens is more difficult, but worth the
+effort.
+
+### Tokens governance
+
+One of the primary missions of the Core team is to oversee and protect system's
+consistency in many ways. As design tokens are the cornerstone of these
+foundations, the Core team are their primary maintainers, and the only ones to
+be able to edit the tokens.
+
+In this regard, Prism owners are key partners of the Core team, because they
+also manage foundational levels of the system. They work very closely together
+on defining which Core abstractions can be reused or if new ones need to be
+added to Prisms foundations. This is a long, intensive and iterative process in
+the beginning, until all the foundations become stable.
+
+At the Facet level, there should not be token updates. Facets address
+higher-level UI/UX concerns, and their owners will mostly reuse existing
+components and patterns from their Prism and the Core.
+
+:::todo
+
+- Explain that facet can request changes to their prism team
+- Provide a couple of examples (with diagrams?)
+
+:::
+
+### Consistent styles and behaviors
+
+:::todo
+
+:::
+
+### Consistent properties and options
+
+:::todo
+
+:::
+
+### Testing token updates in Figma
+
+:::todo
+
+:::
+
+### Testing token updates in code
+
+:::todo
+
+:::
+
+### Naming conventions
+
+:::todo
+
+- Each token has a unique name: there can't be several tokens with the same name
+  but different types
+- Naming collisions are forbidden between themes and platforms
+- Naming template used in Figma
+- Token group can't have a value if it has children
+- Don't add ".color" suffix in themes (displays better in Figma)
+
+:::
+
+### **Don't** put units in token values
+
+Token values are considered to use pixels by default. But even if they use a
+different unit, **don't add the unit in the value**.
+
+**Motivations**:
+
+- unitless values can be used in math expressions in the plugin, like in
+  `{private.grid.unit} * 4`
+- units are platform-dependant, so we will create platform-specific
+  transformation rules when generating the variables (see below)
+
+[tokens-governance]: #tokens-governance
+[w3c-definition]: https://tr.designtokens.org/format/#introduction
+[css-custom-props]:
+  https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties
+[content-hierarchy]: /learn/design-essentials/content-hierarchy/
+[figma-cols-groups]:
+  https://help.figma.com/hc/en-us/articles/14506821864087-Overview-of-variables-collections-and-modes#h_01H9V3QSVH2T1EYNXP7RNXZ8MV
+[naming-conventions]: #naming-conventions
+[quartz-architecture]: #/contribute/contributor-onboarding/quartz-governance
+[brand-generic-tokens]:
+  https://github.com/quartzds/brand-generic/tree/next/packages/tokens
+[gh-task-multi-prism]: https://github.com/quartzds/brand-se/issues/496
+[w3c-tokens-group]: https://www.w3.org/community/design-tokens/
+[tokens-architecture]: #tokens-architecture
+[tokens-transforms]: #tokens-transformation
+[tokens-studio-figma]: https://tokens.studio/plugin
+[tokens-transforms-figma]: #into-figma-assets
+[figma-vars]:
+  https://help.figma.com/hc/en-us/articles/14506821864087-Overview-of-variables-collections-and-modes
+[figma-styles]:
+  https://help.figma.com/hc/en-us/articles/360039238753-Styles-in-Figma
+[figma-core-lib]:
+  https://www.figma.com/design/OP90NilP7NXNvaUt0v7E9T/quartz-open-%7C-1.0-beta-%7C-Library?m=auto&node-id=0-1&t=1cy2yEFImV9m0Agg-1
+[brand-generic]: https://github.com/quartzds/brand-generic/
+[monorepos]: https://monorepo.tools/#what-is-a-monorepo
+[tokens-transforms-code]: #into-code-assets
+[studio-token-sets]: https://docs.tokens.studio/themes/token-sets
+[studio-multi-dim]: https://docs.tokens.studio/themes/themes-pro
+[css-system-ui]:
+  https://developer.mozilla.org/en-US/docs/Web/CSS/font-family#system-ui
+[style-dictionary]: https://amzn.github.io/style-dictionary/#/
+[sd-transforms]: https://amzn.github.io/style-dictionary/#/transforms
+[example-json-tree]: #JSON-files
+[tokens-studio-sd-transforms]: https://github.com/tokens-studio/sd-transforms
+[qds-sd-extensions]: https://github.com/quartzds/style-dictionary-extensions
+[qds-transform-rules]:
+  https://github.com/quartzds/style-dictionary-extensions/blob/next/docs/transformation-rules.md

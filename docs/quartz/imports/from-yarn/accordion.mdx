@@ -1,0 +1,386 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+intent: Discover
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+---
+
+import { TwoCols } from '@site/src/Columns'
+import { Careful, Do, Dont, Example } from '@site/src/DoDont'
+import StorybookComponentPreview from '@site/src/StorybookComponentPreview'
+
+> A link lets users navigate to another page, section, or resource. In Quartz,
+> links can appear within running text or as standalone navigation elements.
+> Quartz provides two link types, depending on context:
+>
+> - **Inline link**: embedded within running text. It is always underlined to
+>   signal navigational intent within the content flow.
+> - **Standalone link**: used outside of text content, as an independent
+>   navigation element. It appears in blue without an underline in its default
+>   state.
+
+#### Inline link
+
+<StorybookComponentPreview
+  component="inlinelink"
+  story="inline-link"
+></StorybookComponentPreview>
+
+#### Standalone link
+
+<StorybookComponentPreview
+  component="standalonelink"
+  story="standalone-link"
+></StorybookComponentPreview>
+
+## General usage
+
+### When to use
+
+#### Inline link
+
+- To reference related content or resources within a body of text
+- To provide access to downloadable files or documents from within a sentence or
+  paragraph
+- To navigate within the same page (anchor links)
+
+#### Standalone link
+
+- To direct users to a different page or website
+- To provide access to downloadable files or documents as an independent element
+- To reference related content in navigation menus or lists
+- To trigger navigation in menus or lists
+
+```mermaid
+graph TD
+    A{Where is it located?}
+
+    A --> B1[It's part of a sentence/paragraph]
+    A --> B2[It's part of a list/table column]
+    A --> B3[It's part of an action panel in a filter/table]
+    A --> B4["It's a navigational element in a banner (hero section) <br> / card"]
+
+    B1 --> C1[Use an inline link]
+    C1 --> D1{Is it an external link?}
+    D1 -->|no| E1["Use an inline link without any <br> icons (you don't have to use a <br> component; just apply <br> the 'link' style color and <br> underlining for the regular <br> text)"]
+    D1 -->|yes| E2[Use an inline link with <br> an external icon]
+    E1 --> F1(("<a href='https://next--6361be96430f623570308ec6.chromatic.com/?path=/story/components-inlinelink--inline-link&args=rel:'>Example 1.1</a>"))
+    E2 --> F2(("<a href='https://next--6361be96430f623570308ec6.chromatic.com/?path=/story/components-inlinelink--inline-link&args=rel:external'>Example 1.2</a>"))
+
+    B2 --> C2[Use a plain standalone link <b>without</b> a chevron]
+    C2 --> D2{Is it an external link?}
+    D2 -->|no| E3[Use a standard standalone <br> link without any icons/<br>chevrons]
+    D2 -->|yes| E4[Use a standard <br> standalone link with <br> an external icon]
+    E3 --> F3(("<a href='https://next--6361be96430f623570308ec6.chromatic.com/?path=/story/components-standalonelink--standalone-link&args=iconName:;importance:standard'>Example 2.1</a>"))
+    E4 --> F4(("<a href='https://next--6361be96430f623570308ec6.chromatic.com/?path=/story/components-standalonelink--standalone-link'>Example 2.2</a>"))
+
+    B3 --> C3["Use a subdued button (no chevron, just <br> any applicable icons or arrows for selectors). <br> ______ <br> Any other button can be used here. It depends <br> on design requirements. The main idea is that this <br> component triggers an action on the current <br> page, but doesn't navigate to another page."]
+    C3 --> F5(("<a href='https://next--6361be96430f623570308ec6.chromatic.com/?path=/story/components-button--button&args=importance:subdued;iconName:input-url'>Example 3</a>"))
+    B4 --> C4[" <ul><li>Use a standalone link <b>with</b> a chevron</li> <li>Name it starting with a verb (view, explore, etc.)!</li> ______ <br> If it's a local action, not a navigational element <br> (e.g. download PDF, use any button)"]
+
+    C4 --> D3{Is it an external link?}
+    D3 -->|no| E5[Use a standalone link <b>with</b> <br/> a chevron]
+    D3 -->|yes| E6[Use a standalone link <b>with</b> <br/> an external icon]
+    E5 --> F6(("<a href='https://next--6361be96430f623570308ec6.chromatic.com/?path=/story/components-standalonelink--standalone-link&args=iconName:;importance:emphasized'>Example 4.1</a>"))
+    E6 --> F7(("<a href=https://next--6361be96430f623570308ec6.chromatic.com/?path=/story/components-standalonelink--standalone-link'>Example 4.2</a>"))
+```
+
+### Common mistakes
+
+<TwoCols>
+
+<div>
+
+#### Inline link vs. standalone link
+
+Use an inline link when it is embedded in running text. Use a standalone link
+when it sits outside the content flow as an independent navigation element.
+
+</div>
+
+<div>
+
+#### Link vs. button
+
+Use a button for actions (e.g., “Submit,” “Save”). Links should be used for
+navigation only.
+
+</div>
+
+<div>
+
+#### Link vs. breadcrumb
+
+A link can be used on a page, as a standalone element, or embedded in text. A
+breadcrumb shows the user's location within a navigation hierarchy.
+
+</div>
+
+</TwoCols>
+
+## Anatomy
+
+Each Quartz component is built on the atomic design approach. Elements
+highlighted refer to nested components that come from Quartz Open.
+
+### Standalone link
+
+<figure className="qds-main-subsection qds-theme-light">
+  ![](anatomy-standalone.webp)
+  <figcaption>Anatomy of the `qds-standalone-link` component</figcaption>
+</figure>
+
+1. Container
+2. Icon (optional)
+3. Label
+4. External Icon (optional)
+5. Focus ring
+6. Chevron right (optional)
+
+### Inline link
+
+:::info Inline link is not a standalone Figma component
+
+It's implemented through a text style combined with the link color token. Refer
+to the pages on Typography and Color for implementation details.
+
+:::
+
+<figure className="qds-main-subsection qds-theme-light">
+  ![](anatomy-inline.webp)
+  <figcaption>Anatomy of the `qds-inline-link` component</figcaption>
+</figure>
+
+1. `control/[size]/link`
+2. `link/standard/default`
+
+## Guidelines
+
+:::info Images may not match actual Quartz components
+
+The guidelines demonstrate recommended and discouraged practices concerning the
+use of a component. They shouldn’t be viewed as templates.
+
+:::
+
+### Design guidelines
+
+#### Place icons consistently
+
+The Quartz link allows you to display an icon on the left or right side of the
+component. For consistency, we recommend placing illustrative icons to the left
+of the label. The action icon, on the other hand, doesn’t allow much
+customization.
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-place-icons-consistently.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-place-icons-consistently.webp)
+
+</Do>
+
+</TwoCols>
+
+<TwoCols>
+
+<div>
+
+#### Be accurate
+
+Maintain and test your links regularly. Ensure that they don’t lead to a
+different website than advertised. Remove any dead or outdated links as soon as
+you discover them.
+
+</div>
+
+<Dont theme="light">
+
+![](dont-be-accurate.webp)
+
+</Dont>
+
+</TwoCols>
+
+<TwoCols>
+
+<div>
+
+#### Underline inline links
+
+To ensure understanding of interactive content, add an underline beneath the
+link when it's included in the text.
+
+</div>
+
+<Dont theme="light">
+
+![](dont-underline-inline-links.webp)
+
+</Dont>
+
+</TwoCols>
+
+<TwoCols>
+
+<div>
+
+#### Use appropriate icons
+
+Clear, familiar iconography is important to help represent the purpose and
+result of the action. Avoid abstract, gimmicky icons to minimize the risk of
+confusion.
+
+</div>
+
+<Example theme="light">
+
+![](neutral-use-appropriate-icons.webp)
+
+</Example>
+
+</TwoCols>
+
+#### Avoid icons for inline links
+
+It’s possible to use the Quartz link inline, within a paragraph. These types of
+links shouldn’t contain icons to the left, as that would distract the user and
+interrupt their reading flow.
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-avoid-icons-for-inline-links.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-avoid-icons-for-inline-links.webp)
+
+</Do>
+
+</TwoCols>
+
+<TwoCols>
+
+<div>
+
+#### Emphasize external links
+
+Quartz recommends clearly marking links that lead to external pages with
+dedicated icons.
+
+</div>
+
+<Example theme="light">
+
+![](neutral-emphasize-external-links.webp)
+
+</Example>
+
+</TwoCols>
+
+### Writing guidelines
+
+For general copy guidance, review the [Writing for user interface][] page.
+
+#### Keep it short
+
+Avoid turning long blocks of text into links. Short, simple phrases or sentences
+should be enough.
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-keep-it-short.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-keep-it-short.webp)
+
+</Do>
+
+</TwoCols>
+
+#### Keep it simple
+
+Your links should be clear, concise, and easy to understand. Go for plain
+language (like “get” instead of “obtain”). Avoid jargon, acronyms, idioms or
+phrasal verbs.
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-keep-it-simple.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-keep-it-simple.webp)
+
+</Do>
+
+</TwoCols>
+
+#### Use sentence case
+
+To maintain consistency, accessibility, and readability, use sentence case (“Buy
+now”) rather than title case (“Buy Now”).
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-use-sentence-case.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-use-sentence-case.webp)
+
+</Do>
+
+</TwoCols>
+
+#### Put inline links at the end
+
+Avoid placing inline links at the beginning or middle of a paragraph whenever
+possible. Putting links at the end helps users finish reading the primary
+content before deciding whether to navigate away.
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-put-inline-links-at-the-end.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-put-inline-links-at-the-end-1.webp)
+
+</Do>
+
+</TwoCols>
+
+[Writing for user interface]: /learn/guiding-principles/writing/

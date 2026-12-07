@@ -1,0 +1,55 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+intent: Use
+
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+---
+
+import CherryPickComponent from '@site/src/CherryPickComponent'
+import stencilDocs from '@quartzds/core/docs.json'
+import StencilApiTable from '@site/src/StencilApiTable'
+
+## Importing
+
+<CherryPickComponent component="QdsRadio"></CherryPickComponent>
+
+## API
+
+### Properties
+
+<StencilApiTable componentTag="qds-radio" category="props" data={stencilDocs} />
+
+### Events
+
+<StencilApiTable
+  componentTag="qds-radio"
+  category="events"
+  data={stencilDocs}
+/>
+
+### Methods
+
+<StencilApiTable
+  componentTag="qds-radio"
+  category="methods"
+  data={stencilDocs}
+/>
+
+## Implementation tips
+
+A radio group can easily be created by grouping multiple radio components.
+
+```tsx live
+<div class="qds-controls qds-related">
+  <qds-label required text="Choose an option:"></qds-label>
+  <qds-radio checked text="Option 1"></qds-radio>
+  <qds-radio text="Option 2"></qds-radio>
+  <qds-radio text="Option 3"></qds-radio>
+</div>
+```

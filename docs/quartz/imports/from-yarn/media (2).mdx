@@ -1,0 +1,72 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+intent: Use
+
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+---
+
+import { TwoCols } from '@site/src/Columns'
+import { Careful, Do, Dont, Example } from '@site/src/DoDont'
+import StencilApiTable from '@site/src/StencilApiTable'
+import stencilDocs from '@quartzds/core/docs.json'
+
+### Available component properties
+
+<StencilApiTable
+  componentTag="qds-loader"
+  category="props"
+  data={stencilDocs}
+/>
+
+### Property details
+
+#### Size
+
+The `size` property adjusts the visual prominence of the component. It should be
+based on the component’s place in the hierarchy of information on the page, and
+on available space.
+
+```tsx live
+<div class="qds-controls qds-related">
+  <qds-loader size="small"></qds-loader>
+  <qds-loader size="standard"></qds-loader>
+  <qds-loader size="large"></qds-loader>
+  <qds-loader size="hero"></qds-loader>
+  <qds-loader size="jumbo"></qds-loader>
+</div>
+```
+
+#### Importance
+
+The `importance` property defines the item’s visual style. Use it to convey its
+level of emphasis or semantic meaning within the interface.
+
+```tsx live
+<div class="qds-controls qds-related flex-row">
+  <qds-loader importance="destructive"></qds-loader>
+  <qds-loader importance="informative"></qds-loader>
+  <qds-loader importance="neutral"></qds-loader>
+  <qds-loader importance="neutral-contrast"></qds-loader>
+  <qds-loader importance="standard"></qds-loader>
+</div>
+```
+
+#### Status
+
+The `status` property sets the loader's status. The default value of this
+property is `undefined`.
+
+```tsx live
+<div class="qds-controls qds-related flex-row">
+  <qds-loader></qds-loader>
+  <qds-loader status="success"></qds-loader>
+  <qds-loader status="warning"></qds-loader>
+  <qds-loader status="error"></qds-loader>
+</div>
+```

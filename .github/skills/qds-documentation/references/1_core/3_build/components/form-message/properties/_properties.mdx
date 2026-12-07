@@ -1,0 +1,174 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+intent: Use
+
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+---
+
+import { TwoCols } from '@site/src/Columns'
+import { Careful, Do, Dont, Example } from '@site/src/DoDont'
+import StencilApiTable from '@site/src/StencilApiTable'
+import stencilDocs from '@quartzds/core/docs.json'
+
+- Form messages follow the transversal [Control size][size-principle]
+  principles. Use the `standard` size unless you're in one of the specific
+  contexts described on that page.
+- Form messages follow the transversal [Importance][] principle through the
+  `importance` property. Use the `standard` importance for the majority of
+  form-messages.
+
+## Available component properties
+
+<StencilApiTable
+  componentTag="qds-form-message"
+  category="props"
+  data={stencilDocs}
+/>
+
+## Property details
+
+### Text
+
+The `text` property defines the content displayed in the form message.
+
+```tsx live
+<qds-form-message text="Error"></qds-form-message>
+```
+
+### Status
+
+The `status` property sets the form message's status. The default value of this
+property is `error`.
+
+**Note**: For accessibility, always provide the `statusDescription` property
+when using form messages with `error`, `success`, `info`, or `warning` statuses.
+
+```tsx live
+<div class="qds-controls qds-related">
+  <qds-form-message
+    text="This is an error form message"
+    status="error"
+  ></qds-form-message>
+  <qds-form-message
+    text="This is an info form message"
+    status="info"
+  ></qds-form-message>
+  <qds-form-message
+    text="This is a warning form message"
+    status="warning"
+  ></qds-form-message>
+  <qds-form-message
+    text="This is a success form message"
+    status="success"
+  ></qds-form-message>
+  <qds-form-message
+    text="This is a neutral form message"
+    status="neutral"
+  ></qds-form-message>
+</div>
+```
+
+### Size
+
+The size property adjusts the visual prominence of the component. The default
+value of this property is `standard`.
+
+```tsx live
+<div class="qds-controls qds-related">
+  <qds-form-message text="Form message" size="small"></qds-form-message>
+  <qds-form-message text="Form message" size="standard"></qds-form-message>
+  <qds-form-message text="Form message" size="large"></qds-form-message>
+</div>
+```
+
+### Status description
+
+This property adds accessible text to the icon's form message that will be used
+by screen readers.
+
+```tsx live
+<qds-form-message
+  status-description="Error"
+  text="Password is required."
+></qds-form-message>
+```
+
+### Inline
+
+This is useful when creating inline layouts, so that the first lines have the
+correct vertical centering.
+
+```tsx live
+<div class="qds-controls qds-related flex-row justify-between">
+  <qds-form-message inline text="From message"></qds-form-message>
+  <qds-button text="Button"></qds-form-message>
+</div>
+```
+
+## Themes and responsiveness
+
+Quartz offers different modes to customize the component’s appearance:
+
+- two collections with four modes for different **platforms**
+- two modes for **themes**.
+
+:::tip Figma tip
+
+In Figma, the mode change is done via the Apply variable mode icon button within
+the Appearance section in the right-hand panel:
+
+![](figma-tip-variable-mode.webp)
+
+:::
+
+### Platforms
+
+Quartz offers distinct desktop and mobile versions of its components for
+improved accessibility and usability. The differences include: spacing, gaps,
+padding, font sizes, trigger sizes, etc.
+
+<TwoCols>
+  
+<Example chipText='Smartphone • 320–767px' chipIcon='mobile-phone' contentClassName="qds-platform-mobile" theme="light">
+
+![](https://placehold.co/322x200/webp?text=Smartphone%0Acode%20example)
+
+</Example>
+
+<Example chipText='Desktop • > 1280px' chipIcon='laptop-front' theme="light">
+
+![](https://placehold.co/322x200/webp?text=Desktop%0Acode%20example)
+
+</Example>
+
+</TwoCols>
+
+### Themes
+
+Quartz components are available in both Light and Dark mode for all their
+variants.
+
+<TwoCols>
+
+<Example chipText='Light'  chipIcon='sun' theme="light">
+
+![](https://placehold.co/322x200/webp?text=Light%20theme%0Acode%20example)
+
+</Example>
+
+<Example chipText='Dark'  chipIcon='moon' theme="dark">
+
+![](https://placehold.co/322x200/black/gray/webp?text=Dark%20theme%0Acode%20example)
+
+</Example>
+
+</TwoCols>
+
+[importance]: /learn/design-essentials/importance/
+[size-principle]: /learn/design-essentials/controls#size/

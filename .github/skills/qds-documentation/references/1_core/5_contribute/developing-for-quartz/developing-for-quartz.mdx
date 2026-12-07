@@ -1,0 +1,339 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: Developing for Quartz
+sidebar_position: 50
+
+# Writing settings
+intent: Grow
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Expert
+
+# Content overview
+summary:
+  Prepare to contribute to Quartz by learning the required skills, getting tool
+  access, setting up your environment, and following contributor best practices.
+answersTo:
+  - What skills do I need to contribute to Quartz?
+  - How do I request access to GitHub Enterprise repositories?
+  - How do I set up my development environment for Quartz?
+  - What tools are required to develop for Quartz?
+  - How do I verify my environment is working correctly?
+  - What are the best practices for contributing to Quartz?
+  - How do I get a Figma developer license?
+topics:
+  - Required skills for contributors
+  - Tooling access requests
+  - Development environment setup
+  - Required tools installation
+  - Environment verification
+  - Contribution best practices
+  - Figma license acquisition
+---
+
+:::tip This section is for contributors
+
+If you're looking for how to **use** Quartz to build your product, please jump
+to the [Development setup][dev-setup] page in the _Build_ section.
+
+:::
+
+First of all, **thank you for contributing to the Quartz Open design system
+💎**!
+
+This page tells you what you need to start developing for Quartz: the [skills][]
+to learn and deepen, how to [request access][request-access] to our tooling, and
+[how to set up your environment][env-setup].
+
+Then, you should read on the other topics in this section:
+
+- the [Versioning code][versioning] page explains how to manage changes during
+  the lifecycle of your contribution,
+- which goes hand in hand with properly [managing dependencies][deps];
+- learn the tools and good practices to [code][coding], [test][testing] and
+  [document][documenting] components;
+- the [naming conventions][naming-conventions] page tells you how to name assets
+  consistently with the rest of the system;
+- finally, repository owners will learn how to [make a release][releasing] using
+  our toolchain.
+
+We suggest following them in order, but feel free to jump straight to the topic
+that matters most to your current task.
+
+## Expected skills
+
+You will need the following skills to work in the Quartz ecosystem.
+
+### Mandatory
+
+We expect you to be comfortable with the following skills:
+
+- [JavaScript][] **and** [TypeScript][]
+- [Node.js][] basic tooling
+- [npm][] **and** [Yarn][] fundamentals: `package.json`, installing, managing
+  dependencies
+- [Git][] fundamentals: cloning, fetch/pull/push, branching, rebasing
+- [GitHub][] basics: UI, issues, forking, pull requests
+
+### Recommended
+
+You will strengthen the following skills as you go, but make sure to have a
+minimal understanding of them before you start:
+
+- [Yarn workspaces][yarn-workspaces] (monorepos)
+- [GitHub Actions][github-actions] basics: CI run triggers, status monitoring,
+  locating failures
+- [GitHub Pages][github-pages]
+- [Jest][]
+- [Playwright][]
+
+## Request access to our tooling
+
+### Public repositories
+
+Anyone can access the public repositories from the [Quartz
+organization][gh-quartzds] with a GitHub.com account. Fork the repository you
+want to contribute to, then submit a Pull Request as explained in [Versioning
+code][versioning].
+
+### GitHub Enterprise Cloud repositories
+
+::::internal
+
+First, go to [github.com][github], and create a dedicated professional account
+for Schneider Electric. Use your professional email, and choose a username which
+includes your name.
+
+Then fill in the [Developer Experience Application Request][request-dx-apps] as
+follows:
+
+- Please select the Application you want to raise a request for: `GitHub`
+- Click `Next`, then deploy the "GitHub Request" panel
+- What is this ticket related to?
+  `GitHub Enterprise Cloud-Access Request (For Existing Project)`
+- Please enter GitHub.com Org name: `quartzds`
+- Please enter gh.com User name: `<your github.com username>`
+- Please Select the SESA Id of the Primary Org Owner as mentioned in confluence:
+  `Frederic Monjo` (SESA160581)
+- Please Select the SESA Id of the Secondary Org Owner as mentioned in
+  confluence: `Matthew Martens` (SESA278328)
+- Please describe your request & provide business justification:
+  `I want to contribute to Quartz`
+- Click `Next` then `Submit`
+
+::::
+
+### Internal GitHub Enterprise repositories
+
+::::internal
+
+Go to the [R&D Application License Change Request][request-rd-apps] and fill the
+form as follows:
+
+- Select the type of request: `GitHub Enterprise - License Change Request`
+- Please select request type: `Activate`
+- Please enter the reason for your request: `I want to contribute to Quartz`
+- Windows Login ID: enter your **SESA number** (nothing else)
+- Read the linked _R&D Application Data Protection Notice_
+- Check the box
+  `Please indicate that you acknowledge the R&D Application Data Protection Notice`
+- Click `Submit`
+
+::::
+
+### Figma developer license
+
+::::internal
+
+Getting your Figma license happens in two stages. First, download the [Project
+recharge agreement][se-recharge] file and ask your manager to fill it and get
+the approval from its finance controller.
+
+Once you get the signed approval back, fill in the [Developer Experience Global
+Tools Request][request-dx-tools] as follows:
+
+- What is your request related to? `Figma access request`
+- Please select the kind of request `Editor seats`
+- Please specify the type of Editor seats `DEV mode only`
+- Enter the Cost Center details for the charge back `<Ask your manager>`
+- The Workspace you would join `Quartz`
+- Name of your Line of Business `<Ask your manager>`
+- How long do you need Figma FULL (Editor) License? `Long term`
+- Please enter the business justification
+  `I want to contribute to the Quartz Design System`
+- Check _I acknowledge that I consulted and got agreement from my HR or Finance
+  controller on Figma license cost to be charged back._
+- In the _Please attach the agreement of your HR or Finance controller_ section,
+  click the _Upload_ button to attach the signed recharge approval.
+
+::::
+
+## Set up your environment
+
+### Install the tools
+
+Quartz only requires the most common JavaScript tooling:
+
+- [Node.js][] >= 18 and [npm][]
+- [Yarn][] (now embedded in Node through [Corepack][])
+- [Git][git-download]
+- An optional graphical Git client like [GitHub Desktop][github-desktop] (free),
+  [Fork][fork-ui], [Tower][tower-ui], [GitKraken][gitkraken-ui], etc.
+- [Visual Studio Code][vscode]
+- [REUSE python script][reuse-tool], which can't be installed through NPM (see
+  the [Installation instructions][reuse-install] for your specific platform.)
+
+The following sections give context-specific advice to help you get started
+quickly.
+
+#### Windows (Schneider Electric)
+
+We recommend to use the corporate _Software Center_ to install the tools that
+are already supported:
+
+- Visual Studio Code
+- GIT for Windows
+- Google Chrome (optional)
+
+:::tip Help needed!
+
+The process to request temporary administrator rights is still unclear to us. If
+you have a clear understanding of that process, please let us know so that we
+can improve this documentation. Thanks!
+
+:::
+
+Get temporary administrator rights on your computer, then:
+
+- Install [Node.js][node-download] or [NVM][]
+- Enable Yarn by typing `corepack enable` in a command prompt
+
+:::todo
+
+How to install python and REUSE
+
+:::
+
+Finally, you can optionally install [GitHub Desktop][github-desktop] (no admin
+rights required).
+
+#### macOS
+
+On a Mac, we recommend using a package manager like [NVM][] or [Homebrew][] to
+manage your Node.js installations. Refer to the [Node.js download
+page][node-download] to get specific instructions for them.
+
+:::note Note for [Homebrew][] users
+
+You need to **explicitly install Corepack** after installing Node:
+`brew install corepack`. Only then you can enable Yarn with `corepack enable`.
+
+:::
+
+### Fork and clone your Git repository
+
+See the [instructions in the Contribution lifecycle section][fork-clone].
+
+### Check that everything works
+
+Open a command prompt in your local repository (you can use the _Terminal_ panel
+in VS Code), then type the following commands and check there is no error in the
+output:
+
+1. `yarn` or `yarn install`: download the dependencies locally
+2. `yarn build`: build the library and its associated Storybook website
+3. `yarn lint`: check that the code conforms to the Quartz standards
+4. `reuse lint`: check that all files have copyright and licensing information
+5. `yarn test`: run the unit tests
+6. `yarn test:e2e`: run the end-to-end tests
+7. `yarn dev`: build the library and Storybook website in _live changes_ mode
+8. Ctrl+Click the URL displayed in the console to open the live Storybook
+9. Navigate to different pages and play with the components
+10. Make a few changes in a component's code or CSS styles: changes should
+    reflect in Storybook as soon as you save the file
+
+If all these steps worked...
+
+:::success
+
+You're ready to start contributing to Quartz!
+
+:::
+
+## Best practices
+
+Quartz is a **large ecosystem of complementary modules** with [shared
+ownership][shared-ownership]. With many people contributing to it, the system
+can quickly become a mess.
+
+**Consistent quality is crucial for our consumers**. They will build habits and
+expectations as they use more and more elements of the ecosystem. That's why we
+**follow the best standards and practices** from the open source world.
+
+Good practices are provided along the pages of this section. That way, you will
+learn them while studying a specific topic.
+
+:::tip We can always improve the way we work
+
+Please first experiment with our standards. If you think there are things we can
+improve, feel free to raise the topic the Quartz core team. Once we all agree on
+the improvement, we will document and generalize it as the new standard.
+
+:::
+
+[dev-setup]: /build/installation/web-platform-setup/
+[skills]: #expected-skills
+[request-access]: #request-access-to-our-tooling
+[env-setup]: #set-up-your-environment
+[versioning]: /contribute/developing-for-quartz/versioning/
+[deps]: /contribute/developing-for-quartz/managing-dependencies/
+[coding]: /contribute/developing-for-quartz/coding/
+[testing]: #/contribute/developing-for-quartz/testing/
+[documenting]: #/contribute/developing-for-quartz/documenting/
+[releasing]: /contribute/developing-for-quartz/releasing/
+[naming-conventions]: /contribute/developing-for-quartz/naming-conventions/
+[javaScript]: https://developer.mozilla.org/en-US/docs/Learn/JavaScript
+[typeScript]:
+  https://www.typescriptlang.org/docs/handbook/typescript-in-5-minutes.html
+[gh-quartzds]: https://github.com/quartzds
+[node.js]: https://nodejs.org/en/learn/getting-started/introduction-to-nodejs
+[npm]: https://docs.npmjs.com/about-npm
+[yarn]: https://yarnpkg.com/getting-started
+[git]: https://git-scm.com/book/en/v2
+[github]:
+  https://docs.github.com/en/get-started/start-your-journey/about-github-and-git
+[yarn-workspaces]: https://yarnpkg.com/features/workspaces
+[github-actions]:
+  https://docs.github.com/en/actions/about-github-actions/understanding-github-actions
+[github-pages]:
+  https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages
+[jest]: https://jestjs.io/
+[playwright]: https://playwright.dev/
+[corepack]: https://yarnpkg.com/getting-started/install
+[git-download]: https://git-scm.com/downloads
+[vscode]: https://code.visualstudio.com/
+[reuse-tool]: https://github.com/fsfe/reuse-tool
+[reuse-install]: https://github.com/fsfe/reuse-tool?tab=readme-ov-file#install
+[github-desktop]: https://desktop.github.com/download/
+[fork-ui]: https://git-fork.com/
+[tower-ui]: https://www.git-tower.com/
+[gitkraken-ui]: https://www.gitkraken.com/
+[nvm]: https://github.com/nvm-sh/nvm
+[homebrew]: https://brew.sh/
+[node-download]: https://nodejs.org/en/download/package-manager/
+[fork-clone]:
+  /contribute/developing-for-quartz/versioning/#fork-and-clone-the-repository
+[shared-ownership]: #/contribute/contributor-onboarding/quartz-governance/
+[request-dx-apps]:
+  https://schneider.service-now.com/supportatschneider?id=sc_cat_item_guide&sys_id=2a58f815ebddd210666df14e1bd0cd27
+[request-rd-apps]:
+  https://schneider.service-now.com/supportatschneider?id=sc_cat_item&sys_id=6cfb26cd1b8cc114dd1199bd2e4bcb12
+[se-recharge]:
+  https://schneiderelectric-my.sharepoint.com/:w:/g/personal/sesa121298_se_com/EdL0xPF8G_1Ev9gUjGwBNWoB7zj384W4hNoj23q1LsmHdg?e=OkX6Hq
+[request-dx-tools]:
+  https://schneider.service-now.com/supportatschneider?id=sc_cat_item&sys_id=e9f9c9131bbc85146678639ce54bcb20

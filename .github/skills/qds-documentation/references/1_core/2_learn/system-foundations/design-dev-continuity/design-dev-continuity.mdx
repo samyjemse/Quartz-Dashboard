@@ -1,0 +1,143 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: Designer-Developer continuity
+sidebar_position: 160
+
+# Writing settings
+intent: Learn
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+
+# Content overview
+summary:
+  Quartz bridges the gap between design and development through shared naming
+  conventions, content hierarchy alignment, Figma Code Connect integration, and
+  AI-assisted code generation tools.
+answersTo:
+  - How does Quartz ensure designers and developers use the same vocabulary?
+  - What naming conventions are used across Figma and code?
+  - How does Figma Code Connect benefit developers?
+  - What is the role of AI in Quartz code generation?
+  - How do Figma Make and MCP server work with Quartz?
+  - What LLM guidelines are provided for AI-assisted development?
+  - How does content hierarchy translate from Figma to code?
+topics:
+  - Designer-developer continuity
+  - Shared language and naming conventions
+  - Figma Code Connect
+  - AI-assisted code generation
+  - Figma Make integration
+  - Figma MCP server
+  - LLM guidelines for code generation
+---
+
+import IconHeader from '@site/src/IconHeader'
+
+<IconHeader icon="laptop-arrow-right">
+
+# Designer-Developer continuity
+
+Quartz bridges the gap between design and development so that translating a
+Figma mockup into production code is fast, predictable, and free of guesswork.
+
+</IconHeader>
+
+## Shared language
+
+Quartz ensures designers and developers work with the **same vocabulary** across
+tools.
+
+### Naming convention
+
+A naming convention is applied consistently across Figma components and web
+components. Property names, variant values, and slot names in Figma map directly
+to their code counterparts, so developers can read a design and immediately know
+which attributes to set.
+
+- A **★** suffix on a value indicates the default option &mdash; developers can
+  omit it in code.
+- A **🅵** prefix means the property is **Figma-only** and has no code equivalent
+  (e.g. content placeholders used for design previews).
+
+When a developer selects a component in Figma's **Dev Mode**, they see the same
+property names they will use in HTML or JSX. This makes the markup a near copy
+of what Figma displays.
+
+### Content hierarchy
+
+Quartz's [content-first approach][content-first] places content at the center of
+every design decision. The resulting [content hierarchy][content-hierarchy]
+&mdash; layers, sections, subsections, and related items &mdash; is implemented
+identically in Figma and in code: Figma styles such as `main/*` and `panel/*`
+map to utility classes like `qds-main-*` and `qds-panel-*`. Because both sides
+share the same structural model and the same names, a designer's layout
+translates directly into a developer's markup, with no interpretation needed.
+
+## Figma Code Connect
+
+:::experimental
+
+Figma Code Connect integration is currently being configured for the Quartz
+component libraries.
+
+:::
+
+[Figma Code Connect][code-connect] links Figma components to real code snippets.
+Once configured, selecting a Quartz component in Figma's **Dev Mode** will
+display a ready-to-use code sample for the web platform, with the correct import
+path, tag name, and properties already filled in.
+
+### How it benefits developers
+
+- **No more guessing** &mdash; the snippet shows exactly which attributes and
+  values match the current Figma variant.
+- **Copy and paste** &mdash; developers get working code directly from Figma
+  instead of manually translating property tables.
+- **Always up to date** &mdash; snippets are generated from the component
+  source, so they stay in sync with library updates.
+
+## AI-assisted code generation
+
+:::soon
+
+The next step is **AI-powered generation of boilerplate code** from Figma
+designs.
+
+:::
+
+### Figma Make
+
+An experiment is underway with [Figma Make][figma-make]: by publishing the
+Quartz React libraries to Figma's own NPM registry, Figma Make can generate
+interface code that uses the **real Quartz components** rather than generic UI
+libraries and styles. This means AI-generated output is closer to
+production-ready code, using the correct imports, properties, and composition
+patterns.
+
+### Figma MCP server
+
+Combining Figma's [MCP server][figma-dev-mcp] with Quartz-aware LLM guidelines
+will let AI coding assistants read a Figma design and produce framework-specific
+code (React, Angular, Vue, Web Components) that follows Quartz conventions out
+of the box.
+
+### LLM guidelines
+
+To support these AI workflows, we will provide **curated guidelines for LLMs**
+covering various usage contexts: Figma Make generation, web framework stacks,
+and coding assistants. These guidelines will ensure that AI-generated code
+respects Quartz component APIs, design tokens, and best practices.
+
+[code-connect]:
+  https://help.figma.com/hc/en-us/articles/23920389498519-Guide-to-Code-Connect
+[content-first]: /learn/guiding-principles/content-first/
+[content-hierarchy]: /learn/design-essentials/content-hierarchy/
+[figma-dev-mcp]: https://developers.figma.com/docs/figma-mcp-server/
+[figma-make]:
+  https://help.figma.com/hc/en-us/articles/35946832653975-Use-your-design-system-package-in-Make-kits

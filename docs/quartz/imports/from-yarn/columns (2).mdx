@@ -1,0 +1,480 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+intent: Use
+
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+---
+
+import { TwoCols } from '@site/src/Columns'
+import { Careful, Do, Dont, Example } from '@site/src/DoDont'
+import stencilDocs from '@quartzds/core/docs.json'
+import StencilApiTable from '@site/src/StencilApiTable'
+
+## Available component properties
+
+<StencilApiTable componentTag="qds-input" category="props" data={stencilDocs} />
+
+## Property details
+
+### Types
+
+The `type` attribute controls the type of input the browser renders. Most of the
+native browser types are supported, but not all.
+
+In Figma, each input type is a standalone component named
+`qds-input • type=<type>`.
+
+#### Text
+
+The `text` input type lets the user enter text. This is the default input type.
+
+Use the `minlength` and `maxlength` attributes to constrain the length of the
+user entry.
+
+```jsx live
+<label class="qds-controls qds-related flex-row">
+  <qds-label inline text="First name:"></qds-label>
+  <qds-input
+    minlength="2"
+    maxlength="20"
+    autocomplete="cc-given-name"
+  ></qds-input>
+</label>
+```
+
+See the [`<input type="text">` MDN documentation][mdn-input-text] for an
+in-depth introduction.
+
+#### Number
+
+The `number` input type lets the user enter numerical data only.
+
+Use the `min` and `max` attributes to define the range of valid values:
+
+```jsx live
+<label class="qds-controls qds-related flex-row">
+  <qds-label inline text="Enter a single digit:"></qds-label>
+  <qds-input type="number" min="0" max="9"></qds-input>
+</label>
+```
+
+By default, number inputs allow integers only. Use the `step` attribute to
+define the granularity to which the value must adhere:
+
+```jsx live
+<div class="qds-controls qds-related">
+  <label class="qds-controls qds-related flex-row">
+    <qds-label inline text="Enter a positive integer:"></qds-label>
+    <qds-input type="number" min="0"></qds-input>
+  </label>
+  <label class="qds-controls qds-related flex-row">
+    <qds-label inline text="Enter a multiple of 10:"></qds-label>
+    <qds-input type="number" min="0" step="10"></qds-input>
+  </label>
+  <label class="qds-controls qds-related flex-row">
+    <qds-label inline text="Enter a decimal value:"></qds-label>
+    <qds-input type="number" min="0" step="0.1"></qds-input>
+  </label>
+</div>
+```
+
+See the [`<input type="number">` MDN documentation][mdn-input-number] for an
+in-depth introduction.
+
+#### Date and time
+
+The input component supports several formats of date and time entry:
+
+- [`date`][mdn-input-date]: a single date
+- [`time`][mdn-input-time]: a single time
+- [`datetime-local`][mdn-input-datetime-local]: a specific point in time (date +
+  time)
+- [`month`][mdn-input-month]: a single month
+- [`week`][mdn-input-week]: a single week
+
+The browser follows the user's preferences to display dates and times in their
+local format.
+
+```jsx live
+<div class="qds-controls qds-related">
+  <label class="qds-controls qds-related flex-row">
+    <qds-label inline text="Date:"></qds-label>
+    <qds-input type="date"></qds-input>
+  </label>
+  <label class="qds-controls qds-related flex-row">
+    <qds-label inline text="Time:"></qds-label>
+    <qds-input type="time"></qds-input>
+  </label>
+  <label class="qds-controls qds-related flex-row">
+    <qds-label inline text="Date and time:"></qds-label>
+    <qds-input type="datetime-local"></qds-input>
+  </label>
+  <label class="qds-controls qds-related flex-row">
+    <qds-label inline text="Month:"></qds-label>
+    <qds-input type="month"></qds-input>
+  </label>
+  <label class="qds-controls qds-related flex-row">
+    <qds-label inline text="Week:"></qds-label>
+    <qds-input type="week"></qds-input>
+  </label>
+</div>
+```
+
+:::note
+
+- Date and time inputs support the `min`, `max`, and `step` attributes to
+  control the allowed range and precision of the entry. See their respective MDN
+  documentation for more details.
+
+- Due to Firefox's limitations with displaying the `month` and `week` calendars
+  for `type="month"` and `type="week"` inputs, it's recommended to use the
+  `placeholder` attribute to guide users on the expected input format.
+
+:::
+
+#### Email
+
+The `email` input type lets the user enter a valid email address:
+
+```jsx live
+<label class="qds-controls qds-related flex-row">
+  <qds-label inline text="Enter your email:"></qds-label>
+  <qds-input type="email" autocomplete="email"></qds-input>
+</label>
+```
+
+Use the `minlength` and `maxlength` attributes to constrain the length of the
+user entry.
+
+Set the `multiple` attribute to allow the user to enter several email addresses
+separated by commas:
+
+{/* prettier-ignore-start */}
+
+```jsx live
+<label class="qds-controls qds-related flex-row">
+  <qds-label inline text="Emails separated by commas:"></qds-label>
+  <qds-input class="flex-1" type="email" multiple value="a@se.com, b@se.com, c@se.com" autocomplete="email"></qds-input>
+</label>
+```
+
+{/* prettier-ignore-end */}
+
+The browser takes care of validating the user entry, but you can customize it
+using the `pattern` attribute (see [Custom format][]).
+
+See the [`<input type="email">` MDN documentation][mdn-input-email] for an
+in-depth introduction.
+
+#### Password
+
+The `password` input type lets the user securely type a password:
+
+```jsx live
+<label class="qds-controls qds-related flex-row">
+  <qds-label inline text="Password:"></qds-label>
+  <qds-input type="password" autocomplete="new-password"></qds-input>
+</label>
+```
+
+Set the [`autocomplete` attribute][mdn-input-password-autocomplete] to give
+hints to the browser about which password should be proposed:
+
+```jsx live
+<div class="qds-controls qds-related">
+  <label class="qds-controls qds-related flex-row">
+    <qds-label inline text="Current password:"></qds-label>
+    <qds-input type="password" autocomplete="current-password"></qds-input>
+  </label>
+  <label class="qds-controls qds-related flex-row">
+    <qds-label inline text="New password:"></qds-label>
+    <qds-input type="password" autocomplete="new-password"></qds-input>
+  </label>
+  <label class="qds-controls qds-related flex-row">
+    <qds-label inline text="Re-enter new password:"></qds-label>
+    <qds-input type="password" autocomplete="new-password"></qds-input>
+  </label>
+</div>
+```
+
+Use the `minlength` and `maxlength` attributes to constrain the length of the
+user entry.
+
+You can also customize the password format using the `pattern` attribute (see
+[Custom format][]). When doing so, you may indicate the expected type of input
+using the `inputmode` attribute to tell the browser to display the appropriate
+virtual keyboard on mobile devices:
+
+```jsx live
+<label class="qds-controls qds-related flex-row">
+  <qds-label inline text="Enter your 6-digit code:"></qds-label>
+  <qds-input type="password" pattern="[0-9]{6}" inputmode="numeric"></qds-input>
+</label>
+```
+
+See the [`<input type="password">` MDN documentation][mdn-input-password] for an
+in-depth introduction.
+
+#### Search
+
+The `search` input type behaves like a `text` input and displays a magnifying
+glass icon:
+
+```jsx live
+<label class="qds-controls qds-related flex-row">
+  <qds-label inline text="Search:"></qds-label>
+  <qds-input type="search"></qds-input>
+</label>
+```
+
+As it carries a specific meaning, the browsers often add specific behaviors:
+
+- remember the last entered search terms
+- display a cross icon to clear the contents of the search field
+
+See the [`<input type="search">` MDN documentation][mdn-input-search] for an
+in-depth introduction.
+
+#### Telephone
+
+The `tel` input type behaves like a `text` field and displays a specialized
+virtual keyboard on mobile devices.
+
+```jsx live
+<label class="qds-controls qds-related flex-row">
+  <qds-label inline text="Phone number:"></qds-label>
+  <qds-input type="tel" autocomplete="tel"></qds-input>
+</label>
+```
+
+However, unlike `email` and `url` types, the **input value is not automatically
+validated to a particular format** before the form can be submitted, because
+formats for telephone numbers vary so much around the world. See the [Custom
+format][] section to learn how to specify and validate custom formats.
+
+See the [`<input type="tel">` MDN documentation][mdn-input-tel] for an in-depth
+introduction.
+
+#### URL
+
+The `url` input type lets the user enter and edit a URL:
+
+```jsx live
+<label class="qds-controls qds-related flex-row">
+  <qds-label inline text="Website URL:"></qds-label>
+  <qds-input type="url" autocomplete="url"></qds-input>
+</label>
+```
+
+As URLs can take many different forms, you should specify a more restrictive URL
+format when possible. See the [Custom format][] section to learn how to specify
+and validate custom formats.
+
+For example:
+
+```jsx live
+<label class="qds-controls qds-related flex-row">
+  <qds-label inline text="Website URL:"></qds-label>
+  <qds-input type="url" pattern="" autocomplete="url"></qds-input>
+</label>
+```
+
+See the [`<input type="url">` MDN documentation][mdn-input-url] for an in-depth
+introduction.
+
+#### Color
+
+The `color` input type provides a user interface element that lets a user
+specify a color:
+
+```jsx live
+<label class="qds-controls qds-related flex-row">
+  <qds-label inline text="Favorite color:"></qds-label>
+  <qds-input type="color" autocomplete="on"></qds-input>
+</label>
+```
+
+Note that the color selector presentation varies substantially from one browser
+and/or platform to another.
+
+See the [`<input type="color">` MDN documentation][mdn-input-color] for an
+in-depth introduction.
+
+### Size
+
+Inputs follow the transversal [control size][size-principle] principles. Use the
+`standard` size unless you're in one of the specific contexts described on that
+page.
+
+```jsx live
+<div class="qds-controls qds-related">
+  <div class="qds-controls qds-related flex flex-row">
+    <qds-label inline text="Standard size:"></qds-label>
+    <qds-input></qds-input>
+  </div>
+  <div class="qds-controls-large qds-related flex flex-row">
+    <qds-label inline size="large" text="Large size:"></qds-label>
+    <qds-input size="large"></qds-input>
+  </div>
+  <div class="qds-controls-small qds-related flex flex-row">
+    <qds-label inline size="small" text="Small size:"></qds-label>
+    <qds-input size="small"></qds-input>
+  </div>
+</div>
+```
+
+### NoIcon
+
+In some contexts, the input type icon (ex: magnifying glass for search type) is
+redundant or added in a button next to the field. The `no-icon` attribute will
+allow this icon to be hidden when needed.
+
+```jsx live
+<div className="qds-control-group qds-related flex flex-col">
+  <div className="qds-control-group-inline flex items-center">
+    <label>
+      <span className="sr-only">Search</span>
+      <qds-input type="search" placeholder="Search" no-icon></qds-input>
+    </label>
+    <qds-button
+      importance="emphasized"
+      icon-library="core"
+      icon-name="input-search"
+    ></qds-button>
+  </div>
+</div>
+```
+
+### Required
+
+Set the `required` attribute on an input to force the user to enter data before
+validating the form.
+
+You should also set the `required` attribute of the associated `<qds-label>`
+element to offer a visual cue to the user that the input is required.
+
+```jsx live
+<form class="qds-controls qds-related">
+  <label class="qds-controls qds-related flex-row">
+    <qds-label inline required text="First name:"></qds-label>
+    <qds-input required autocomplete="cc-family-name"></qds-input>
+  </label>
+  <qds-button text="Submit"></qds-button>
+</form>
+```
+
+### Placeholder
+
+Use the `placeholder` attribute to add a placeholder:
+
+```jsx live
+<qds-input placeholder="Type something"></qds-input>
+```
+
+:::important
+
+[Placeholders are harmful][] to form usability **Avoid using them** unless
+strictly necessary. Use the [Form message][form-message] component instead.
+
+:::
+
+### Disabled
+
+Use the `disabled` attribute to disable an input.
+
+```jsx live
+<qds-input placeholder="Disabled" disabled></qds-input>
+```
+
+## Themes and responsiveness
+
+Quartz offers different modes to customize the component’s appearance:
+
+- two collections with four modes for different **platforms**
+- two modes for **themes**.
+
+:::tip Figma tip
+
+In Figma, the mode change is done via the Apply variable mode icon button within
+the Appearance section in the right-hand panel:
+
+![](figma-tip-variable-mode.webp)
+
+:::
+
+### Platforms
+
+Quartz offers distinct desktop and mobile versions of its components for
+improved accessibility and usability. The differences include: spacing, gaps,
+padding, font sizes, trigger sizes, etc.
+
+<TwoCols>
+  
+<Example chipText='Smartphone • 320–767px' chipIcon='mobile-phone' contentClassName="qds-platform-mobile" theme="light">
+
+![](https://placehold.co/322x200/webp?text=Smartphone%0Acode%20example)
+
+</Example>
+
+<Example chipText='Desktop • > 1280px' chipIcon='laptop-front' theme="light">
+
+![](https://placehold.co/322x200/webp?text=Desktop%0Acode%20example)
+
+</Example>
+
+</TwoCols>
+
+### Themes
+
+Quartz components are available in both Light and Dark mode for all their
+variants.
+
+<TwoCols>
+
+<Example chipText='Light'  chipIcon='sun' theme="light">
+
+![](https://placehold.co/322x200/webp?text=Light%20theme%0Acode%20example)
+
+</Example>
+
+<Example chipText='Dark'  chipIcon='moon' theme="dark">
+
+![](https://placehold.co/322x200/black/gray/webp?text=Dark%20theme%0Acode%20example)
+
+</Example>
+
+</TwoCols>
+
+[size-principle]: /learn/design-essentials/controls#size/
+[mdn-input-text]: https://developer.mozilla.org/docs/Web/HTML/Element/input/text
+[mdn-input-number]:
+  https://developer.mozilla.org/docs/Web/HTML/Element/input/number
+[mdn-input-date]: https://developer.mozilla.org/docs/Web/HTML/Element/input/date
+[mdn-input-time]: https://developer.mozilla.org/docs/Web/HTML/Element/input/time
+[mdn-input-datetime-local]:
+  https://developer.mozilla.org/docs/Web/HTML/Element/input/datetime-local
+[mdn-input-month]:
+  https://developer.mozilla.org/docs/Web/HTML/Element/input/month
+[mdn-input-week]: https://developer.mozilla.org/docs/Web/HTML/Element/input/week
+[mdn-input-email]:
+  https://developer.mozilla.org/docs/Web/HTML/Element/input/email
+[mdn-input-password]:
+  https://developer.mozilla.org/docs/Web/HTML/Element/input/password
+[mdn-input-search]:
+  https://developer.mozilla.org/docs/Web/HTML/Element/input/search
+[mdn-input-tel]: https://developer.mozilla.org/docs/Web/HTML/Element/input/tel
+[mdn-input-url]: https://developer.mozilla.org/docs/Web/HTML/Element/input/url
+[mdn-input-color]:
+  https://developer.mozilla.org/docs/Web/HTML/Element/input/color
+[mdn-input-password-autocomplete]:
+  https://developer.mozilla.org/docs/Web/HTML/Element/input/password#allowing_autocomplete
+[Placeholders are harmful]:
+  https://www.nngroup.com/articles/form-design-placeholders/
+[Custom format]: #custom-format
+[form-message]: /build/components/form-message/

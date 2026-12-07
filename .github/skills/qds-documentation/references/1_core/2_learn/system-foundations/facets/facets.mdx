@@ -1,0 +1,180 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: Faceted architecture
+sidebar_position: 110
+toc_max_heading_level: 2
+
+# Writing settings
+intent: Learn
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+
+# Content overview
+summary:
+  Quartz uses a faceted architecture with three tiers—Core, Prisms, and
+  Facets—to support scalable, maintainable design systems with decoupled release
+  cycles and organized contribution models.
+answersTo:
+  - Why does Quartz use a modular architecture?
+  - What are the three tiers of the faceted architecture?
+  - What is the role of the Core tier?
+  - What do Prisms provide?
+  - What are Facets and how do they work?
+  - What are the benefits of the faceted architecture?
+  - How do teams collaborate across tiers?
+topics:
+  - Modular architecture benefits
+  - Three-tier structure
+  - Core tier foundations
+  - Prism specialization
+  - Facet customization
+  - Decoupled release cycles
+  - Cross-team collaboration
+---
+
+import IconHeader from '@site/src/IconHeader'
+
+<IconHeader icon="square-above-others">
+
+# Faceted architecture
+
+Quartz provides modules organized into three tiers to support the Schneider
+Electric global scale.
+
+:::soon
+
+This page is under review and will be updated soon.
+
+:::
+
+</IconHeader>
+
+## Why modules?
+
+Modular architectures have
+[long-proven benefits](https://appmaster.io/blog/why-use-a-modular-architecture-in-software-design)
+in the software engineering domain. The most famous example is the open-source
+ecosystem, made of millions of shared modules that combine to create larger
+products.
+
+Modular architectures allow an ecosystem of reusable blocks to **grow
+continuously** on a **large scale** thanks to their **loose coupling**, while
+**keeping it maintainable** by **multiple teams**.
+
+Following those principles, the Quartz Open ecosystem provides several modules
+organized in [three tiers](#three-tiers). Each module contains the following:
+
+- Design assets
+- Development assets
+- Documentation
+- A team of owners/maintainers
+
+The Core team manages the ecosystem governance, working closely with the
+owners/maintainers of the other modules.
+
+## Three tiers
+
+Our modular approach aligns the system architecture with the contribution model:
+
+<figure>
+
+![](tiers-overview.svg)
+
+  <figcaption>
+    High-level view of the Quartz Open system architecture and contribution
+    model, organized into three tiers: Core, Prisms, and Facets.
+  </figcaption>
+</figure>
+
+- The **Core** tier is the foundation for everything else. Its modules provide
+  the styles, guidelines, components, and patterns that all products must use.
+- The **Applications** and **Websites** prisms build on top of the Core. Their
+  modules provide components and patterns shared by all products of the same
+  nature.
+- The **Facets** build on top of the prisms to provide guidelines, patterns, and
+  components tailored for a specialized area.
+
+### Benefits
+
+- Maintain **system and brand consistency** through a tight collaboration
+  between module owners/maintainers.
+- Core and Prism teams ensure the **foundational assets are built with the
+  highest standards**.
+- Allow **easy and frequent contributions** at the Facet level. The primary
+  purpose is to share the best ideas in a place where everyone can look for
+  inspiration and reuse.
+- Modules have **decoupled release cycles**, allowing faster iterations at the
+  Facet level, while the Core/Prism teams have more time to build robust assets
+  used at a large scale.
+- Promote **sharing and co-creation** between contributing teams in an organized
+  way.
+
+For further information about contributing to Quartz, visit the [Contributor
+onboarding][] page.
+
+## Core
+
+The **Core** level contains universal components, patterns, and guidelines for
+all supported platforms. It is the foundation all products use, enabling
+large-scale consistency across the company.
+
+<figure>
+
+![](tier-core.svg)
+
+  <figcaption>
+    The Core tier of the system architecture, managed by the Core team.
+  </figcaption>
+</figure>
+
+It is owned by the Core team, which collects insights from the Prism teams and
+the community.
+
+## Prisms
+
+The **Prisms** (Applications and Websites) are built on top of the Core. These
+modules are high-level areas of specialization used across multiple products
+with shared navigation, common components, and patterns. It avoids ambiguity on
+which foundational patterns, components, and styles to use.
+
+<figure>
+
+![](tier-domain.svg)
+
+  <figcaption>
+    Prism modules build on top of the Core foundations. Similarly, Prism
+    contributors closely interact with the Core team.
+  </figcaption>
+</figure>
+
+Prism teams (designers and engineers from product teams) maintain their prism
+foundation libraries and ensure the consistency of their prism scope. They work
+closely with the Core team to ensure global system consistency.
+
+## Facets
+
+The **Facets** are built on top of the Prisms. They contain specialized assets
+and guidelines for a smaller area. Facets may contribute elements to the larger
+Prism and Core levels as they mature.
+
+<figure>
+
+![](tier-facet.svg)
+
+  <figcaption>
+    Facets build on top of the Prism foundations. Similarly, Facet contributors
+    closely interact with the Prism team.
+  </figcaption>
+</figure>
+
+Facet contributors (designers and engineers from product teams) maintain their
+facet libraries. They work closely with the Prism team to ensure prism-level
+consistency.
+
+[Contributor onboarding]: #/contribute/contributor-onboarding/

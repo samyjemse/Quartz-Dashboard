@@ -1,0 +1,165 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+intent: Use
+
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+
+# Content overview
+summary:
+  Detailed guide to dialog properties, covering the closable property,
+  design-only properties, and platform/theme variations.
+answersTo:
+  - What properties are available for dialogs?
+  - What is the closable property?
+  - How do I show or hide the close icon?
+  - What design-only properties exist?
+  - What platforms are supported?
+  - What themes are available?
+  - How do I customize dialog appearance?
+topics:
+  - Dialog properties
+  - Closable property
+  - Close icon
+  - Design-only properties
+  - Platform support
+  - Theme variations
+  - Dialog customization
+---
+
+import { TwoCols } from '@site/src/Columns'
+import { Careful, Do, Dont, Example } from '@site/src/DoDont'
+import { QdsButton, QdsDialog } from '@quartzds/core-react'
+import CherryPickComponent from '@site/src/CherryPickComponent'
+import stencilDocs from '@quartzds/core/docs.json'
+import StencilApiTable from '@site/src/StencilApiTable'
+
+Quartz offers a set of customizable properties to tailor the component to your
+needs.
+
+- Dialogs follow the transversal [Control size][size-principle] principles. Use
+  the `standard` size unless you're in one of the specific contexts described on
+  that page.
+- Dialogs follow the transversal [Importance][] principle through the
+  `importance` property. Use the `standard` importance for the majority of
+  dialogs.
+
+:::faq Don’t see the booleans?
+
+Boolean properties (“on/off”) involve displaying or hiding an element referred
+to as 'optional.' In Figma, you can interact with either by toggling the
+associated switch. In code, specify the element to display. It will be hidden by
+default.
+
+:::
+
+## Properties summary
+
+<StencilApiTable
+  componentTag="qds-dialog"
+  category="props"
+  data={stencilDocs}
+/>
+
+## Property details
+
+### Closable
+
+The `qds-dialog` component only contains one property: the closable boolean. The
+boolean shows or hides the "Close" icon at the top right corner of the dialog.
+
+<QdsButton
+  text="Open example dialog"
+  onClick={() => {
+    document.querySelector('#example-dialog').open = true
+  }}
+/>
+
+<QdsDialog id="example-dialog" closable>
+  <p>This is a dialog window.</p>
+</QdsDialog>
+
+<p></p>
+
+```jsx
+<qds-dialog closable>
+  <p>This is a dialog window.</p>
+</qds-dialog>
+```
+
+## Design-only properties
+
+Also known as Figma-related properties, these parameters are necessary to make
+the designed component look like a developed one. Interactive components, for
+instance, are implemented with native states such as hover, pressed, etc. These
+have to be recreated in Figma as well.
+
+Quartz offers a set of customizable properties to tailor the component to your
+needs.
+
+## Themes and responsiveness
+
+Quartz offers different modes to customize the component’s appearance:
+
+- two collections with four modes for different **platforms**
+- two modes for **themes**.
+
+:::tip Figma tip
+
+In Figma, the mode change is done via the **Apply variable mode** icon button
+within the **Appearance** section.
+
+![](figma-tip-variable-mode.webp)
+
+:::
+
+### Platforms
+
+Quartz offers distinct desktop and mobile versions of its components for
+improved accessibility and usability. The differences include: spacing, gaps,
+padding, font sizes, trigger sizes, etc.
+
+<TwoCols>
+  
+<Example chipText='Smartphone • 320–767px' chipIcon='mobile-phone' theme="light">
+
+![](platform-smartphone.webp)
+
+</Example>
+
+<Example chipText='Desktop • > 1280px' chipIcon='laptop-front' theme="light">
+
+![](platform-desktop.webp)
+
+</Example>
+
+</TwoCols>
+
+### Themes
+
+Quartz components are available in both Light and Dark mode for all their
+variants.
+
+<TwoCols>
+
+<Example chipText='Light'  chipIcon='sun' theme="light">
+
+![](theme-light.webp)
+
+</Example>
+
+<Example chipText='Dark' chipIcon='moon' theme="dark">
+
+![](theme-dark.webp)
+
+</Example>
+
+</TwoCols>
+
+[importance]: /learn/design-essentials/importance/
+[size-principle]: /learn/design-essentials/controls#size/

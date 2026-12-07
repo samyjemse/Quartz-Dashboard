@@ -1,0 +1,177 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+intent: Use
+
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+---
+
+import { TwoCols } from '@site/src/Columns'
+import { Careful, Do, Dont, Example } from '@site/src/DoDont'
+import stencilDocs from '@quartzds/core/docs.json'
+import StencilApiTable from '@site/src/StencilApiTable'
+
+- Menu items follow the transversal [Control size][size-principle] principles.
+  Use the `standard` size unless you're in one of the specific contexts
+  described on that page.
+- Menu items follow the transversal [Importance][] principle through the
+  `importance` property. Use the `standard` importance for the majority of
+  menu-items.
+
+## Available component properties
+
+<StencilApiTable
+  componentTag="qds-menu-item"
+  category="props"
+  data={stencilDocs}
+/>
+
+## Property details
+
+### Text
+
+This property defines the label within the component.
+
+```tsx live
+<qds-menu-item text="Menu item"></qds-menu-item>
+```
+
+### Disabled
+
+Use this property to render menu items inactive.
+
+```tsx live
+<qds-menu-item disabled text="Menu item"></qds-menu-item>
+```
+
+### Icon
+
+The `icon-name` property defines the visual icon that will go with the
+component.
+
+**Note:** Quartz pulls from the `default` icon library. To use a different one,
+specify another library using the `icon-library` property.
+
+```tsx live
+<qds-menu-item icon-name=”alarm-clock” text="Menu item"></qds-menu-item>
+```
+
+### Size
+
+The `size` property adjusts the visual prominence of the component. It should be
+based on the component’s place in the hierarchy of information on the page, and
+on available space.
+
+```tsx live
+<div class="qds-main-subsection qds-subdued qds-related grid grid-cols-3 justify-items-center">
+  <qds-label text="Standard"></qds-label>
+  <qds-label text="Large"></qds-label>
+  <qds-label text="Small"></qds-label>
+  <div class="flex flex-col items-center">
+    <qds-menu-item text="Action 1"></qds-menu-item>
+    <qds-menu-item text="Action 2"></qds-menu-item>
+    <qds-menu-item text="Action 3"></qds-menu-item>
+  </div>
+  <div class="flex flex-col items-center">
+    <qds-menu-item text="Action 1" size="large"></qds-menu-item>
+    <qds-menu-item text="Action 2" size="large"></qds-menu-item>
+    <qds-menu-item text="Action 3" size="large"></qds-menu-item>
+  </div>
+  <div class="flex flex-col items-center">
+    <qds-menu-item text="Action 1" size="small"></qds-menu-item>
+    <qds-menu-item text="Action 2" size="small"></qds-menu-item>
+    <qds-menu-item text="Action 3" size="small"></qds-menu-item>
+  </div>
+</div>
+```
+
+### Type
+
+The `type` property defines whether or not the menu item should be selectable.
+
+```tsx live
+<qds-menu-item type="checkbox" text="Menu item"></qds-menu-item>
+```
+
+### Checked
+
+The `checked` property defines whether or not the menu item is checked.
+
+```tsx live
+<qds-menu-item type="checkbox" checked text="Menu item"></qds-menu-item>
+```
+
+### Shortcut
+
+The `shortcut` property defines the keyboard shortcut for checking a menu item.
+
+```tsx live
+<qds-menu-item shortcut="⌘N" checked text="Menu item"></qds-menu-item>
+```
+
+## Themes and responsiveness
+
+Quartz offers different modes to customize the component’s appearance:
+
+- two collections with four modes for different **platforms**
+- two modes for **themes**.
+
+:::tip Figma tip
+
+In Figma, the mode change is done via the Apply variable mode icon button within
+the Appearance section in the right-hand panel:
+
+![](figma-tip-variable-mode.webp)
+
+:::
+
+### Platforms
+
+Quartz offers distinct desktop and mobile versions of its components for
+improved accessibility and usability. The differences include: spacing, gaps,
+padding, font sizes, trigger sizes, etc.
+
+<TwoCols>
+  
+<Example chipText='Smartphone • 320–767px' chipIcon='mobile-phone' contentClassName="qds-platform-mobile" theme="light">
+
+![](https://placehold.co/322x200/webp?text=Smartphone%0Acode%20example)
+
+</Example>
+
+<Example chipText='Desktop • > 1280px' chipIcon='laptop-front' theme="light">
+
+![](https://placehold.co/322x200/webp?text=Desktop%0Acode%20example)
+
+</Example>
+
+</TwoCols>
+
+### Themes
+
+Quartz components are available in both Light and Dark mode for all their
+variants.
+
+<TwoCols>
+
+<Example chipText='Light'  chipIcon='sun' theme="light">
+
+![](https://placehold.co/322x200/webp?text=Light%20theme%0Acode%20example)
+
+</Example>
+
+<Example chipText='Dark'  chipIcon='moon' theme="dark">
+
+![](https://placehold.co/322x200/black/gray/webp?text=Dark%20theme%0Acode%20example)
+
+</Example>
+
+</TwoCols>
+
+[importance]: /learn/design-essentials/importance/
+[size-principle]: /learn/design-essentials/controls#size/

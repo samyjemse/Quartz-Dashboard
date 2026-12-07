@@ -1,0 +1,184 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: React example
+
+# Writing settings
+intent: Use
+voice: Useful
+tone: Neutral
+density: Concise
+audience: Beginner
+
+# Content overview
+summary:
+  Complete React + Vite + Tailwind v4 example showing how to configure Quartz
+  with icon libraries, theme detection, and platform detection.
+answersTo:
+  - How do I set up Quartz with React?
+  - How do I configure icon libraries in React?
+  - How do I auto-detect theme in React?
+  - How do I auto-detect platform in React?
+  - What is the Vite configuration for Quartz in React?
+  - How do I import Quartz styles in React?
+  - How do I use Quartz components in React?
+topics:
+  - React setup
+  - Icon library registration
+  - Theme auto-detection
+  - Platform auto-detection
+  - Vite configuration
+  - CSS imports
+  - Component usage
+---
+
+Here's a consolidated React + Vite + Tailwind v4 example:
+
+```ts title="vite.config.ts"
+import react from '@vitejs/plugin-react'
+import { strokeIconsInternalFolder as coreIconsInternalFolder } from '@quartzds/se-icons-core'
+import { strokeIconsInternalFolder as generalIconsInternalFolder } from '@quartzds/se-icons-general'
+import { defineConfig } from 'vite'
+import { viteStaticCopy } from 'vite-plugin-static-copy'
+
+export default defineConfig({
+  plugins: [
+    react(),
+    viteStaticCopy({
+      targets: [
+        {
+          src: `./node_modules/@quartzds/se-icons-core/${coreIconsInternalFolder}/*.svg`,
+          dest: './assets/qds/icons/core',
+        },
+        {
+          src: `./node_modules/@quartzds/se-icons-general/${generalIconsInternalFolder}/*.svg`,
+          dest: './assets/qds/icons/default',
+        },
+      ],
+    }),
+  ],
+})
+```
+
+```css title="index.css"
+@theme default {
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+  --breakpoint-2xl: 96rem;
+}
+
+@layer theme {
+  @import '@quartzds/se-tokens/websites/platform/desktop.css';
+  @import '@quartzds/se-tokens/websites/platform/mobile.css';
+  @import '@quartzds/se-tokens/websites/platform/tablet.css';
+  @import '@quartzds/se-tokens/websites/theme/dark.css';
+  @import '@quartzds/se-tokens/websites/theme/light.css';
+}
+
+@layer base {
+  @import 'tailwindcss/preflight.css';
+  @import '@quartzds/core-react/styles/core.css';
+  @import '@quartzds/se-fonts/index.css';
+}
+
+@layer utilities {
+  @import 'tailwindcss/utilities.css';
+}
+```
+
+```tsx title="main.tsx"
+import { createRoot } from 'react-dom/client'
+import {
+  registerIconLibrary,
+  setPlatform,
+  setTheme,
+} from '@quartzds/core-react'
+
+import { App } from './App'
+import './index.css'
+
+/**
+ * Helper watching a media query: fires the callback on change and immediately with the current value.
+ */
+function watchMediaQuery(query: string, callback: (matches: boolean) => void) {
+  const mql = window.matchMedia(query)
+  mql.addEventListener('change', (event) => callback(event.matches))
+  callback(mql.matches)
+}
+
+// Register icon libraries
+registerIconLibrary('core', {
+  resolver: (name) => `/assets/qds/icons/core/${name}.svg`,
+})
+registerIconLibrary('default', {
+  resolver: (name) => `/assets/qds/icons/default/${name}.svg`,
+})
+
+// Auto-detect and monitor theme preference
+watchMediaQuery('(prefers-color-scheme: dark)', (isDark) => {
+  setTheme(isDark ? 'dark' : 'light')
+})
+
+// Auto-detect and monitor platform based on viewport width
+watchMediaQuery('screen and (min-width: 1025px)', (isDesktop) => {
+  if (isDesktop) setPlatform('desktop')
+})
+watchMediaQuery(
+  'screen and (min-width: 601px) and (max-width: 1024px)',
+  (isTablet) => {
+    if (isTablet) setPlatform('tablet')
+  },
+)
+watchMediaQuery('screen and (max-width: 600px)', (isMobile) => {
+  if (isMobile) setPlatform('mobile')
+})
+
+createRoot(document.getElementById('root')!).render(<App />)
+```
+
+```tsx title="App.tsx"
+import { QdsButton, QdsTitle } from '@quartzds/core-react'
+
+export function App() {
+  return (
+    <div className="qds-main-section">
+      <QdsTitle icon-name="rocket">
+        Get started with <strong>Quartz Open</strong>!
+      </QdsTitle>
+      <div className="qds-main-subsection qds-related">
+        <QdsTitle level="subsection" icon-name="clock">
+          5-minute tour
+        </QdsTitle>
+        <p>
+          Discover the components, styles, and foundations behind Quartz Open in
+          this 5-minute tour.
+        </p>
+        <QdsButton
+          importance="emphasized"
+          text="Take the tour"
+          icon-name="rocket"
+        />
+      </div>
+    </div>
+  )
+}
+```
+
+```html title="index.html"
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>My App</title>
+  </head>
+  <body class="qds-main">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+```

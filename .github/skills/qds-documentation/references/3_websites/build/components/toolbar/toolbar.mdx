@@ -1,0 +1,412 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: Toolbar
+
+# Writing settings
+intent: Use
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+
+# Content overview
+summary:
+  Learn how to use the Toolbar component to group contextual actions and
+  controls, and how to choose between solid and transparent appearances.
+answersTo:
+  - What is the Toolbar component used for?
+  - When should I use a Toolbar?
+  - When should I avoid using a Toolbar?
+  - What kinds of actions and controls belong in a Toolbar?
+  - Which appearance options does the Toolbar support?
+  - When should I choose solid versus transparent toolbar appearance?
+  - How does Toolbar differ from global navigation or inline controls?
+topics:
+  - Toolbar
+  - Contextual actions
+  - Filters and controls
+  - Appearance variants
+  - Solid toolbar
+  - Transparent toolbar
+  - Local interface actions
+---
+
+import stencilDocs from '@quartzds/websites/docs.json'
+import CherryPickComponent from '@site/src/CherryPickComponent'
+import StencilApiTable from '@site/src/StencilApiTable'
+import StorybookComponentPreview from '@site/src/StorybookComponentPreview'
+import ApplyWebsitesStyles from '@site/src/ApplyWebsitesStyles'
+
+<ApplyWebsitesStyles />
+
+> The **Toolbar** component provides a structured horizontal layout for
+> displaying contextual actions and controls.
+
+## Overview
+
+<StorybookComponentPreview
+  component="toolbar"
+  story="toolbar"
+  prism="websites"
+></StorybookComponentPreview>
+
+## Common usage
+
+### When to use Toolbar?
+
+- Use `qds-web-toolbar` when a page or interface requires contextual actions or
+  controls related to the current view.
+- Use it for horizontally grouped interactive elements such as filters,
+  selection tools, and view settings.
+- It works well in list views, detail pages, and other screens that need
+  space-efficient, top-level actions.
+- Do not use it for navigation or layouts that require vertically stacked
+  controls.
+- Do not use it for persistent global actions. Use a global header or navigation
+  component instead.
+- If the actions are unrelated to the immediate context, or only a few controls
+  are needed, place them inline or in a different local container.
+
+## Properties
+
+### appearance
+
+The qds-web-toolbar supports two `appearances`:
+
+- `Solid`: Recommended for use on standard page layouts with white or
+  light-colored backgrounds. Provides strong contrast and visual separation from
+  page content.
+
+- `Transparent`: Ideal for use within surfaces that already have a defined
+  background color or image. Allows seamless integration into elevated or
+  embedded containers.
+
+Choose the background style based on the surrounding context and desired visual
+hierarchy.
+
+```jsx live
+<qds-web-toolbar appearance="Transparent">
+  <div slot="start">
+    <div
+      style={{
+        display: 'flex',
+        alignItems: 'center',
+        gap: 'var(--qds-control-standard-gap-siblings-related)',
+      }}
+    >
+      <qds-label text="Select:"></qds-label>
+      <qds-segmented label="Graphic views of progress and status">
+        <qds-segmented-item text="Summary" selected="true"></qds-segmented-item>
+        <qds-segmented-item text="Full details"></qds-segmented-item>
+      </qds-segmented>
+    </div>
+    <div
+      style={{
+        display: 'flex',
+        alignItems: 'center',
+        gap: 'var(--qds-control-standard-gap-siblings-related)',
+      }}
+    >
+      <qds-label text="Label"></qds-label>
+      <qds-switch></qds-switch>
+    </div>
+  </div>
+  <ul
+    slot="end"
+    style={{
+      listStyle: 'none',
+      margin: '0',
+      padding: '0',
+    }}
+  >
+    <li
+      style={{
+        margin: '0',
+      }}
+    >
+      <qds-button
+        text="Download results"
+        importance="subdued"
+        icon-name="arrow-down-tray"
+      ></qds-button>
+    </li>
+    <li
+      style={{
+        margin: '0',
+      }}
+    >
+      <qds-button
+        text="Add all cart"
+        icon-name="shopping-cart"
+        importance="subdued"
+      ></qds-button>
+    </li>
+  </ul>
+</qds-web-toolbar>
+```
+
+## Implementation tips
+
+### Best practices
+
+- Ensure the toolbar is placed in a predictable and accessible location,
+  typically at the top of a content area or section.
+- Group related actions logically, using spacing to create clear distinctions.
+- Maintain a consistent toolbar layout across similar sections to reinforce
+  usability and familiarity.
+- Provide appropriate labels or tooltips for icons to improve accessibility and
+  clarity.
+- Ensure toolbar actions adapt to different screen sizes, using an overflow menu
+  when necessary.
+- Display the most frequently used actions directly and move secondary actions
+  into an overflow menu.
+- Limit the number of visible actions to prevent visual clutter; ideally, no
+  more than 5–7 primary actions.
+
+### Specific rules
+
+- Do not duplicate components in both the start and end areas. Each instance of
+  a component must appear on only one side at a time.
+- Group related actions logically and prioritize clarity over density.
+- Avoid overcrowding; a maximum of 4–5 components per side is recommended.
+- Ensure clear visual distinction between interactive elements.
+
+### Restrictions
+
+**Layout Restrictions**
+
+- `Mutual Exclusivity`: The same component cannot appear in both start and end
+  areas simultaneously (e.g., a Select in both sides is not allowed).
+- `Max Component Density`: Limit the number of components per side to 5 to
+  maintain clarity and prevent crowding. Use responsive collapse or overflow
+  mechanisms for additional items.
+- `Single Row Only`: The toolbar supports a single horizontal row of components.
+  Multi-line or stacked content is not permitted.
+- `Fixed Height`: The toolbar height is fixed and should not expand based on
+  content. All components must visually align and fit within the height
+  constraint.
+
+**Component specific Restrictions**
+
+- `Tag`: Only one tag is allowed per toolbar to avoid visual clutter and
+  hierarchy confusion.
+- `Button Group`: Max 6 buttons per group. Buttons must have clear, short labels
+  and ideally be icon- or text-icon based to save space.
+- `Checkbox Group`: Limit to 3 checkboxes. All must belong to the same
+  functional context (e.g., filter by status).
+- `Chip`: Chips should be limited to a manageable number (~3–4), especially on
+  mobile, and should truncate or collapse when needed.
+- `Text`: Keep to short, non-wrapping strings. Avoid long sentences or dynamic
+  messages that disrupt layout integrity.
+- `Avatar`: Do not pair with multiple metadata components (e.g., name, role,
+  tag) within the toolbar — use avatar alone or with a simple status indicator.
+
+**Usage Restrictions**
+
+- `Contextual Relevance Only`: Components used must be contextual to the current
+  page or view. Avoid using global actions or persistent navigation elements.
+- `No Form Submission`: The toolbar is not intended for form data entry or
+  submission workflows. Inputs like Select and Checkbox should apply real-time
+  filters or view changes, not gather input for forms.
+- Avoid Duplicate Functionality: Components serving similar purposes (e.g.,
+  Tag + Text describing the same state) should not be used together unless
+  clearly differentiated.
+
+**Responsiveness Restrictions**
+
+- `Priority-Based Collapse`: On tablet and mobile, lower-priority components
+  (e.g., Text, Chip) must collapse first to preserve space for primary actions.
+- `No Scrollbars`: Horizontal scrollbars are not permitted. Toolbar must resize,
+  collapse, or truncate content gracefully on smaller screens.
+
+### Slot
+
+- The toolbar is divided into two primary content areas:
+
+1. `Start Content`: Positioned on the left (or right in RTL languages),
+   typically used for primary contextual controls such as selection filters,
+   mode switches, or grouped actions.
+
+```jsx live
+<qds-web-toolbar>
+  <div slot="start">
+    <div
+      style={{
+        display: 'flex',
+        alignItems: 'center',
+        gap: 'var(--qds-control-standard-gap-siblings-related)',
+      }}
+    >
+      <qds-label text="Search by:"></qds-label>
+      <qds-segmented label="Graphic views of progress and status">
+        <qds-segmented-item
+          text="Machine Application"
+          selected="true"
+        ></qds-segmented-item>
+        <qds-segmented-item text="Selectors"></qds-segmented-item>
+        <qds-segmented-item text="Configurators"></qds-segmented-item>
+      </qds-segmented>
+    </div>
+    <div
+      style={{
+        display: 'flex',
+        alignItems: 'center',
+        gap: 'var(--qds-control-standard-gap-siblings-related)',
+      }}
+    >
+      <qds-label text="Label"></qds-label>
+      <qds-switch></qds-switch>
+    </div>
+  </div>
+</qds-web-toolbar>
+```
+
+2. `End Content`: Positioned on the right (or left in RTL languages), used for
+   secondary or supportive controls like user settings, tags, or view
+   customizations.
+
+```jsx live
+<qds-web-toolbar>
+  <ul
+    slot="end"
+    style={{
+      listStyle: 'none',
+      margin: '0',
+      padding: '0',
+    }}
+  >
+    <li
+      style={{
+        margin: '0',
+      }}
+    >
+      <qds-button
+        text="Email PDF"
+        icon-name="envelope"
+        importance="subdued"
+      ></qds-button>
+    </li>
+    <li
+      style={{
+        margin: '0',
+      }}
+    >
+      <qds-button
+        text="Download details"
+        importance="subdued"
+        icon-name="arrow-down-tray"
+      ></qds-button>
+    </li>
+    <li
+      style={{
+        margin: '0',
+      }}
+    >
+      <qds-button
+        text="Print"
+        icon-name="printer"
+        importance="subdued"
+      ></qds-button>
+    </li>
+    <li
+      style={{
+        margin: '0',
+      }}
+    >
+      <qds-button
+        text="Reorder"
+        icon-name="gearwheel"
+        importance="emphasized"
+      ></qds-button>
+    </li>
+  </ul>
+</qds-web-toolbar>
+```
+
+- Each area supports the following components: `Button Group` `Switch`
+  `Segmented Control` `Checkbox` `Avatar` `Text` `Tag` `Select` `Chip`.
+
+Select components and positioning based on functional priority and user flow.
+
+:::note
+
+⚠️ The same component type should not be used in both start and end content
+areas simultaneously to preserve clarity and avoid redundancy.
+
+:::
+
+### Supported component
+
+**_Action Controls_**: Components used to trigger or group user actions.
+
+- `Button Group` For grouped primary or secondary actions. `Min: 1, Max: 6`.
+- `Segmented Control` Switch between views or states. Includes:
+  `Label (required)`, `Segmented control`, `Optional switch`.
+- `Switch` Toggle binary states (e.g., enabled/disabled). Optional label
+  component.
+
+**_Filter & State Controls_**: Components that reflect or apply contextual
+settings or filters.
+
+- `Select` Dropdown for filtering or option picking. Includes: `Label`,
+  `Select dropdown`, `Optional icon button`.
+- `Checkbox Group` Use for enabling multiple toggles within a related
+  group.`Min: 1, Max: 3` Use when user can activate more than one setting at a
+  time.
+
+**_Metadata & Status Indicators_**: Components that inform or reflect current
+conditions.
+
+- `Text` Static label for status or count. Keep short and non-wrapping.
+- `Tag` One per toolbar; used to highlight status or contextual markers. (e.g.,
+  “Beta”, “New”).
+- `Chip` Applied filters or contextual items that may be interactive or
+  removable.
+
+## Platforms
+
+The toolbar is optimized for three platforms:
+
+- `Desktop: 1024-1279px`: Displays full layout with maximum spacing and
+  alignment flexibility. Intended for use with full-width page layouts and
+  multiple grouped controls.
+- `Tablet: 768-1023px`: Maintains clarity and function with slightly condensed
+  spacing. Responsive behaviors such as collapsing controls may be introduced
+  based on screen width.
+- `Mobile: 375-767px`: Designed for simplified interaction. Elements may stack,
+  collapse into menus, or prioritize essential actions for touch-first usage.
+
+Component placement and layout should adapt fluidly to ensure optimal usability
+across all platforms.
+
+## Anatomy
+
+Toolbar contains:
+
+- background (optional)
+- start (optional)
+- end (optional)
+
+![Toolbar Anatomy](toolbar-anatomy.svg)
+
+:::note
+
+⚠️ To maintain layout consistency, you can hide either the Start or the End
+section — but not both at the same time. One of the two should always remain
+visible.
+
+:::
+
+## Component reference
+
+### Properties
+
+<StencilApiTable
+  componentTag="qds-web-toolbar"
+  category="props"
+  data={stencilDocs}
+/>

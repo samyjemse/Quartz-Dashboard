@@ -1,0 +1,689 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: Content hierarchy
+sidebar_position: 110
+toc_max_heading_level: 2
+
+# Writing settings
+intent: Learn
+voice: Authoritative
+tone: Neutral
+density: Detailed
+audience: Mixed
+
+# Content overview
+summary:
+  Defines the hierarchical content model in Quartz with four layers (main,
+  panel, navigation, popup) and nested levels (root, section, subsection),
+  covering importance hierarchy, interactive subsections, and usage guidelines.
+answersTo:
+  - What are the four layers in Quartz content hierarchy?
+  - What is the difference between sections and subsections?
+  - What are the allowed layer/level combinations?
+  - How does the importance hierarchy work at subsection level?
+  - What are interactive subsections?
+  - What are the guidelines for using subsections?
+  - Why should I not treat subsections as cards?
+topics:
+  - Content hierarchy
+  - Layer hierarchy
+  - Section and subsection
+  - Layer/level combinations
+  - Importance hierarchy
+  - Interactive subsections
+  - Subsection guidelines
+---
+
+import IconHeader from '@site/src/IconHeader'
+import { TwoCols, ThreeCols } from '@site/src/Columns'
+import Card from '@site/src/Card'
+import { Do, Dont } from '@site/src/DoDont'
+
+<IconHeader icon="square-above-another">
+
+# Content hierarchy
+
+Quartz defines a hierarchical content model that forms the backbone of its
+visual language. It provides strong visual consistency while remaining flexible.
+
+Quartz goes beyond components and patterns. It also provides an **expressive
+visual hierarchy** that helps you **lay out** the user interface quickly.
+
+</IconHeader>
+
+<figure className="px-0">
+  <iframe
+    src="https://schneiderelectric-my.sharepoint.com/personal/sesa590811_se_com/_layouts/15/embed.aspx?UniqueId=c3e44bef-f1f7-4b63-872c-a48fa4607791&embed=%7B%22ust%22%3Atrue%2C%22hv%22%3A%22CopyEmbedCode%22%7D&referrer=StreamWebApp&referrerScenario=EmbedDialog.Create"
+    className="video-tutorial"
+    allowfullscreen
+    title="Quartz Open Content First Tutorial - Migration example"
+  ></iframe>
+  <figcaption>Introduction video contributed by Nicole Brown.</figcaption>
+</figure>
+
+Follow this content hierarchy as closely as possible. Doing so lets you use the
+**prebuilt Figma templates and utility classes**, which implement the visual
+styles defined in the specifications: title hierarchy, padding, spacing, color,
+elevation, and more.
+
+:::rule Embrace the content-first approach
+
+Quartz is designed for the [content-first][] approach. **Don't pick a component
+or template because it looks good**. Follow the approach and use the proper
+Figma templates and utility classes.
+
+:::
+
+## Vertical hierarchy
+
+Quartz organizes content into four distinct layers. Think of layers as
+transparent sheets stacked on top of each other:
+
+<figure>
+
+![](quartz-layers.jpg)
+
+  <figcaption>
+    The four layers of Quartz, from bottom to top: main layer, panel layer,
+    primary navigation layer, and popup layer.
+  </figcaption>
+</figure>
+
+- The **main** layer holds most of the content. It is the central area of the
+  screen where users focus most of their attention.
+- The optional **panel** layer contains the secondary content floating above the
+  main content. Panels are boxes always anchored to the sides or bottom of the
+  application, visible at all times. Panels may be related to the main content;
+  they may update depending on the focused content in the main layer.
+- The primary **navigation** layer is floating above the panel layer. It
+  contains the primary navigation bar to the left and the global application
+  toolbar.
+- The **popup** layer is the topmost layer. It displays dialog boxes,
+  notifications, and onboarding popups. When a dialog box is modal, the
+  background is blurred to prevent interaction with content behind it.
+
+The **main** and **panel** layers are the most useful for organizing content.
+The **popup** layer holds transient content.
+
+:::note
+
+An **accessory** pseudo-layer also exists, which can float over any other layer.
+It displays tooltips, drop-downs, and menus.
+
+:::
+
+### Layers in practice
+
+Layers are the basis for many visual styles: background colors, spacing,
+elevation, and corner radius.
+
+<TwoCols>
+<Card title="In Figma">
+
+Use the Figma templates. They're preconfigured with the appropriate design
+tokens.
+
+In Figma, the layer name forms the **root of style names**:
+
+- `main/*`
+- `panel/*`
+- `navigation/*`
+- `popup/*`
+- `accessory/*`
+
+</Card>
+<Card title="In code">
+
+Use the utility classes. They're preconfigured with the appropriate CSS
+variables.
+
+Utility classes use the layer name at their root:
+
+- `qds-main-*`
+- `qds-panel-*`
+- `qds-navigation-*`
+- `qds-popup-*`
+- `qds-accessory-*`
+
+The layer name is at the **root of the CSS variables names**:
+
+- `--qds[-theme]-main-*`
+- `--qds[-theme]-panel-*`
+- `--qds[-theme]-navigation-*`
+- `--qds[-theme]-popup-*`
+- `--qds[-theme]-accessory-*`
+
+</Card>
+</TwoCols>
+
+## Nested hierarchy
+
+Depending on the layer, Quartz supports up to three levels of nested content
+hierarchy. These levels are composed of _root_, _sections_, and _subsections_:
+
+<figure>
+
+![](quartz-sections-example.jpg)
+
+  <figcaption>
+    Example of layer content breakdown into sections and subsections.
+  </figcaption>
+</figure>
+
+- the **root** of the layer holds introductory content and an optional top-level
+  title (depending on the layer, see the [allowed layer/level combinations][3]).
+- the **sections** are the primary content organization level. They may display
+  titles that help the user scan through the high-level topics.
+- within sections, **subsections** organize the content with more granularity.
+  They may display titles and support special capabilities like [importance][5]
+  levels and [interactivity][6].
+
+Because each layer has a specific purpose, not all levels make sense on every
+layer. See below the [allowed layer/level combinations][3].
+
+:::note
+
+The **root/section/subsection** hierarchy is an abstract organization of
+**content**. It does not presuppose how the content is laid out on the screen.
+
+:::
+
+### Levels in practice
+
+Sections and subsections extend layer styles and show how content is organized
+across multiple levels.
+
+<TwoCols>
+<Card title="In Figma">
+
+The Figma templates implement the specifications for every layer and level. Use
+them to save time and avoid mistakes.
+
+In Figma, the root level is omitted from the name of styles. For example:
+
+- `panel/title`
+- `popup/subtitle`
+- `accessory/kicker`
+
+Sections and subsections are appended just after the name of the layer. For
+example:
+
+- `main/section/title`
+- `popup/subsection/subtitle`
+- `accessory/section/kicker`
+
+</Card>
+<Card title="In code">
+
+Use the utility classes that implement all the relevant CSS variables. Use them
+to save time and avoid mistakes.
+
+Utility classes use level name just after the layer name:
+
+- `qds-main-section`
+- `qds-main-subsection`
+- `qds-panel-section`
+- `qds-panel-subsection`
+- etc.
+
+The root level is omitted from the name of the CSS variables, and the
+section/subsection level is appended just after the name of the layer:
+
+- `--qds[-theme]-main-section-*`
+- `--qds[-theme]-panel-*`
+- `--qds[-theme]-panel-section-*`
+- `--qds[-theme]-popup-subsection-*`
+- `--qds[-theme]-accessory-section-*`
+- etc.
+
+</Card>
+</TwoCols>
+
+### Allowed layer/level combinations
+
+The root/section/subsection hierarchy is the foundation of the Quartz content
+organization. But those levels are not meaningful on all the layers. The
+following table shows which levels are allowed on each layer:
+
+|                | Main | Panel | Primary<br/>navigation | Popup | Accessory |
+| -------------- | ---- | ----- | ---------------------- | ----- | --------- |
+| **Root** \*    | 🚫   | ✅    | 🚫                     | ✅    | ✅        |
+| **Section**    | ✅   | ✅    | ✅                     | ✅    | ✅        |
+| **Subsection** | ✅   | ✅    | ✅                     | ✅    | 🚫        |
+
+:::note
+
+Placing content at the root level is always allowed (for example, an
+introductory paragraph). But there **must not be any title** at the root level
+when specified with the 🚫 symbol.
+
+:::
+
+### Titles mimic the content hierarchy
+
+The [qds-title][titles] component mimics the content hierarchy through its
+[`layer` and `level`][] properties. By keeping those properties coherent with
+their parent container, you will ensure all the styles respect the visual
+language of Quartz.
+
+<TwoCols>
+  <Dont instructions="Don't mismatch title's layer/level with its parent container">
+    <div class="qds-main-subsection">
+      <qds-title
+        layer="panel"
+        level="subsection"
+        subtitle="Improperly used inside a main subsection container"
+      >
+        This is a panel subsection title
+      </qds-title>
+    </div>
+  </Dont>
+  <Do instructions="Align title's layer/level with its parent container.">
+    <div class="qds-main-subsection">
+      <qds-title
+        layer="main"
+        level="subsection"
+        subtitle="Inside a main subsection container"
+      >
+        This is a main subsection title
+      </qds-title>
+    </div>
+  </Do>
+</TwoCols>
+
+## Importance hierarchy
+
+The importance hierarchy is only available at the subsection level. Subsections
+support the three emphasis levels defined by the [importance][] transversal
+principle:
+
+<figure>
+
+<ThreeCols>
+  <div className="qds-main-subsection qds-subdued">
+    <qds-title level="subsection">
+      This is a <strong>subdued</strong> subsection
+    </qds-title>
+    <p>
+      Use the "subdued" importance level to reduce the emphasis of selected
+      subsections.
+    </p>
+  </div>
+  <div className="qds-main-subsection">
+    <qds-title level="subsection">
+      This is a <strong>standard</strong> subsection
+    </qds-title>
+    <p>Use the "standard" importance level for most subsections.</p>
+  </div>
+  <div className="qds-main-subsection qds-emphasized">
+    <qds-title level="subsection">
+      This is an <strong>emphasized</strong> subsection
+    </qds-title>
+    <p>
+      Use the "emphasized" importance level to draw the user's attention to a
+      few subsections.
+    </p>
+  </div>
+</ThreeCols>
+
+  <figcaption>
+    Examples of the three levels of subsection importance: subdued, standard,
+    and emphasized.
+  </figcaption>
+</figure>
+
+:::careful Subsections are not cards!
+
+It's tempting to see subsections as _card_ components. But **they're not**! They
+are the visual expression of the content hierarchy and importance. Please review
+the [Subsection guidelines][11] for do/don't examples.
+
+:::
+
+## Interactive subsections
+
+A subsection as a whole can be an interactive content block:
+
+<figure>
+
+<TwoCols>
+  <div className="qds-main-subsection">
+    <qds-title level="subsection">
+      This is a <strong>standard</strong> subsection
+    </qds-title>
+    <p>
+      It can contain textual content as well as interactive elements like this
+      button:
+    </p>
+    <qds-button text="Sample button"></qds-button>
+  </div>
+  <a className="qds-main-subsection qds-interactive">
+    <qds-title level="subsection">
+      This is an <strong>interactive</strong> subsection
+    </qds-title>
+    <div className="flex flex-col qds-related">
+      <p>It reacts on mouse hover and click on the desktop platform.</p>
+      <p>
+        Make sure the content and layout suggest it can be tapped on mobile.
+      </p>
+    </div>
+  </a>
+</TwoCols>
+
+  <figcaption>
+    Subsection examples: a regular subsection can contain a button, but an
+    interactive subsection contains only static content.
+  </figcaption>
+</figure>
+
+## Content hierarchy guidelines
+
+### Respect the layer/level combinations
+
+**Do not mix styles or [titles][] from different layers**. Breaking the
+hierarchy leads to inconsistencies in the visual language and the overall rhythm
+of the UI.
+
+:::tip
+
+Always use the Figma templates and utility classes to build a proper content
+hierarchy.
+
+:::
+
+<TwoCols>
+  <Dont instructions="Mix section levels between layers.">
+    <div class="qds-main-subsection qds-subdued">
+      <qds-title kicker="Main layer">This is a main layer section</qds-title>
+      <div className="qds-panel-subsection">
+        <qds-title layer="panel" level="subsection" kicker="Panel layer">
+          This is a panel layer subsection
+        </qds-title>
+      </div>
+    </div>
+  </Dont>
+  <Do instructions="Respect the layer/level combinations.">
+    <div class="qds-main-subsection qds-subdued">
+      <qds-title kicker="Main layer">This is a main layer section</qds-title>
+      <div className="qds-main-subsection">
+        <qds-title layer="main" level="subsection" kicker="Main layer">
+          This is a main layer subsection
+        </qds-title>
+      </div>
+    </div>
+  </Do>
+</TwoCols>
+
+### Sections are mandatory
+
+Except for introductory material, **all content must be wrapped in a section**,
+even if you [omit the title][9] of that section. Sections don't have a visible
+background, but they have specific spacing rules that must be respected.
+
+<TwoCols>
+  <Dont instructions="Put non-introductory content outside of a section.">
+    <div className="qds-main h-full">
+      <p>A quick introductory paragraph.</p>
+      <div>
+        <qds-title>This is a main section title</qds-title>
+        <p>Not wrapped into a section, leading to incorrect spacings.</p>
+      </div>
+    </div>
+  </Dont>
+  <Do instructions="Wrap content into sections. You can omit the title.">
+    <div className="qds-main h-full">
+      <p>A quick introductory paragraph.</p>
+      <div className="qds-main-section qds-related">
+        <qds-title>This is the main content title</qds-title>
+        <p>
+          The title and the following content are wrapped in a section and
+          properly spaced.
+        </p>
+      </div>
+    </div>
+  </Do>
+</TwoCols>
+
+Sometimes, a section contains nothing but subsections. This is okay, but you
+must **still wrap those subsections into an empty parent section**. This will
+ensure proper spacing between the main blocks of your content.
+
+<figure>
+
+![](empty-section-example.jpg)
+
+  <figcaption>
+    In this example, the first section only contains subsections without any
+    other content. Wrapping them in a section is still required to apply proper
+    spacing. The second section displays a title and sample content.
+  </figcaption>
+</figure>
+
+### Titles are optional
+
+Although [titles][] play a significant role in organizing the content hierarchy,
+they're not strictly required on your content. For example, within a section,
+you may omit its title but still use titles for its subsections:
+
+<figure>
+
+![](optional-section-title-example.jpg)
+
+  <figcaption>
+    In this example, the first section only contains an introductory paragraph
+    without a title. Wrapping them in a section is still required to apply
+    proper spacing. The second section displays a title and sample content.
+  </figcaption>
+</figure>
+
+### Subsections are optional
+
+Subsections allow you to break content into smaller parts within a section. Not
+all sections need them, and **it is perfectly valid for a section not to have
+subsections**.
+
+:::important
+
+If your content **needs an additional level** of breakdown, then you **must use
+subsections**. Do not customize the content hierarchy with a non-standard
+breakdown.
+
+:::
+
+### Don't nest subsections
+
+Quartz provides **three levels of content hierarchy**: layer root, section, and
+subsection. Do not nest sections within sections or subsections within
+subsections to add more levels.
+
+<TwoCols>
+  <Dont instructions="Don't nest subsections into other subsections.">
+    <div class="qds-main-subsection">
+      <qds-title level="subsection">This is a subsection</qds-title>
+      <div className="qds-main-subsection qds-emphasized">
+        <qds-title level="subsection">This is a nested subsection</qds-title>
+        <p>
+          It is <strong>artificially emphasized</strong> to add elevation, so we
+          can distinguish it from its parent.
+        </p>
+      </div>
+    </div>
+  </Dont>
+  <Do instructions="Respect the layer/level combinations.">
+    <div class="qds-main-section w-full items-stretch">
+      <qds-title>This is a section</qds-title>
+      <div className="qds-main-subsection">
+        <qds-title level="subsection">This is a subsection</qds-title>
+        <p>Some content</p>
+      </div>
+    </div>
+  </Do>
+</TwoCols>
+
+:::tip
+
+If you need more than three levels, please [let us know][10] so we can suggest a
+solution tailored to your needs.
+
+:::
+
+## Subsection guidelines
+
+### Don't treat subsections as "cards"
+
+Quartz does not provide a "card" component on purpose. Used inappropriately,
+cards can create a confusing visual hierarchy. **Follow the [content-first][]
+approach** and use the proper Figma templates and utility classes.
+
+### Don't emphasize subsections to make them look elevated
+
+Elevation is used to add emphasis to a subsection, meaning it emphasizes its
+content. **Don't emphasize subsections for decorative purposes**.
+
+<TwoCols>
+  <Dont instructions="Don't use emphasis for decorative purposes.">
+    <div class="qds-main-subsection qds-emphasized">
+      <qds-title
+        layer="main"
+        level="subsection"
+        subtitle="Improperly emphasized to give it elevation"
+      >
+        This is a standalone subsection
+      </qds-title>
+    </div>
+  </Dont>
+  <Do instructions="Use the standard importance level by default">
+    <div class="qds-main-subsection">
+      <qds-title
+        layer="main"
+        level="subsection"
+        subtitle="Using the standard importance level"
+      >
+        This is a standalone subsection
+      </qds-title>
+    </div>
+  </Do>
+</TwoCols>
+
+### Don't emphasize all the subsections from the same group
+
+Follow the guidelines explained in the [importance][] transversal concept.
+Typically, don't apply the same level of importance to all subsections from the
+same group.
+
+<Dont instructions="Don't emphasize all subsections from the same group.">
+  <ThreeCols>
+    <div className="qds-main-subsection qds-emphasized">
+      <qds-title level="subsection">
+        This is an <strong>emphasized</strong> subsection
+      </qds-title>
+    </div>
+    <div className="qds-main-subsection qds-emphasized">
+      <qds-title level="subsection">
+        This is an <strong>emphasized</strong> subsection
+      </qds-title>
+    </div>
+    <div className="qds-main-subsection qds-emphasized">
+      <qds-title level="subsection">
+        This is an <strong>emphasized</strong> subsection
+      </qds-title>
+    </div>
+  </ThreeCols>
+</Dont>
+<Dont instructions="Don't subdue all subsections from the same group.">
+  <ThreeCols>
+    <div className="qds-main-subsection qds-subdued">
+      <qds-title level="subsection">
+        This is a <strong>subdued</strong> subsection
+      </qds-title>
+    </div>
+    <div className="qds-main-subsection qds-subdued">
+      <qds-title level="subsection">
+        This is a <strong>subdued</strong> subsection
+      </qds-title>
+    </div>
+    <div className="qds-main-subsection qds-subdued">
+      <qds-title level="subsection">
+        This is a <strong>subdued</strong> subsection
+      </qds-title>
+    </div>
+  </ThreeCols>
+</Dont>
+<Do instructions="Emphasize or subdue only a few subsections within a group.">
+  <ThreeCols>
+    <div className="qds-main-subsection qds-emphasized row-span-2">
+      <qds-title level="subsection">
+        This is an <strong>emphasized</strong> subsection
+      </qds-title>
+      This content is very important and must catch the user's attention.
+    </div>
+    <div className="qds-main-subsection">
+      <qds-title level="subsection">This is a standard subsection</qds-title>
+      <p>This content is of normal importance.</p>
+    </div>
+    <div className="qds-main-subsection">
+      <qds-title level="subsection">
+        This is another standard subsection
+      </qds-title>
+      <p>This content is of normal importance.</p>
+    </div>
+    <div className="qds-main-subsection qds-subdued sm:col-span-2 xl:col-start-3 xl:row-start-1 xl:row-span-2">
+      <qds-title level="subsection">This is a subdued subsection</qds-title>
+      <p>
+        With secondary content that doesn't deserve as much attention as the
+        other subsections.
+      </p>
+    </div>
+  </ThreeCols>
+</Do>
+
+### Don't include controls within interactive subsections
+
+When a subsection is made interactive, treat it as a uniform content block.
+Don't add interactive elements inside an interactive subsection. This would
+create an inconsistent behavior depending on the location of the click/tap.
+
+<TwoCols>
+  <Dont instructions="Don't nest interactive elements inside an interactive subsection.">
+    <div class="qds-main-subsection qds-interactive">
+      <qds-title level="subsection">
+        This is an interactive subsection
+      </qds-title>
+      <p>
+        This static content is fine, as it does not change the click/tap
+        behavior of the subsection.
+      </p>
+      <p>
+        But what about the following button? What will happen if you click on
+        it?
+      </p>
+      <qds-button text="This is a button" importance="emphasized"></qds-button>
+    </div>
+  </Dont>
+  <Do instructions="Include only non-interactive content inside an interactive subsection.">
+    <div class="qds-main-subsection qds-interactive">
+      <qds-title level="subsection">
+        This is an interactive subsection
+      </qds-title>
+      <p>
+        This static content is fine, as it does not change the click/tap
+        behavior of the subsection.
+      </p>
+    </div>
+  </Do>
+</TwoCols>
+
+[importance]: ../importance
+[titles]: /build/components/title/
+[content-first]: /learn/guiding-principles/content-first/
+[3]: #allowed-layerlevel-combinations
+[5]: #importance-hierarchy
+[6]: #interactive-subsections
+[`layer` and `level`]: /build/components/title/#layer-and-level/
+[9]: #titles-are-optional
+[10]: /interact/get-support/
+[11]: #subsection-guidelines

@@ -1,0 +1,444 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+intent: Discover
+
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+
+# Content overview
+summary:
+  Overview of the dialog component, covering usage guidelines, anatomy, design
+  and writing guidelines with examples and best practices.
+answersTo:
+  - What is a dialog component?
+  - When should I use a dialog?
+  - What is the difference between dialog and tooltip?
+  - What is the difference between dialog and inline alert?
+  - What is the difference between dialog and dropdown?
+  - What is the anatomy of a dialog?
+  - What are the writing guidelines for dialogs?
+topics:
+  - Dialog definition
+  - When to use dialogs
+  - Dialog vs tooltip
+  - Dialog vs inline alert
+  - Dialog vs dropdown
+  - Component anatomy
+  - Writing guidelines
+---
+
+import stencilDocs from '@quartzds/core/docs.json'
+import StencilApiTable from '@site/src/StencilApiTable'
+import { TwoCols } from '@site/src/Columns'
+import { Careful, Do, Dont, Example } from '@site/src/DoDont'
+import StorybookComponentPreview from '@site/src/StorybookComponentPreview'
+
+> Dialogs are a type of popup. They’re used to present information, and to
+> prompt the user to input data or make a decision. They usually contain text,
+> form fields, select controls, and buttons.
+
+> Modal dialogs interrupt the flow, while non-modal ones don’t.
+
+<StorybookComponentPreview
+  component="dialog"
+  story="dialog"
+></StorybookComponentPreview>
+
+## General usage
+
+### When to use
+
+- To confirm or cancel a user action (e.g. delete, submit, discard changes)
+- To present critical information that requires the user’s attention before they
+  proceed
+- To collect short, focused input (e.g. address confirmation, password entry)
+
+### Common mistakes
+
+<TwoCols nomargin>
+
+<div>
+
+#### Dialog vs. tooltip
+
+The dialog is a window that blocks the user’s flow and requires an action on
+their part. The tooltip only displays information on hover, with no interaction
+needed.
+
+</div>
+<div>
+  
+#### Dialog vs. inline alert
+
+Inline alerts display persistent messages within the page, without interrupting
+the user’s flow.
+
+</div>
+<div>
+  
+#### Dialog vs. dropdown
+
+A dropdown displays a list of options related to a trigger element. It’s
+integrated into the user’s flow and doesn’t interrupt it, unlike the dialog.
+
+</div>
+</TwoCols>
+
+## Anatomy
+
+Each Quartz component is built on the atomic design approach. Elements
+highlighted refer to nested components that come from Quartz Open.
+
+<figure className="qds-main-subsection qds-theme-light">
+
+![](anatomy.webp)
+
+<figcaption>Anatomy of the `qds-dialog` component.</figcaption>
+</figure>
+
+1. Container
+2. `qds-title` (optional)
+3. Slot (optional)
+4. Title section (optional)
+5. Body section
+6. `qds-dialog-footer` (optional)
+7. `qds-icon-button` (optional)
+8. `qds-divider` (optional)
+
+## Guidelines
+
+:::info Images may not match actual Quartz components
+
+The guidelines demonstrate recommended and discouraged practices concerning the
+use of a component. They shouldn’t be viewed as templates.
+
+:::
+
+### Design guidelines
+
+#### Use an overlay
+
+The dialog, although it has a dedicated shadow, has a background similar to that
+of the page. Using an overlay helps visually detach it from the page and focus
+on its content.
+
+<TwoCols>
+  
+<Dont theme="light">
+
+![](dont-hide-overlay.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-use-an-overlay.webp)
+
+</Do>
+
+</TwoCols>
+
+#### Keep it centered
+
+A dialog popup should be systematically positioned within the center of the
+screen.
+
+<TwoCols>
+  
+<Example theme="light">
+
+![](neutral-keep-it-centered-desktop.webp)
+
+</Example>
+
+<Example theme="light">
+
+![](neutral-keep-it-centered-mobile.webp)
+
+</Example>
+
+</TwoCols>
+
+<TwoCols>
+
+<div>
+
+#### Don’t stack dialogs
+
+A dialog is a component with a high elevation level. It will appear over the
+page content. To avoid confusion, a dialog can’t be laid over another dialog.
+
+</div>
+
+<Dont theme="light">
+
+![](dont-stack-dialogs.webp)
+
+</Dont>
+
+</TwoCols>
+
+<TwoCols>
+
+<div>
+
+#### Use it for actions
+
+The dialog should only be displayed when an action is required from the user.
+For purposes that don’t require action, use the qds-banner or the qds-snackbar
+components instead.
+
+</div>
+
+<Example theme="light">
+
+![](do-use-it-for-actions.webp)
+
+</Example>
+
+</TwoCols>
+
+#### Don’t notify with a dialog
+
+If you only want to provide feedback or notify the user of something without
+requiring their input, use the qds-snackbar component.
+
+<TwoCols>
+  
+<Dont theme="light">
+
+![](dont-notify-with-a-dialog.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-notify-with-snackbar.webp)
+
+</Do>
+
+</TwoCols>
+
+<TwoCols>
+
+<div>
+
+#### Limit actions
+
+A dialog should be opened for a specific reason. If the content, or the number
+of actions, are too significant, consider designing a dedicated page instead.
+
+</div>
+
+<Dont theme="light">
+
+![](dont-limit-actions.webp)
+
+</Dont>
+
+</TwoCols>
+
+#### Adapt to space constraints
+
+On desktop, we recommend positioning the actions within a dialog horizontally
+(as long as space allows). A vertical stack will take up more space. It is,
+however, recommended for mobile apps since it provides a larger space to tap.
+
+<TwoCols>
+  
+<Careful theme="light">
+
+![](careful-adapt-to-space-constraints.webp)
+
+</Careful>
+
+<Do theme="light">
+
+![](do-adapt-to-space-constraints.webp)
+
+</Do>
+
+</TwoCols>
+
+#### Let users click away
+
+A dialog is an intrusive element. Without providing an explicit way to dismiss
+it, you may cause frustration and even anger in your users.
+
+<TwoCols>
+  
+<Dont theme="light">
+
+![](dont-let-users-click-away.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-let-users-click-away.webp)
+
+</Do>
+
+</TwoCols>
+
+### Writing guidelines
+
+Make sure to review the general guidelines for Writing for User Interface.
+
+<TwoCols>
+  
+<div>
+
+#### Include titles
+
+This helps keep the format consistent, and allows you to put the purpose of the
+dialog front and center in a very visible way. It also lets you add any
+explanations about the consequences of the choice in a smaller text that is
+visually distinct from the main point.
+
+</div>
+
+<Do theme="light">
+
+![](do-include-titles.webp)
+
+</Do>
+
+</TwoCols>
+
+#### Don’t repeat information
+
+If you already stated the purpose of the dialog in the title, don’t repeat the
+same point in the subtitle. Rephrasing the same information, but in different
+words, adds unnecessary cognitive load.
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-repeat-information.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-avoid-repetition.webp)
+
+</Do>
+
+</TwoCols>
+
+#### Use the question/answer format
+
+We recommend treating the dialog as a conversation with the user: we are asking
+a question in the title, and the user answers through the buttons.
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-use-the-question-answer-format.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-use-the-question-answer-format.webp)
+
+</Do>
+
+</TwoCols>
+
+#### Make your button echo your title
+
+To follow up on the conversation guideline, your button should answer the
+question in your title explicitly. Use the same verb in both the title and the
+confirmation button. Use Cancel for the negative button.
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-make-your-button-echo-your-title.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-make-your-button-echo-your-title.webp)
+
+</Do>
+
+</TwoCols>
+
+#### Avoid uncertainty
+
+Make sure that your copy is clear, concise and factual. Avoid speculation with
+words like “could” or “may.” The user needs to know exactly what they’re
+agreeing to or doing, and what the consequences will be. Don’t use questions
+like “Are you sure?” They are needlessly stressful and heighten anxiety.
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-avoid-uncertainty.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-avoid-uncertainty.webp)
+
+</Do>
+
+</TwoCols>
+
+#### Keep it simple
+
+This goes for form dialogs especially. Your form titles and labels should be
+short and precise. Any additional text should be presented in short, simple
+sentences. Avoid complicated sentence structures, jargon, acronyms, idioms or
+phrasal verbs.
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-keep-it-simple.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-keep-it-simple.webp)
+
+</Do>
+
+</TwoCols>
+
+#### Use sentence case
+
+This applies every element in a dialog: the title, the regular text, and the
+buttons.
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-use-sentence-case.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-use-sentence-case.webp)
+
+</Do>
+
+</TwoCols>

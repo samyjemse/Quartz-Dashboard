@@ -1,0 +1,45 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: Install Prism and Facet packages
+
+# Writing settings
+intent: Use
+voice: Useful
+tone: Neutral
+density: Concise
+audience: Beginner
+
+# Content overview
+summary:
+  Instructions for installing Quartz Prism and Facet packages, including naming
+  conventions and setup guidance.
+answersTo:
+  - How do I install Prism packages?
+  - How do I install Facet packages?
+  - What is the naming convention for Prism packages?
+  - What is the naming convention for Facet packages?
+  - Where can I find setup instructions for Prism and Facet?
+topics:
+  - Prism packages
+  - Facet packages
+  - Package naming conventions
+  - Additional libraries
+---
+
+In addition to the Core components, Quartz provides additional libraries through
+its [Prisms][] and [Facets][]:
+
+- Prism packages follow the <code>@quartzds/\[prism\]{props.framework ?
+  `-${props.framework}` : ''}</code> naming convention
+- Facet packages follow the <code>@quartzds/\[prism\]-\[facet\]{props.framework
+  ? `-${props.framework}` : ''}</code> naming convention
+
+Refer to the relevant setup instructions for details on installing and using
+them.
+
+[prisms]: /learn/system-foundations/facets/#prisms
+[facets]: /learn/system-foundations/facets/#facets

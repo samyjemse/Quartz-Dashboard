@@ -1,0 +1,376 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: Initialize
+
+# Writing settings
+intent: Use
+voice: Useful
+tone: Neutral
+density: Concise
+audience: Beginner
+
+# Content overview
+summary:
+  Complete initialization guide for Quartz on web platforms, covering component
+  library registration, icon library setup, and theme/platform configuration
+  across Angular, React, Vue, and Web Components.
+answersTo:
+  - How do I initialize Quartz on web platforms?
+  - How do I register icon libraries in Quartz?
+  - How do I set theme and platform in Quartz?
+  - How do I register web components in Quartz?
+  - How do I auto-detect theme and platform?
+  - What is the initialization process for each framework?
+  - How do I use registerIconLibrary() function?
+topics:
+  - Component registration
+  - Icon library registration
+  - Theme initialization
+  - Platform initialization
+  - Web components setup
+  - Framework-specific initialization
+  - Auto-detection helpers
+---
+
+import InitThemeAndPlatform from './_init_theme-platform.mdx'
+import InitAutoDetectThemePlatformJavascript from './_init-auto-detect-theme-platform-javascript.mdx'
+import InitAutoDetectThemePlatformLinkTag from './_init-auto-detect-theme-platform-link-tag.mdx'
+
+import {
+  Angular,
+  PagePlatformSelector,
+  PlatformFilter,
+  Reactt,
+  Vue,
+  WebComponents,
+} from '@site/src/PlatformFilter'
+
+### Component libraries
+
+<PlatformFilter>
+
+<Angular>
+
+Quartz component libraries don't need initialization. Angular will take care of
+registering components in the browser automatically.
+
+</Angular>
+
+<Reactt>
+
+Quartz component libraries don't need initialization. React will take care of
+registering components in the browser automatically.
+
+</Reactt>
+
+<Vue>
+
+Quartz component libraries don't need initialization. Vue will take care of
+registering components in the browser automatically.
+
+</Vue>
+
+<WebComponents>
+
+Web components (aka _[custom elements][mdn-custom-elements]_) must be registered
+before they can be used on a page.
+
+#### Individual component registration (recommended)
+
+Every component provided by Quartz comes with its registration
+`defineCustomElementQds*()` helper function. Import and call this function
+**once** for every component type used in the page, in a head script block.
+
+Example for the `<qds-button>` component:
+
+```html
+<html>
+  <head>
+    <script type="module">
+      import { defineCustomElementQdsButton } from '@quartzds/core'
+      defineCustomElementQdsButton()
+    </script>
+  </head>
+  <body>
+    <qds-button text="Click me"></qds-button>
+  </body>
+</html>
+```
+
+#### Register all components at once
+
+Use the `defineCustomElements(...)` helper function, from the Core library, to
+register all components from Quartz component libraries:
+
+```html
+<html>
+  <head>
+    <script type="module">
+      import * as core from '@quartzds/core'
+      import * as websites from '@quartzds/websites'
+
+      core.defineCustomElements(core)
+      core.defineCustomElements(websites)
+    </script>
+  </head>
+  <body>
+    <qds-button text="Click me"></qds-button>
+  </body>
+</html>
+```
+
+</WebComponents>
+
+</PlatformFilter>
+
+### Icon libraries
+
+Quartz Core requires you to register at least the following two libraries:
+
+- a `core` icon library containing the icons used inside the essential
+  components (ex: the up/down arrows of a drop-down).
+- a `default` library, used by default by the Quartz components
+
+The `registerIconLibrary()` function requires you to provide a `resolver()`
+function that resolves an icon name into a URI from which that icon can be
+fetched, typically a URL pointing to the icon SVG file.
+
+:::tip Schneider Electric helpers for CDN deployments
+
+Schneider Electric icon libraries provide a helper function that resolves an
+icon name to a full URL, accounting for CDN deployment base path and the
+internal folder structure of the package:
+
+```js
+import { resolveFromURI as resolveCoreIcon } from '@quartzds/se-icons-core'
+import { resolveFromURI as resolveGeneralIcon } from '@quartzds/se-icons-general'
+
+registerIconLibrary('core', {
+  resolver: (name) =>
+    resolveCoreIcon(name, 'https://<CDN_BASE_PATH_TO_LIBRARY>'),
+})
+registerIconLibrary('default', {
+  resolver: (name) =>
+    resolveGeneralIcon(name, 'https://<CDN_BASE_PATH_TO_LIBRARY>'),
+})
+```
+
+:::
+
+<PlatformFilter>
+
+<Angular>
+
+Register the icon libraries in your application bootstrap using Angular's
+[`provideAppInitializer()`][angular-provideAppInitializer] function:
+
+```ts title="main.ts"
+import { provideAppInitializer } from '@angular/core'
+import { bootstrapApplication } from '@angular/platform-browser'
+import { registerIconLibrary } from '@quartzds/core-angular'
+
+import { App } from './app'
+
+bootstrapApplication(App, {
+  providers: [
+    provideAppInitializer(() => {
+      registerIconLibrary('core', {
+        resolver: (name) => `/assets/qds/icons/core/${name}.svg`,
+      })
+      registerIconLibrary('default', {
+        resolver: (name) => `/assets/qds/icons/default/${name}.svg`,
+      })
+    }),
+  ],
+})
+```
+
+Icon registration will happen before the root component renders.
+
+</Angular>
+
+<Reactt>
+
+Register the icon libraries in your application entry point, before mounting the
+app:
+
+```tsx title="main.tsx"
+import { createRoot } from 'react-dom/client'
+import { registerIconLibrary } from '@quartzds/core-react'
+
+import { App } from './App'
+
+registerIconLibrary('core', {
+  resolver: (name) => `/assets/qds/icons/core/${name}.svg`,
+})
+registerIconLibrary('default', {
+  resolver: (name) => `/assets/qds/icons/default/${name}.svg`,
+})
+
+createRoot(document.getElementById('root')!).render(<App />)
+```
+
+Icon registration will happen before the root component renders.
+
+</Reactt>
+
+<Vue>
+
+Register the icon libraries in your application entry point, before mounting the
+app:
+
+```ts title="main.ts"
+import { createApp } from 'vue'
+import { registerIconLibrary } from '@quartzds/core-vue'
+
+import App from './App.vue'
+
+registerIconLibrary('core', {
+  resolver: (name) => `/assets/qds/icons/core/${name}.svg`,
+})
+registerIconLibrary('default', {
+  resolver: (name) => `/assets/qds/icons/default/${name}.svg`,
+})
+
+createApp(App).mount('#app')
+```
+
+Icon registration will happen before the root component renders.
+
+</Vue>
+
+<WebComponents>
+
+Call this registration function in a head script tag:
+
+```html
+<html>
+  <head>
+    <script type="module">
+      import { registerIconLibrary } from '@quartzds/core'
+
+      registerIconLibrary('core', {
+        resolver: (name) => `<ASSETS>/icons/core/${name}.svg`,
+      })
+      registerIconLibrary('default', {
+        resolver: (name) => `<ASSETS>/icons/default/${name}.svg`,
+      })
+    </script>
+  </head>
+</html>
+```
+
+</WebComponents>
+
+</PlatformFilter>
+
+### Theme and platform
+
+<InitThemeAndPlatform />
+
+<PlatformFilter>
+
+<Angular>
+
+Call these helpers at least once in your application bootstrap using Angular's
+[`provideAppInitializer()`][angular-provideAppInitializer] function:
+
+```ts title="main.ts"
+import { provideAppInitializer } from '@angular/core'
+import { bootstrapApplication } from '@angular/platform-browser'
+import { setPlatform, setTheme } from '@quartzds/core-angular'
+
+import { App } from './app'
+
+bootstrapApplication(App, {
+  providers: [
+    provideAppInitializer(() => {
+      setTheme('dark')
+      setPlatform('desktop')
+    }),
+  ],
+})
+```
+
+</Angular>
+
+<Reactt>
+
+Call these helpers at least once in your application entry point, before
+mounting the app:
+
+```tsx title="main.tsx"
+import { createRoot } from 'react-dom/client'
+import { setPlatform, setTheme } from '@quartzds/core-react'
+
+import { App } from './App'
+
+setTheme('dark')
+setPlatform('desktop')
+
+createRoot(document.getElementById('root')!).render(<App />)
+```
+
+</Reactt>
+
+<Vue>
+
+Call these helpers at least once in your application entry point, before
+mounting the app:
+
+```ts title="main.ts"
+import { createApp } from 'vue'
+import { setPlatform, setTheme } from '@quartzds/core-vue'
+
+import App from './App.vue'
+
+setTheme('dark')
+setPlatform('desktop')
+
+createApp(App).mount('#app')
+```
+
+</Vue>
+
+<WebComponents>
+
+Call these helpers at least once in in a head script:
+
+```html
+<html>
+  <head>
+    <script type="module">
+      import { setPlatform, setTheme } from '@quartzds/core'
+      setTheme('dark')
+      setPlatform('desktop')
+    </script>
+  </head>
+</html>
+```
+
+</WebComponents>
+
+</PlatformFilter>
+
+We recommend **automatically adjusting theme and platform from user's context**.
+
+<PlatformFilter>
+<WebComponents>
+
+<InitAutoDetectThemePlatformLinkTag />
+
+Alternatively, you can use JavaScript to detect user context.
+
+</WebComponents>
+</PlatformFilter>
+
+<InitAutoDetectThemePlatformJavascript />
+
+[mdn-custom-elements]:
+  https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_elements
+[angular-provideAppInitializer]:
+  https://angular.dev/api/core/provideAppInitializer

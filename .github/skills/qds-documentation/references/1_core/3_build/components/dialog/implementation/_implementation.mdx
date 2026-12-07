@@ -1,0 +1,79 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+intent: Use
+
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+
+# Content overview
+summary:
+  Implementation guide for dialog component, covering importing, API reference
+  for events and methods, and slot-based content.
+answersTo:
+  - How do I import the dialog component?
+  - What events do dialogs emit?
+  - What methods are available on dialogs?
+  - How do I add content to dialogs?
+  - What slots are available in dialogs?
+  - How do I implement dialogs in my project?
+topics:
+  - Dialog importing
+  - Events API
+  - Methods API
+  - Dialog slots
+  - Default slot
+  - Footer slot
+  - Title slot
+---
+
+import CherryPickComponent from '@site/src/CherryPickComponent'
+import stencilDocs from '@quartzds/core/docs.json'
+import StencilApiTable from '@site/src/StencilApiTable'
+
+## Importing
+
+<CherryPickComponent component="QdsDialog"></CherryPickComponent>
+
+## API
+
+### Events
+
+<StencilApiTable
+  componentTag="qds-dialog"
+  category="events"
+  data={stencilDocs}
+/>
+
+### Methods
+
+<StencilApiTable
+  componentTag="qds-dialog"
+  category="methods"
+  data={stencilDocs}
+/>
+
+## Implementation tips
+
+You can add content to the `qds-dialog` component via slots. The slots available
+include:
+
+- the `default` slot, where content is added by default
+- the `footer` slot to add a Call to Action
+- the `title` slot for the title
+
+:::todo
+
+Provide examples
+
+:::
+
+:::todo
+
+Talk about sizing dialogs.
+
+:::

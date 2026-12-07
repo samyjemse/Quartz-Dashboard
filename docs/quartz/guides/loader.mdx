@@ -1,0 +1,232 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+intent: Use
+
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+
+# Content overview
+summary:
+  Detailed guide to action item properties, covering text, disabled state,
+  action icons, size, importance, and design-only properties.
+answersTo:
+  - What properties are available for action items?
+  - How do I set the action item text?
+  - How do I disable an action item?
+  - What is the action property used for?
+  - How do I control action item size?
+  - What importance levels are available?
+  - How do I add icons to action items?
+topics:
+  - Action item properties
+  - Text and labels
+  - Disabled state
+  - Action icons
+  - Size variations
+  - Importance levels
+  - Icon configuration
+---
+
+import { TwoCols } from '@site/src/Columns'
+import { Careful, Do, Dont, Example } from '@site/src/DoDont'
+import { QdsActionItem } from '@quartzds/core-react'
+import CherryPickComponent from '@site/src/CherryPickComponent'
+import stencilDocs from '@quartzds/core/docs.json'
+import StencilApiTable from '@site/src/StencilApiTable'
+
+Quartz offers a set of customizable properties to tailor the component to your
+needs.
+
+- Action items follow the transversal [Control size][size-principle] principles.
+  Use the `standard` size unless you're in one of the specific contexts
+  described on that page.
+- Action items follow the transversal [Importance][] principle through the
+  `importance` property. Use the `standard` importance for the majority of
+  action items.
+
+## Available component properties
+
+<StencilApiTable
+  componentTag="qds-action-item"
+  category="props"
+  data={stencilDocs}
+/>
+
+## Property details
+
+### Text
+
+This property defines the label within the component.
+
+```jsx live
+<qds-action-item text="Action item"></qds-action-item>
+```
+
+### Disabled
+
+Use this property to render action items inactive.
+
+```jsx live
+<qds-action-item text="Action Item" disabled></qds-action-item>
+```
+
+### Action
+
+The `action` property refers to the action icon name, which should be added by
+the designer or developer.
+
+**Note:** The action property should be combined with the action-description
+property. This makes it possible for screen readers to understand the purpose of
+each element.
+
+```jsx live
+<qds-action-item
+  text="Action Item"
+  action="next"
+  action-description="Action description"
+></qds-action-item>
+```
+
+### Size
+
+The `size` property adjusts the visual prominence of the component. It should be
+based on the component’s place in the hierarchy of information on the page, and
+on available space.
+
+```jsx live
+<div class="qds-main-subsection qds-subdued qds-related grid grid-cols-3 justify-items-center">
+  <qds-label text="Standard"></qds-label>
+  <qds-label text="Large"></qds-label>
+  <qds-label text="Small"></qds-label>
+  <div class="flex flex-col items-center">
+    <qds-action-item text="Action 1"></qds-action-item>
+    <qds-action-item text="Action 2"></qds-action-item>
+    <qds-action-item text="Action 3"></qds-action-item>
+  </div>
+  <div class="flex flex-col items-center">
+    <qds-action-item text="Action 1" size="large"></qds-action-item>
+    <qds-action-item text="Action 2" size="large"></qds-action-item>
+    <qds-action-item text="Action 3" size="large"></qds-action-item>
+  </div>
+  <div class="flex flex-col items-center">
+    <qds-action-item text="Action 1" size="small"></qds-action-item>
+    <qds-action-item text="Action 2" size="small"></qds-action-item>
+    <qds-action-item text="Action 3" size="small"></qds-action-item>
+  </div>
+</div>
+```
+
+### Importance
+
+The `importance` property defines the item’s visual style. Use it to convey its
+level of emphasis or semantic meaning within the interface.
+
+```jsx live
+<div class="qds-controls qds-related flex-row">
+  <qds-action-item text="Standard"></qds-action-item>
+  <qds-action-item importance="emphasized" text="Emphasized"></qds-action-item>
+  <qds-action-item importance="subdued" text="Subdued"></qds-action-item>
+  <qds-action-item
+    importance="destructive"
+    text="Destructive"
+  ></qds-action-item>
+</div>
+```
+
+### Icon
+
+The `icon-name` property defines the visual icon that will go with the
+component.
+
+**Note:** Quartz pulls from the `default` icon library. To use a different one,
+specify another library using the `icon-library` property.
+
+```jsx live
+<qds-action-item text="Action item" icon-name="page"></qds-action-item>
+```
+
+## Design-only properties
+
+Also known as Figma-related properties, these parameters are necessary to make
+the designed component look like a developed one. Interactive components, for
+instance, are implemented with native states such as hover, pressed, etc. These
+have to be recreated in Figma as well.
+
+Quartz offers a set of customizable properties to tailor the component to your
+needs.
+
+:::faq Don’t see the booleans?
+
+Boolean properties (“on/off”) involve displaying or hiding an element referred
+to as 'optional.' In Figma, you can interact with either by toggling the
+associated switch. In code, specify the element to display. It will be hidden by
+default.
+
+:::
+
+## Themes and responsiveness
+
+Quartz offers different modes to customize the component’s appearance:
+
+- two collections with four modes for different **platforms**
+- two modes for **themes**.
+
+:::tip Figma tip
+
+In Figma, the mode change is done via the **Apply variable mode** icon button
+within the **Appearance** section.
+
+![](figma-tip-variable-mode.webp)
+
+:::
+
+### Platforms
+
+Quartz offers distinct desktop and mobile versions of its components for
+improved accessibility and usability. The differences include: spacing, gaps,
+padding, font sizes, trigger sizes, etc.
+
+<TwoCols>
+
+<Example chipText='Smartphone • 320–767px' chipIcon='mobile-phone' theme="light">
+
+![](platform-smartphone.webp)
+
+</Example>
+
+<Example chipText='Desktop • > 1280px' chipIcon='laptop-front' theme="light">
+
+![](platform-desktop.webp)
+
+</Example>
+
+</TwoCols>
+
+### Themes
+
+Quartz components are available in both Light and Dark mode for all their
+variants.
+
+<TwoCols>
+
+<Example chipText="Light"  chipIcon="sun" theme="light">
+
+![](theme-light.webp)
+
+</Example>
+
+<Example chipText="Dark"  chipIcon="moon" theme="dark">
+
+![](theme-dark.webp)
+
+</Example>
+
+</TwoCols>
+
+[importance]: /learn/design-essentials/importance/
+[size-principle]: /learn/design-essentials/controls#size/

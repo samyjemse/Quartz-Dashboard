@@ -1,0 +1,84 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: Auto-detect theme and platform with link tags
+
+# Writing settings
+intent: Use
+voice: Useful
+tone: Neutral
+density: Concise
+audience: Beginner
+
+# Content overview
+summary:
+  Guide to using HTML link tags with media queries and onload handlers to
+  automatically detect and initialize theme and platform based on user context.
+answersTo:
+  - How do I auto-detect theme using link tags?
+  - How do I auto-detect platform using link tags?
+  - How do I use media queries with link tags in Quartz?
+  - How do I dynamically load theme stylesheets?
+  - How do I dynamically load platform stylesheets?
+  - What is the onload handler for theme detection?
+  - What is the onload handler for platform detection?
+topics:
+  - Theme auto-detection
+  - Platform auto-detection
+  - Link tag media queries
+  - Onload handlers
+  - Dynamic stylesheet loading
+  - CSS media queries
+  - Browser-based detection
+---
+
+Combine media queries on the `<link>` elements with `onload` event handlers to
+let the browser load and initialize themes dynamically from the user's context:
+
+```html
+<html>
+  <head>
+    <script type="module">
+      import { setPlatform, setTheme } from '@quartzds/core'
+
+      // Expose to global scope for <link onload> handlers
+      // See https://developer.mozilla.org/en-US/docs/Glossary/Global_object
+      globalThis.setTheme = setTheme
+      globalThis.setPlatform = setPlatform
+    </script>
+    <link
+      rel="stylesheet"
+      media="(prefers-color-scheme:light)"
+      href="<ASSETS>/css/theme/light.css"
+      onload="setTheme('light')"
+    />
+    <link
+      rel="stylesheet"
+      media="(prefers-color-scheme:dark)"
+      href="<ASSETS>/css/theme/dark.css"
+      onload="setTheme('dark')"
+    />
+    <link
+      rel="stylesheet"
+      media="screen and (min-width: 1025px)"
+      href="<ASSETS>/css/platform/desktop.css"
+      onload="setPlatform('desktop')"
+    />
+    <link
+      rel="stylesheet"
+      media="screen and (min-width: 601px) and (max-width: 1024px)"
+      href="<ASSETS>/css/platform/tablet.css"
+      onload="setPlatform('tablet')"
+    />
+    <link
+      rel="stylesheet"
+      media="screen and (max-width: 600px)"
+      href="<ASSETS>/css/platform/mobile.css"
+      onload="setPlatform('mobile')"
+    />
+  </head>
+</html>
+```

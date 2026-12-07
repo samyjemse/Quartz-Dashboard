@@ -1,0 +1,109 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: Design essentials
+sidebar_position: 20
+hide_table_of_contents: true
+
+# Writing settings
+intent: Discover
+voice: Useful
+tone: Neutral
+density: Concise
+audience: Mixed audience
+
+# Content overview
+summary:
+  Transversal design concepts and visual identity elements that support
+  consistency and scalability in the Quartz design system.
+answersTo:
+  - What are the transversal design concepts in Quartz?
+  - How is content hierarchy organized in Quartz?
+  - What are the visual identity elements in Quartz?
+  - How should spacing be handled in Quartz?
+  - What are the control states and interaction patterns?
+  - How are colors classified and used in Quartz?
+  - What guidelines exist for HMI embedded screens?
+topics:
+  - Content hierarchy
+  - Importance
+  - Spacing
+  - Controls
+  - Color
+  - Typography
+  - Iconography
+---
+
+import Card from '@site/src/Card'
+import { ThreeCols } from '@site/src/Columns'
+import IconHeader from '@site/src/IconHeader'
+
+<IconHeader icon="grid-dotted-lines">
+
+# Design essentials
+
+Design essentials are transversal concepts at the heart of Quartz. They support
+consistency and long-term scalability.
+
+</IconHeader>
+
+## Transversal design concepts
+
+<ThreeCols>
+  <Card
+    heroIcon="square-above-another"
+    title="Content hierarchy"
+    href="content-hierarchy"
+  >
+    The foundational content organization at the heart of Quartz design
+    principles.
+  </Card>
+  <Card heroIcon="list-sort-ascending" title="Importance" href="importance">
+    Consistent expression of importance throughout the system.
+  </Card>
+  <Card
+    heroIcon="arrows-horizontal-line-vertical"
+    title="Spacing"
+    href="spacing"
+  >
+    Consistent spacing of elements based on their relationships.
+  </Card>
+  <Card heroIcon="finger-pointing-up-arc" title="Controls" href="controls">
+    Common states and interaction patterns for elements that react to user
+    actions.
+  </Card>
+</ThreeCols>
+
+## Visual identity elements
+
+<ThreeCols>
+  <Card heroIcon="palette" title="Color" href="color">
+    The classification and meaning behind color.
+  </Card>
+  <Card heroIcon="letter-b-bold" title="Typography" href="typography">
+    How fonts and styles are organized around content hierarchy.
+  </Card>
+  <Card
+    heroIcon="arrow-outline-up-right"
+    title="Iconography"
+    href="iconography"
+  >
+    How to create and use icons and pictograms in interfaces.
+  </Card>
+  <Card heroIcon="scenery-multiple" title="Imagery" href="imagery">
+    How to create and use images in interfaces.
+  </Card>
+  <Card disabled heroIcon="magic-wand" title="Animation" href="animation">
+    The different functions behind motion and interactions.
+  </Card>
+  <Card
+    heroIcon="embedded-screen-with-buttons"
+    title="HMI guidelines"
+    href="hmi-guidelines"
+  >
+    Guidelines for embedded screens on physical products.
+  </Card>
+</ThreeCols>

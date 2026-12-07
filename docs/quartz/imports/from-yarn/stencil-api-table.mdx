@@ -1,0 +1,251 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+intent: Discover
+
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+---
+
+import { TwoCols } from '@site/src/Columns'
+import { Careful, Do, Dont, Example } from '@site/src/DoDont'
+import StorybookComponentPreview from '@site/src/StorybookComponentPreview'
+
+> A label component identifies and describes the purpose of an element. It helps
+> users understand what information to enter, and supports accessibility across
+> devices.
+
+<StorybookComponentPreview
+  component="label"
+  story="label"
+></StorybookComponentPreview>
+
+## General usage
+
+### When to use
+
+- Inside various form components (form input, select, text area)
+- With multiple form components combined in one (like multiple checkboxes) to
+  indicate what content to expect
+- Inside a tooltip, for example to describe an icon button
+
+### Common mistakes
+
+<TwoCols>
+
+<div>
+
+#### Label vs. title
+
+A label always refers to the specific part of a component that it defines. As
+such, it can’t be used by itself. A title can be used at the beginning of a
+whole section or page, and can function as a standalone component.
+
+</div>
+
+<div>
+
+#### Label vs. form message
+
+Labels are used in forms, but their only purpose is to define the content
+required in an input field. A form message informs the user of the status within
+the field or form (such as errors).
+
+</div>
+
+</TwoCols>
+
+## Anatomy
+
+Each Quartz component is built on the atomic design approach. Elements
+highlighted refer to nested components that come from Quartz Open.
+
+<figure className="qds-main-subsection qds-theme-light">
+
+![](anatomy.webp)
+
+<figcaption>Anatomy of the `qds-label` component</figcaption>
+</figure>
+
+1. Required (optional)
+2. Text
+3. qds-mini-button (optional)
+4. Focus-ring
+
+## Guidelines
+
+:::info Images may not match actual Quartz components
+
+The guidelines demonstrate recommended and discouraged practices concerning the
+use of a component. They shouldn’t be viewed as templates.
+
+:::
+
+### Design guidelines
+
+#### Keep default settings in vertical
+
+When the label is nested inside a component in a vertical layout, don’t activate
+the inline property.
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-keep-default-settings-in-vertical.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-keep-default-settings-in-vertical.webp)
+
+</Do>
+
+</TwoCols>
+
+<TwoCols>
+
+<div>
+
+#### Truncate with tooltips
+
+Your labels should be short (one to three words max). If the label does exceed a
+certain length, apply truncation with an ellipsis (“...”). A tooltip will
+display the full text on hover, in focus states, and for the long press on
+mobile.
+
+:::info
+
+The tooltip has set default behavior. It should be placed according to the
+component's position.
+
+:::
+
+</div>
+
+<Example theme="light">
+
+![](neutral-truncate-with-tooltips.webp)
+
+</Example>
+
+</TwoCols>
+
+### Writing guidelines
+
+Make sure to review the general guidelines for **Writing for User Interface**.
+
+#### Keep it short
+
+Single words or simple phrases should be enough for most form labels. Whenever
+possible, avoid full sentences or long, compound phrases.
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-keep-it-short.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-keep-it-short.webp)
+
+</Do>
+
+</TwoCols>
+
+#### Keep it simple
+
+Your labels should be clear, concise and easy to understand. Go for plain
+language (like “get” instead of “obtain”). Avoid jargon, acronyms, idioms or
+phrasal verbs.
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-keep-it-simple.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-keep-it-simple.webp)
+
+</Do>
+
+</TwoCols>
+
+#### Keep it consistent
+
+Make sure that your labels follow the same grammatical patterns. If most of your
+form labels are nouns, all other labels should be nouns as well.
+
+Additionally, once you decide on your vocabulary, make sure to stick to it.
+Don’t use “Select” in one instance and “Choose” in another.
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-keep-it-consistent.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-keep-it-consistent.webp)
+
+</Do>
+
+</TwoCols>
+
+<TwoCols>
+
+<div>
+
+#### Keep it relevant
+
+Make sure your labels accurately describe the field or element they’re attached
+to. They should also correctly reflect the format of their field. For example,
+avoid using the word “Select” when the field requires the user to type something
+instead of selecting from a dropdown.
+
+</div>
+
+<Dont theme="light">
+
+![](dont-keep-it-relevant.webp)
+
+</Dont>
+
+</TwoCols>
+
+#### Use sentence case
+
+To maintain consistency, accessibility, and readability, we recommend writing
+all form labels and helper text in sentence case (“Buy now”) rather than title
+case (“Buy Now”).
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-use-sentence-case.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-use-sentence-case.webp)
+
+</Do>
+
+</TwoCols>

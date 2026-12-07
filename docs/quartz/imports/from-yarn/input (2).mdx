@@ -1,0 +1,132 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+title: Brands
+sidebar_position: 20
+
+intent: Discover
+voice: Useful
+tone: Neutral
+density: Concise
+audience: Mixed audience
+
+# Content overview
+summary:
+  Explains how brands work in Quartz, including brand assets, naming
+  conventions, and where to find brand packages and documentation.
+answersTo:
+  - What is a brand in Quartz?
+  - What assets does each brand provide?
+  - Where to get brand assets in Figma?
+  - Where to get brand assets in code?
+  - What is the naming convention for brand libraries?
+  - How are brand packages named in NPM?
+  - Where to find brand documentation?
+topics:
+  - Brands in Quartz
+  - Brand assets
+  - Design tokens
+  - Core icons
+  - Figma brand libraries
+  - NPM package naming
+  - Brand documentation
+---
+
+import IconHeader from '@site/src/IconHeader'
+import useBaseUrl from '@docusaurus/useBaseUrl'
+import Card from '@site/src/Card'
+import { TwoCols } from '@site/src/Columns'
+
+import BannerGeneric from './banner-generic.jpg'
+import BannerSE from './banner-se.jpg'
+
+<IconHeader image={useBaseUrl('/assets/images/logo-symbol.svg')}>
+
+# Brands
+
+One design system. Many brands.
+
+</IconHeader>
+
+## What is a brand in Quartz?
+
+Quartz components need brand assets to display properly. Each brand lives in its
+own space, including our primary brand, Schneider Electric.
+
+Every brand provides at least the following assets:
+
+- Design tokens (themes, platforms)
+- Core icons (minimal icon set for internal component use)
+
+A brand can also provide additional assets, such as:
+
+- one or more icon libraries
+- fonts
+- logotypes
+- illustrations
+- etc.
+
+## Where to get the assets?
+
+### In Figma
+
+Quartz libraries use the Schneider Electric brand only. This includes the design
+tokens (e.g. Figma variables), icon libraries, and fonts.
+
+:::soon
+
+We will review the latest token features to reassess near-term brand support in
+Figma.
+
+:::
+
+Enable optional brand libraries in your project to use them with Quartz
+components.
+
+#### Naming convention
+
+Brand libraries are named after the **\{brand} | \{type} | \{name}** convention,
+where:
+
+- `{brand}` is the brand's short name (SE, etc.)
+- `{type}` is the type of asset (Icons, etc.)
+- `{name}` is the custom name of the asset
+
+Example: `SE | Icons | General` is general icons library for the Schneider
+Electric brand.
+
+### In code
+
+Each brand publishes its packages under the `@quartzds` NPM scope, prefixed with
+its brand name:
+
+- `{brand}-icons-{name}`: icon libraries
+- `{brand}-tokens-{prism}`: theme and platform styles for prism's foundations
+  (core, apps, websites)
+- `{brand}-tokens-{prism}-{facet}`: theme and platform styles for facets
+- `{brand}-fonts`: additional fonts
+
+Examples:
+
+- `@quartzds/se-icons-core`: mandatory core icons for the Schneider Electric
+  brand
+- `@quartzds/se-tokens`: design tokens for the Schneider Electric brand
+
+## Brand documentation
+
+Each brand provides its own documentation describing the assets it provides and
+how to use them:
+
+<TwoCols>
+
+<Card heroImage={BannerSE} title="Schneider Electric" href="schneider-electric">
+  The primary brand at the core of Quartz Open.
+</Card>
+
+<Card heroImage={BannerGeneric} title="Generic brand (template)" href="generic">
+  The open-source pseudo-brand, used as a template to set up other brands.
+</Card>
+
+</TwoCols>

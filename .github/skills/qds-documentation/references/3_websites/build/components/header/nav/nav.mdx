@@ -1,0 +1,155 @@
+---
+# SPDX-FileCopyrightText: © 2024 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: Nav
+
+# Writing settings
+intent: Use
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+
+# Content overview
+summary:
+  Learn how to use the Websites Nav component for first-level navigation,
+  including nav item guidance, badges, icons, tags, and responsive scroll
+  controls.
+answersTo:
+  - What is the Websites Nav component?
+  - How many nav items should a Nav usually contain?
+  - How should nav item labels be written?
+  - How do I add a badge to a nav item?
+  - How do I add an icon or tag to a nav item?
+  - What happens when nav items do not fit on screen?
+  - Which properties are available on Nav and Nav Item?
+topics:
+  - Nav
+  - Nav items
+  - First-level navigation
+  - Badges
+  - Icons
+  - Responsive controls
+  - Navigation labels
+---
+
+import stencilDocs from '@quartzds/websites/docs.json'
+import StencilApiTable from '@site/src/StencilApiTable'
+import StorybookComponentPreview from '@site/src/StorybookComponentPreview'
+import ApplyWebsitesStyles from '@site/src/ApplyWebsitesStyles'
+
+<ApplyWebsitesStyles />
+
+> The **Nav** element is a first-level navigational element that is key for
+> users. It consists of:
+>
+> - A group of navigation nav (mandatory)
+> - Responsive navigation controls
+
+## Overview
+
+<StorybookComponentPreview
+  component="nav"
+  story="nav"
+  prism="websites"
+></StorybookComponentPreview>
+
+## Nav Item
+
+- We recommend having **not more than 8** nav items, but up to 10 is possible.
+- The nav item label should be short and meaningful, consisting of 1-2 words.
+- Ideally, nav items should be visible on any desktop resolution, starting from
+  1280 px.
+
+```jsx live
+<qds-web-nav>
+  <qds-web-nav-item label="Products"></qds-web-nav-item>
+</qds-web-nav>
+```
+
+Nav items have two main appearance options:
+
+### Default
+
+![Nav Default](nav-default.png)
+
+### Selected
+
+![Nav Selected](nav-selected.png)
+
+## Implementation tips
+
+- The `badge` property is used to show a counter badge for the nav item, as well
+  as the `badge-description` which is the badge's accessible text that will be
+  used by screen readers.
+
+```jsx live
+<qds-web-nav>
+  <qds-web-nav-item label="Products" badge="4"></qds-web-nav-item>
+</qds-web-nav>
+```
+
+- The `icon-name` and `icon-library` porperties are used to specify an icon for
+  the nav item
+
+```jsx live
+<qds-web-nav>
+  <qds-web-nav-item
+    label="Products"
+    icon-name="star-off"
+    icon-library="core"
+  ></qds-web-nav-item>
+</qds-web-nav>
+```
+
+- The `tag-label` property is used to add a tag to the nav item
+
+```jsx live
+<qds-web-nav>
+  <qds-web-nav-item label="Products" tag-label="new"></qds-web-nav-item>
+</qds-web-nav>
+```
+
+## Horizontal scroll controls
+
+If nav items don't fit within the screen, the responsive navigation controls
+will display.
+
+![Horizontal Scroll](horizontal-scroll.svg)
+
+## Component reference
+
+### Nav Properties
+
+<StencilApiTable
+  componentTag="qds-web-nav"
+  category="props"
+  data={stencilDocs}
+/>
+
+### Nav Item Properties
+
+<StencilApiTable
+  componentTag="qds-web-nav-item"
+  category="props"
+  data={stencilDocs}
+/>
+
+### Nav Events
+
+<StencilApiTable
+  componentTag="qds-web-nav"
+  category="events"
+  data={stencilDocs}
+/>
+
+### Nav Item Events
+
+<StencilApiTable
+  componentTag="qds-web-nav-item"
+  category="events"
+  data={stencilDocs}
+/>

@@ -1,0 +1,149 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: Web platform setup
+sidebar_position: 10
+toc_max_heading_level: 3
+
+# Writing settings
+intent: Use
+voice: Useful
+tone: Neutral
+density: Concise
+audience: Beginner
+
+# Content overview
+summary:
+  Complete guide for setting up Quartz on web platforms, covering installation
+  of components and brand assets, bundling libraries and stylesheets, and
+  initializing theme and platform styles.
+answersTo:
+  - How do I set up Quartz on web platforms?
+  - What packages do I need to install for Quartz?
+  - How do I bundle Quartz libraries and stylesheets?
+  - How do I initialize Quartz theme and platform styles?
+  - What asset types are needed for Quartz setup?
+  - How do I set up Quartz with Angular, React, Vue, or Web Components?
+  - Do I need to install Tailwind with Quartz?
+topics:
+  - Web platform setup
+  - Component libraries installation
+  - Brand assets
+  - Bundling libraries
+  - Theme initialization
+  - Platform-specific examples
+  - Tailwind integration
+---
+
+import { Example } from '@site/src/DoDont'
+import IconHeader from '@site/src/IconHeader'
+import {
+  Angular,
+  PagePlatformSelector,
+  PlatformFilter,
+  Reactt,
+  Vue,
+  WebComponents,
+} from '@site/src/PlatformFilter'
+
+import Bundle from './bundle/_bundle.mdx'
+import ExampleAngular from './example/_example-angular.mdx'
+import ExampleReact from './example/_example-react.mdx'
+import ExampleVue from './example/_example-vue.mdx'
+import ExampleWebComponents from './example/_example-web-components.mdx'
+import Initialize from './initialize/_initialize.mdx'
+import Install from './install/_install.mdx'
+import WebComponentLogo from './web-components-logo.svg'
+
+<IconHeader image={WebComponentLogo}>
+
+# Web platform setup
+
+The web platform is Quartz's primary implementation platform.
+
+<PagePlatformSelector />
+
+</IconHeader>
+
+Setting up Quartz happens in three main steps:
+
+1. **[Install][]**: components, brand assets, utilities...
+2. **[Bundle][]**: libraries, stylesheets, icons, fonts...
+3. **[Initialize][]**: icon libraries, theme and platform styles, Tailwind...
+
+## What needs to be installed?
+
+The setup process combines a few asset types that work together:
+
+- **component libraries**, including Core packages and any Prism or Facet
+  packages your project uses
+- **brand libraries**, such as design tokens, icon libraries, fonts, and other
+  brand assets
+- **stylesheets** for utility classes, platform variants, and theme variants
+- **optional Tailwind support**, when your project uses Tailwind alongside
+  Quartz
+
+The next sections show which packages to install, which assets to bundle, and
+which runtime helpers to initialize.
+
+## Install
+
+<Install />
+
+## Bundle
+
+<Bundle />
+
+## Initialize
+
+<Initialize />
+
+## Putting it all together
+
+<PlatformFilter>
+  <Angular>
+    <ExampleAngular />
+  </Angular>
+  <Reactt>
+    <ExampleReact />
+  </Reactt>
+  <Vue>
+    <ExampleVue />
+  </Vue>
+  <WebComponents>
+    <ExampleWebComponents />
+  </WebComponents>
+</PlatformFilter>
+
+Here's the resulting interface:
+
+<Example>
+
+<div className="qds-main-section">
+  <qds-title icon-name="rocket">
+    Get started with <strong>Quartz Open</strong>!
+  </qds-title>
+  <div className="qds-main-subsection qds-related">
+    <qds-title level="subsection" icon-name="clock">
+      5-minute tour
+    </qds-title>
+    <p>
+      Discover the components, styles, and foundations behind Quartz Open in
+      this 5-minute tour.
+    </p>
+    <qds-button
+      importance="emphasized"
+      text="Take the tour"
+      icon-name="rocket"
+    />
+  </div>
+</div>
+
+</Example>
+
+[install]: #install
+[bundle]: #bundle
+[initialize]: #initialize

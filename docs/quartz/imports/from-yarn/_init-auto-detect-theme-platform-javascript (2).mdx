@@ -1,0 +1,155 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+intent: Discover
+
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+
+# Content overview
+summary:
+  Overview of the divider component, covering usage guidelines, anatomy, and
+  design guidelines with examples and best practices.
+answersTo:
+  - What is a divider component?
+  - When should I use a divider?
+  - What is the difference between divider and progress bar?
+  - What is the anatomy of a divider?
+  - What are the design guidelines for dividers?
+  - How should dividers be sized?
+  - When should I use spacing instead of dividers?
+topics:
+  - Divider definition
+  - When to use dividers
+  - Divider vs progress bar
+  - Component anatomy
+  - Design guidelines
+  - Full width dividers
+  - Excessive divider use
+---
+
+import { TwoCols } from '@site/src/Columns'
+import { Careful, Do, Dont, Example } from '@site/src/DoDont'
+import StorybookComponentPreview from '@site/src/StorybookComponentPreview'
+
+> A divider is a visual element used to separate content (or groups) within a
+> layout. It helps clarify structures and relationships between sections or
+> components.
+
+<StorybookComponentPreview
+  component="divider"
+  story="divider"
+></StorybookComponentPreview>
+
+## General usage
+
+### When to use
+
+- To visually separate related groups of content (e.g. sections in a form,
+  related items in a list, etc.)
+- To indicate a change in context or hierarchy within a layout
+- To break up dense content for better readability
+
+### Common mistakes
+
+<TwoCols>
+
+<div>
+
+#### Divider vs. progress bar
+
+Progress indicators display statuses. A divider is a static component.
+
+</div>
+
+</TwoCols>
+
+## Anatomy
+
+Each Quartz component is built on the atomic design approach. Elements
+highlighted refer to nested components that come from Quartz Open.
+
+<figure className="qds-main-subsection qds-theme-light">
+
+![](anatomy.webp)
+
+<figcaption>Anatomy of the `qds-divider` component</figcaption>
+</figure>
+
+1. Line
+
+## Guidelines
+
+:::info Images may not match actual Quartz components
+
+The guidelines demonstrate recommended and discouraged practices concerning the
+use of a component. They shouldn’t be viewed as templates.
+
+:::
+
+### Design guidelines
+
+#### Don't use the divider excessively
+
+The divider is meant to create a physical separation between elements that
+should be seen as distinct. If the context of the adjacent elements allows, use
+spacing instead.
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-do-not-use-the-divider-excessively.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-do-not-use-the-divider-excessively.webp)
+
+</Do>
+
+</TwoCols>
+
+<TwoCols>
+
+<div>
+
+#### Make dividers full width
+
+To keep dividers visible and consistent, Quartz dividers must take up the full
+height or width of the container in which they're integrated.
+
+</div>
+
+<Dont theme="light">
+
+![](dont-dividers-are-always-at-full-width.webp)
+
+</Dont>
+
+</TwoCols>
+
+<TwoCols>
+
+<div>
+
+#### Use as a standalone element
+
+A single divider is sufficient to fulfill its function. We stronly discourage
+using multiple dividers together as separators. If you want more visibility, you
+can always opt for the emphasized divider.
+
+</div>
+
+<Dont theme="light">
+
+![](dont-the-divider-is-used-alone.webp)
+
+</Dont>
+
+</TwoCols>

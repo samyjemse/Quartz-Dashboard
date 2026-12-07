@@ -1,0 +1,238 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: Logos layout
+
+# Writing settings
+intent: Use
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+
+# Content overview
+summary:
+  Implementation and design guidelines for the Logos layout pattern, covering
+  usage types, responsive behavior, anatomy, and design dos and don'ts.
+answersTo:
+  - How do I use the Logos layout pattern on a website?
+  - What are the different types of Logos layout and when should each be used?
+  - What are the design guidelines for sizing, color treatment, and contrast in
+    Logos layout?
+  - How does the Logos layout behave responsively across desktop, tablet, and
+    mobile?
+  - What are the accessibility requirements for the stacked Logos layout?
+  - What are the restrictions for using auto-advancing in the Logos layout?
+  - What is the anatomy of the Logos layout?
+topics:
+  - Carousel layout
+  - Stacked layout
+  - Auto-advancing behavior
+  - Clickable logos
+  - Responsive breakpoints
+  - Logo color treatment
+  - Design dos and don'ts
+---
+
+import { TwoCols } from '@site/src/Columns'
+import { Do, Dont } from '@site/src/DoDont'
+import useBaseUrl from '@docusaurus/useBaseUrl'
+
+import ApplyWebsitesStyles from '@site/src/ApplyWebsitesStyles'
+
+<ApplyWebsitesStyles />
+
+# Overview
+
+> The logos layout is a prominent full-width section that serves as a welcoming
+> entrance, the first impression that sets the tone for the entire online
+> experience. It is designed to grab attention, communicate value proposition
+> and intuitively direct visitors towards desired actions with the usage of
+> logos.
+>
+> This page demonstrates how to build the UI for different logos layouts.
+
+## Common usage
+
+### When to use
+
+The Logo layout is ideal for presenting concise, visually structured information
+in a consistent and reusable format. Use logos when:
+
+- Highlighting key content.
+- Showcasing a list of logos.
+- Showcasing company information.
+
+### Best practices
+
+- Design the logo using essential actions and information.
+- Keep in mind that with three layouts available, you should choose the one that
+  fits your needs.
+
+### Layout
+
+Logos are mostly meant to be used as a standalone element with the
+`qds-web-block-wrapper`. With layout flexibility, be aware that on tablet and
+mobile some of the features change or disappear entirely. For example, the
+carousel changes accordingly, and in auto-advancing mode the carousel appears.
+
+## Types
+
+Logo layout patterns have different types that are flexible and can be adapted
+to different use cases. Each type offers a distinct layout and interaction
+model, allowing you to choose the most suitable configuration depending on
+content, space, and user needs.
+
+Any of the types listed below can optionally include a title.
+
+For more details, refer to the
+[logos layout pattern examples](https://storybook.se.com/index.html?path=/docs/qds-websites_templates-logos-layout--document).
+
+### Carousel
+
+- With the carousel, logos should **not** be stacked, meaning they need to be
+  within one line.
+- If the total width of the logos to be rendered in the carousel is less than
+  the screen width, the carousel indicator will not be displayed and the logos
+  will be centered on the screen.
+- Conversely, if the total width of the logos exceeds the screen width, the
+  carousel indicator will be displayed.
+- In this type of layout, the carousel indicator must always be centered at the
+  bottom, using `indicator-position="bottom-center"`.
+
+### Stacked
+
+- With stacked, logos can stack and move down to form a stacked line.
+- For accessibility reasons, in this type of layout, the set of logos must be
+  wrapped in a `<ul>`, and each `qds-web-logo` must be wrapped in a `<li>`.
+- Here you must normalize logos to a consistent optical height, preserve aspect
+  ratios, and align them to a common baseline/grid.
+
+### Clickable logos
+
+- With clickable logos, the only difference is that the logos are clickable and
+  therefore have specific styles for the hover, pressed, and focused states.
+- Either of the two types above can have clickable logos.
+- For the logos to be clickable, you must use the `href` prop in each
+  `qds-web-logo`.
+
+### Auto-advancing
+
+- With auto-advancing, logos move in a continuous way until the user decides to
+  disable auto-advancing.
+- This type is designed for more advanced views and supports a more complex
+  experience.
+- The animation is continuous and stops when the user presses the play/pause
+  button, hovers over any logo, or when an element within the slot receives
+  focus.
+- Note that on mobile and tablet there is no auto-advancing, so it will
+  automatically fall back to a carousel.
+
+## Guidelines
+
+### Design guidelines
+
+#### Sizing and alignment
+
+Ensure that the optical height and baseline are aligned. Avoid stretching or
+mismatching logo sizes, and importantly, do not use favicons and logos
+interchangeably.
+
+<center>
+  Stretch, squash, crop, or mix logos at noticeably different scales. Make sure
+  you use the correct assets; if unsure, contact us.
+</center>
+
+<Dont>
+
+![](dont-sizing-and-alignment.svg)
+
+</Dont>
+
+<center>
+  Normalize logos to a consistent optical height, preserve aspect ratios, and
+  align them to a common baseline/grid.
+</center>
+
+<Do>
+
+![](do-sizing-and-alignment.svg)
+
+</Do>
+
+#### Color treatment & contrast
+
+Use approved color versions with sufficient contrast—avoid arbitrary recoloring.
+
+In dark mode, the logos should be switched to a different version. This means
+there need to be two versions: one for light mode and one for dark mode, which
+can be controlled by the user of this component. The page theme will not manage
+the logo artwork, but will only handle the nested items like the title and
+background.
+
+<center>
+  Recolor logos arbitrarily, apply effects, or place them on backgrounds where
+  they fade or clash.
+</center>
+
+<Dont>
+
+![](dont-color-treatment-and-contrast.svg)
+
+</Dont>
+
+<center>
+  Use brand‑approved artwork (original or monochrome). On dark backgrounds, use
+  approved light/inverted versions to maintain clear contrast.
+</center>
+
+<Do>
+
+![](do-color-treatment-and-contrast.svg)
+
+</Do>
+
+#### Layout usage
+
+Use carousel and auto‑advancing sparingly—never more than once per page, and
+never use auto-advancing on mobile.
+
+<center>
+  Overuse auto‑advancing, include multiple auto‑advancing logo layouts on the
+  same page, or enable it on mobile devices.
+</center>
+
+<Dont>
+
+![](dont-layout-usage.svg)
+
+</Dont>
+
+<center>
+  Use the auto‑advancing option sparingly and only once per page, and disable it
+  on mobile.
+</center>
+
+<Do>
+
+![](do-layout-usage.svg)
+
+</Do>
+
+## Responsive behaviour
+
+The Logos layout is designed for two platforms `mobile / desktop`, and four
+screen sizes `tablet` being included in `mobile` and `large desktop` in
+`desktop`:
+
+- Large desktop: 1280px+
+- Desktop: 1024-1279px
+- Tablet: 768-1023px
+- Mobile: 375-767px
+
+## Anatomy
+
+<img src={useBaseUrl('logos-layout-anatomy.svg')} alt="Logos Layout Anatomy" />

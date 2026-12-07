@@ -1,0 +1,224 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+intent: Use
+
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+
+# Content overview
+summary:
+  Detailed guide to dropdown properties, covering placement, content
+  customization, design-only properties, and platform/theme variations.
+answersTo:
+  - What properties are available for dropdowns?
+  - How do I control dropdown placement?
+  - What is the content property used for?
+  - What design-only properties exist?
+  - What platforms are supported?
+  - What themes are available?
+  - How do I customize dropdown content?
+topics:
+  - Dropdown properties
+  - Placement configuration
+  - Content customization
+  - Design-only properties
+  - Platform support
+  - Theme variations
+  - Dropdown content slots
+---
+
+import { TwoCols } from '@site/src/Columns'
+import { Careful, Do, Dont, Example } from '@site/src/DoDont'
+import stencilDocs from '@quartzds/core/docs.json'
+import StencilApiTable from '@site/src/StencilApiTable'
+
+## Available component properties
+
+<StencilApiTable
+  componentTag="qds-dropdown"
+  category="props"
+  data={stencilDocs}
+/>
+
+## Property details
+
+### placement
+
+The `placement` property defines the position of the dropdown.
+
+```jsx live
+<div>
+  <qds-button
+    id="example-with-action-item-dropdown"
+    action="dropdown"
+    text="Button"
+  ></qds-button>
+  <qds-dropdown
+    class="qds-accessory qds-related"
+    placement="bottom-start"
+    target="#example-with-action-item-dropdown"
+  >
+    <qds-action-item text="Disabled Action" disabled="true"></qds-action-item>
+    <qds-action-item text="Action Item 1"></qds-action-item>
+    <qds-action-item text="Action Item 2"></qds-action-item>
+    <qds-action-item text="Action Item 3"></qds-action-item>
+    <qds-action-item text="Action Item 4"></qds-action-item>
+  </qds-dropdown>
+</div>
+```
+
+## Design-only properties
+
+Also known as Figma-related properties, these parameters are necessary to make
+the designed component look like a developed one. Interactive components, for
+instance, are implemented with native states such as hover, pressed, etc. These
+have to be recreated in Figma as well.
+
+Quartz offers a set of customizable properties to tailor the component to your
+needs.
+
+:::note Don’t see the booleans?
+
+Boolean properties (“on/off”) involve displaying or hiding an element referred
+to as 'optional'. In Figma, you can interact with either by toggling the
+associated switch. In code, specify the element to display. It will be hidden by
+default.
+
+:::
+
+### Content
+
+The `content` property allows you to swap the slot component with a local
+component.
+
+:::note Want to use a custom design?
+
+To swap the slot with the one with your custom design, you first need to create
+a component in Figma. Then you’ll see it appear in the instance selection.
+
+:::
+
+<TwoCols>
+
+<Example instructions="slot" theme="light">
+
+![](content-1.webp)
+
+</Example>
+
+<Example instructions="search" theme="light">
+
+![](content-2.webp)
+
+</Example>
+
+<Example instructions="menu items" theme="light">
+
+![](content-3.webp)
+
+</Example>
+
+<Example instructions="list item list" theme="light">
+
+![](content-4.webp)
+
+</Example>
+
+<Example instructions="avatars" theme="light">
+
+![](content-5.webp)
+
+</Example>
+
+<Example instructions="action item list" theme="light">
+
+![](content-6.webp)
+
+</Example>
+
+<Example instructions="tree item list" theme="light">
+
+![](content-7.webp)
+
+</Example>
+
+<Example instructions="tree select item list" theme="light">
+
+![](content-8.webp)
+
+</Example>
+
+<Example instructions="activable menu item list" theme="light">
+
+![](content-9.webp)
+
+</Example>
+
+</TwoCols>
+
+Each Quartz component is built on the atomic design approach. Elements
+highlighted refer to nested components that come from Quartz Open.
+
+## Themes and responsiveness
+
+Quartz offers different modes to customize the component’s appearance:
+
+- two collections with four modes for different **platforms**
+- two modes for **themes**.
+
+:::tip Figma tip
+
+In Figma, the mode change is done via the Apply variable mode icon button within
+the Appearance section in the right-hand panel:
+
+![](figma-tip-variable-mode.webp)
+
+:::
+
+### Platforms
+
+Quartz offers distinct desktop and mobile versions of its components for
+improved accessibility and usability. The differences include: spacing, gaps,
+padding, font sizes, trigger sizes, etc.
+
+<TwoCols>
+
+<Example chipText='Smartphone • 320–767px' chipIcon='mobile-phone' contentClassName="qds-platform-mobile" theme="light">
+
+![](https://placehold.co/322x200/webp?text=Smartphone%0Acode%20example)
+
+</Example>
+
+<Example chipText='Desktop • > 1280px' chipIcon='laptop-front' theme="light">
+
+![](https://placehold.co/322x200/webp?text=Desktop%0Acode%20example)
+
+</Example>
+
+</TwoCols>
+
+### Themes
+
+Quartz components are available in both Light and Dark mode for all their
+variants.
+
+<TwoCols>
+
+<Example chipText='Light'  chipIcon='sun' theme="light">
+
+![](https://placehold.co/322x200/webp?text=Light%20theme%0Acode%20example)
+
+</Example>
+
+<Example chipText='Dark'  chipIcon='moon' theme="dark">
+
+![](https://placehold.co/322x200/black/gray/webp?text=Dark%20theme%0Acode%20example)
+
+</Example>
+
+</TwoCols>

@@ -1,0 +1,64 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+intent: Use
+
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+
+# Content overview
+summary:
+  Implementation guide for divider component, covering importing, API reference
+  for properties, events, and methods.
+answersTo:
+  - How do I import the divider component?
+  - What properties are available for dividers?
+  - What events do dividers emit?
+  - What methods are available on dividers?
+  - How do I implement dividers in my project?
+topics:
+  - Divider importing
+  - Properties API
+  - Events API
+  - Methods API
+  - Component implementation
+  - Web components
+---
+
+import stencilDocs from '@quartzds/core/docs.json'
+import CherryPickComponent from '@site/src/CherryPickComponent'
+import StencilApiTable from '@site/src/StencilApiTable'
+
+## Importing
+
+<CherryPickComponent component="QdsDivider"></CherryPickComponent>
+
+## API
+
+### Properties
+
+<StencilApiTable
+  componentTag="qds-divider"
+  category="props"
+  data={stencilDocs}
+/>
+
+### Events
+
+<StencilApiTable
+  componentTag="qds-divider"
+  category="events"
+  data={stencilDocs}
+/>
+
+### Methods
+
+<StencilApiTable
+  componentTag="qds-divider"
+  category="methods"
+  data={stencilDocs}
+/>

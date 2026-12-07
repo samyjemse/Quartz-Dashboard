@@ -1,0 +1,384 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+intent: Use
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+---
+
+import { TwoCols } from '@site/src/Columns'
+import { Careful, Do, Dont, Example } from '@site/src/DoDont'
+import StencilApiTable from '@site/src/StencilApiTable'
+import stencilDocs from '@quartzds/core/docs.json'
+
+## Standalone link
+
+<StencilApiTable
+  componentTag="qds-standalone-link"
+  category="props"
+  data={stencilDocs}
+/>
+
+### Href
+
+The `href` property defines the URL the link navigates to.
+
+```tsx live
+<qds-standalone-link href="https://example.com/">
+  Visit example
+</qds-standalone-link>
+```
+
+### Importance
+
+The standalone link follows the transversal [Importance][] principle through the
+`importance` property. Use the `standard` importance for the majority of links.
+
+```tsx live
+<div class="qds-controls qds-related">
+  <qds-standalone-link importance="emphasized" href="https://example.com/">
+    Emphasized link
+  </qds-standalone-link>
+  <qds-standalone-link importance="standard" href="https://example.com/">
+    Standard link
+  </qds-standalone-link>
+  <qds-standalone-link importance="subdued" href="https://example.com/">
+    Subdued link
+  </qds-standalone-link>
+</div>
+```
+
+### Size
+
+The standalone link follows the transversal [Control size][size-principle]
+principles. Use the `standard` size unless you're in one of the specific
+contexts described on that page.
+
+```tsx live
+<div class="qds-controls qds-related">
+  <qds-standalone-link size="small" href="https://example.com/">
+    Small link
+  </qds-standalone-link>
+  <qds-standalone-link size="standard" href="https://example.com/">
+    Standard link
+  </qds-standalone-link>
+  <qds-standalone-link size="large" href="https://example.com/">
+    Large link
+  </qds-standalone-link>
+</div>
+```
+
+### Icon
+
+The `icon-name` property defines a visual icon displayed alongside the link
+label. Icons help reinforce the link's purpose or destination.
+
+```tsx live
+<qds-standalone-link icon-name="arrow-right" href="https://example.com/">
+  Continue reading
+</qds-standalone-link>
+```
+
+### External link
+
+Use the `rel` property set to `external` to indicate that the link navigates to
+an external website. This automatically displays an external icon.
+
+```tsx live
+<qds-standalone-link href="https://example.com/" rel="external">
+  External resource
+</qds-standalone-link>
+```
+
+### Disabled
+
+The `disabled` property prevents users from interacting with the link. Use this
+when a link is not applicable, or when a required condition has not been met.
+
+```tsx live
+<qds-standalone-link disabled href="https://example.com/">
+  Disabled link
+</qds-standalone-link>
+```
+
+#### Usability guidelines
+
+- Avoid disabling links without providing context on **why** the link is
+  unavailable
+- Consider hiding irrelevant links instead of disabling them to reduce visual
+  clutter
+
+#### Accessibility guidelines
+
+- Disabled links are not focusable, and will not be announced as interactive by
+  screen readers
+- Provide alternative text or messaging to explain **why** a link is disabled
+  when the reason isn't obvious
+
+## Inline link
+
+<StencilApiTable
+  componentTag="qds-inline-link"
+  category="props"
+  data={stencilDocs}
+/>
+
+The `qds-inline-link` is embedded within running text. It is always underlined
+to signal navigational intent within the content flow.
+
+```tsx live
+<p>
+  For more details, visit the
+  <qds-inline-link href="https://example.com/">
+    documentation page.
+  </qds-inline-link>
+</p>
+```
+
+### Href
+
+The `href` property defines the URL the inline link navigates to.
+
+```tsx live
+<p>
+  Read our
+  <qds-inline-link href="https://example.com/">
+    getting started guide for setup instructions.
+  </qds-inline-link>
+</p>
+```
+
+### Size
+
+The inline link follows the transversal [Control size][size-principle]
+principles. Use the `standard` size unless you're in one of the specific
+contexts described on that page.
+
+```tsx live
+<div class="qds-controls qds-related">
+  <p>
+    Small:
+    <qds-inline-link size="small" href="https://example.com/">
+      inline link
+    </qds-inline-link>
+  </p>
+  <p>
+    Standard:
+    <qds-inline-link size="standard" href="https://example.com/">
+      inline link
+    </qds-inline-link>
+  </p>
+  <p>
+    Large:
+    <qds-inline-link size="large" href="https://example.com/">
+      inline link
+    </qds-inline-link>
+  </p>
+</div>
+```
+
+### External link
+
+Use the `rel` property set to `external` to indicate that the inline link
+navigates to an external website. An external icon will appear automatically.
+
+```tsx live
+<p>
+  Learn more on our
+  <qds-inline-link href="https://example.com/" rel="external">
+    official website!
+  </qds-inline-link>
+  .
+</p>
+```
+
+### Importance
+
+The inline link follows the transversal [Importance][] principle through the
+`importance` property. Use the `standard` importance for the majority of links.
+
+```tsx live
+<div class="qds-controls qds-related">
+  <p>
+    This is a
+    <qds-inline-link importance="standard" href="https://example.com/">
+      standard inline link in a sentence.
+    </qds-inline-link>
+  </p>
+  <p>
+    This is an
+    <qds-inline-link importance="emphasized" href="https://example.com/">
+      emphasized inline link in a sentence.
+    </qds-inline-link>
+  </p>
+</div>
+```
+
+## Design-only properties
+
+Also known as Figma-related properties, these parameters are necessary to make
+the designed component look like a developed one. Interactive components, for
+instance, are implemented with native states such as hover, pressed, etc. These
+have to be recreated in Figma as well.
+
+Quartz offers a set of customizable properties to tailor the component to your
+needs.
+
+:::note Don’t see the booleans?
+
+Boolean properties (“on/off”) involve displaying or hiding an element referred
+to as 'optional'. In Figma, you can interact with either by toggling the
+associated switch. In code, specify the element to display. It will be hidden by
+default.
+
+:::
+
+### State
+
+The state property is intended to simulate the HTML interactions of interactive
+components.
+
+<TwoCols>
+
+<Example chipIcon='' chipText="default" theme="light">
+
+![](props-state-default.webp)
+
+</Example>
+
+<Example chipIcon='' chipText="hover" theme="light">
+
+![](props-state-hover.webp)
+
+</Example>
+
+<Example chipIcon='' chipText="pressed" theme="light">
+
+![](props-state-pressed.webp)
+
+</Example>
+
+<Example chipIcon='' chipText="disabled" theme="light">
+
+![](props-state-disabled.webp)
+
+</Example>
+
+</TwoCols>
+
+Each Quartz component is built on the atomic design approach. Elements
+highlighted refer to nested components that come from Quartz Open.
+
+### Inline link
+
+#### Size
+
+The size property adjusts the visual prominence of the component. It should be
+based on the component’s place in the hierarchy of information on the page, and
+on available space.
+
+<Example chipIcon='' chipText="default" theme="light">
+
+![](props-inline-size.webp)
+
+</Example>
+
+1. `control/small/text`
+2. `control/standard/text`
+3. `control/standard/text`
+4. `control/small/link`
+5. `control/standard/link`
+6. `control/standard/link`
+
+#### Importance
+
+The importance property defines the visual style to convey its level of emphasis
+within the interface.
+
+<Example chipIcon='' chipText="default" theme="light">
+
+![](props-inline-importance.webp)
+
+</Example>
+
+1. `control/[size]/link`
+2. `control/[size]/link-emphasized`
+
+#### Visited
+
+The visited property defines the style of a link after it has been clicked.
+
+<Example chipIcon='' chipText="default" theme="light">
+
+![](props-inline-visited.webp)
+
+</Example>
+
+1. `link/standard/default`
+2. `link/visited/default`
+
+## Themes and responsiveness
+
+Quartz offers different modes to customize the component’s appearance:
+
+- two collections with four modes for different **platforms**
+- two modes for **themes**.
+
+:::tip Figma tip
+
+In Figma, the mode change is done via the Apply variable mode icon button within
+the Appearance section in the right-hand panel:
+
+![](figma-tip-variable-mode.webp)
+
+:::
+
+### Platforms
+
+Quartz offers distinct desktop and mobile versions of its components for
+improved accessibility and usability. The differences include: spacing, gaps,
+padding, font sizes, trigger sizes, etc.
+
+<TwoCols>
+  
+<Example chipText='Smartphone • 320–767px' chipIcon='mobile-phone' contentClassName="qds-platform-mobile" theme="light">
+
+![](platform-smartphone.webp)
+
+</Example>
+
+<Example chipText='Desktop • > 1280px' chipIcon='laptop-front' theme="light">
+
+![](platform-desktop.webp)
+
+</Example>
+
+</TwoCols>
+
+### Themes
+
+Quartz components are available in both Light and Dark mode for all their
+variants.
+
+<TwoCols>
+
+<Example chipText='Light'  chipIcon='sun' theme="light">
+
+![](theme-light.webp)
+
+</Example>
+
+<Example chipText='Dark'  chipIcon='moon' theme="dark">
+
+![](theme-dark.webp)
+
+</Example>
+
+</TwoCols>
+
+[importance]: /learn/design-essentials/importance/
+[size-principle]: /learn/design-essentials/controls#size/

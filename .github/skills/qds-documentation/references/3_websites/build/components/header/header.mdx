@@ -1,0 +1,469 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: Header
+
+# Writing settings
+intent: Use
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+
+# Content overview
+summary:
+  Learn how the Websites Header supports branding, navigation, and key actions
+  across responsive layouts, states, and configuration options.
+answersTo:
+  - What is the Websites Header component?
+  - What guidance applies when designing a website header?
+  - Which states does the Header support?
+  - How does the Header change on scroll?
+  - How does the Header behave on mobile and tablet layouts?
+  - What are the available header types?
+  - How should a header balance navigation, branding, and search?
+topics:
+  - Header
+  - Global navigation
+  - Responsive layouts
+  - Header states
+  - Scroll behavior
+  - Branding
+  - Search and actions
+---
+
+import stencilDocs from '@quartzds/websites/docs.json'
+import CherryPickComponent from '@site/src/CherryPickComponent'
+import StencilApiTable from '@site/src/StencilApiTable'
+import StorybookComponentPreview from '@site/src/StorybookComponentPreview'
+import ApplyWebsitesStyles from '@site/src/ApplyWebsitesStyles'
+
+<ApplyWebsitesStyles />
+
+> The **Header** element represents introductory content, typically a group of
+> introductory or navigational aids. It may contain some heading elements but
+> also a logo, a search form, an author name, and other elements.
+>
+> — <cite>Definition from the [MDN web docs][]</cite>
+
+A header is the topmost section of a webpage. It helps users understand the
+website's purpose, navigate its content, and take key actions.
+
+## Overview
+
+<StorybookComponentPreview
+  component="header-header"
+  story="header"
+  prism="websites"
+></StorybookComponentPreview>
+
+## General guidance
+
+### Do
+
+- Use consistent styling, fonts, and colors that match the platform's design.
+- Include intuitive and easily accessible links or buttons.
+- Ensure the header is clean and uncluttered, containing only essential elements
+  like logo, navigation menu, and a search bar.
+- Ensure that all elements of the header are accessible to users with
+  disabilities.
+- Clearly indicate which tab is selected.
+- Keep the header always accessible.
+
+### Don't
+
+- Include too many elements or links.
+- Change the navigation layout or style across different pages.
+- Use icons or elements that might confuse users.
+- Hide essential navigation elements under dropdowns.
+
+## Header states
+
+Headers can have the following states:
+
+### Default
+
+![State Default](type-default.svg)
+
+### Scroll
+
+When a user starts scrolling the page, the Header changes to its scroll state.
+
+![State Scroll](state-scroll.svg)
+
+- Desktop
+  - Main row becomes sticky
+  - Elevation appears
+  - Eyebrow and menu (in default view) are hidden
+
+- Tablet / Mobile
+  - Search input collapses into an icon and moves to the main row.
+  - Elevation appears
+
+### Menu
+
+The menu is only available in tablet and mobile layouts.
+
+![State Mobile](state-mobile.svg)
+
+## Properties
+
+### type
+
+The `type` of the header determines the layout of its elements.
+
+- Default
+  - **Desktop 1536+ px** - max content width is 1424 px, max search width is 648
+    px;
+  - **Desktop 1024-1536 px:**
+    - Auto gap between tab bar and CTAs / Search and action buttons decreases
+      till min 24 px;
+    - Search decreases to a minimum of 320 px, and scroll arrows appear in the
+      tab bar;
+    - After the search reaches 320 px, the login avatar becomes compact and the
+      search fills the content again, with 1024 px as the minimum width;
+
+  - **Tablet 768-1023 px** - auto gap between logo and CTAs / Search changes
+    width according to content width;
+  - **Mobile 767 px** - auto gap between logo and CTAs / Search changes width
+    according to content width;
+
+![Type Default](type-default.svg)
+
+- Compact
+  - **Desktop 1536+ px** - max content width is 1424 px, max search width is 648
+    px;
+  - **Desktop 1024-1536 px:**
+    - Search input fills the content and decreases in width with the rest of the
+      header;
+    - Search input decreases in width until the minimum 320 px;
+    - Search input transforms into a search button; auto gap decreases to 24 px;
+    - Scroll arrows appear in the tab bar when the tab bar fills the content,
+      with 1024 px as the minimum width;
+
+  - **Tablet 768-1023 px** - auto gap between logo and menu / Search changes
+    width according to content width;
+  - **Mobile 767 px** - auto gap between logo and menu / Search changes width
+    according to content width;
+
+![Type Compact](type-compact.svg)
+
+:::note
+
+Explore the [Header storybook][] to see the component in action. You can preview
+different variants, test its scroll behaviour, and experiment with customizable
+properties directly in the interactive playground.
+
+:::
+
+### labelSkip
+
+The `labelSkip` is the text label used for the "skip to main content" action.
+Pressing the `Tab` key on load will show the Skip to main content button.
+
+### hrefSelogo
+
+The `hrefSelogo` is the link URL for the SE logo, which navigates the user to a
+specified page when clicked.
+
+### srcSelogoWeb
+
+The `srcSelogoWeb` is the source URL for the SE logo used on web browsers or
+larger screen devices.
+
+### srcSelogo-mobile
+
+The `srcSelogoMobile` is the source URL for the SE logo optimized for mobile
+devices.
+
+### srcBrandlogo
+
+The `srcBrandlogo` is the source URL for the brand logo image, which can be one
+of the following types:
+
+- second brand, e.g. APC service, ASCO
+- platform, e.g. Exchange, Community
+
+![Brand Logo Slot](brand-logo-slot.svg)
+
+- Second brand
+
+![Brand Second Brand](brand-second-brand.svg)
+
+- Platform
+
+![Brand Platform](brand-platform.svg)
+
+### hrefBrandlogo
+
+The `hrefBrandlogo` is the link URL for the brand logo, which redirects the user
+to the specified page when clicked.
+
+### altBrandlogo
+
+The `altBrandlogo` is the alternative text for the `<img>` tag displaying the
+brand logo.
+
+### labelCancel
+
+The `labelCancel` is the text label used for canceling the expanded search
+action.
+
+### closeSearchEvent
+
+The `closeSearchEvent` is the name of the event to listen for closing the
+search, if set, the header will listen for this event on the document and close
+the search when triggered.
+
+## Methods
+
+These methods control the visibility and focus state of the search input in the
+header.
+
+### closeSearch
+
+The `closeSearch` method collapses the header search UI and removes focus from
+the search input element. Use this method to close the search.
+
+### openSearch
+
+The `openSearch` method expands the header search UI and programmatically sets
+focus to the search input element. Use this method to open the search in
+response to user interactions.
+
+## Implementation tips
+
+### Header positioning
+
+To keep the header fixed at the top of the page while scrolling, apply the
+following styles to the `qds-web-header` component.
+
+```css
+qds-web-header {
+  position: sticky;
+  position: -webkit-sticky; /* For Safari compatibility */
+  top: 0;
+  display: block;
+}
+```
+
+:::note
+
+Using both `position: sticky` and `position: -webkit-sticky` is recommended for
+better cross-browser compatibility.
+
+:::
+
+### Login action
+
+The login action should be placed in the actions slot and adapt to different
+screen sizes.
+
+#### Desktop
+
+It's recommended to use a `qds-button` combined with a `qds-tooltip` for rich
+login information.
+
+**Example**
+
+```html
+<div slot="actions">
+  <qds-button
+    id="login-button"
+    text="Log in"
+    icon-name="person"
+    importance="subdued"
+    aria-haspopup="dialog"
+    style="--qds-theme-link-standard-default: var(--qds-theme-text-standard); 
+           --qds-theme-link-standard-hover: var(--qds-theme-text-standard);"
+  ></qds-button>
+
+  <qds-tooltip
+    target="#login-button"
+    role="dialog"
+    aria-labelledby="login-title"
+    style="--qds-accessory-padding-top: 24px; 
+           --qds-accessory-padding-end: 36px;
+           --qds-accessory-padding-bottom: 24px; 
+           --qds-accessory-padding-start: 36px; 
+           max-width: 270px;"
+  >
+    <qds-title level="subsection" layer="popup" id="login-title">
+      Log in
+    </qds-title>
+    <!-- Additional content -->
+    <qds-button text="Log in here" importance="emphasized"></qds-button>
+  </qds-tooltip>
+</div>
+```
+
+#### Mobile/Tablet
+
+It is recommended to use a `qds-icon-button` for a compact, mobile-friendly
+login action.
+
+```html
+<qds-icon-button
+  slot="actions"
+  icon-name="person"
+  aria-label="Log in"
+  importance="subdued"
+></qds-icon-button>
+```
+
+:::note
+
+Always include an `aria-label` for screen reader support and tooltip
+functionality.
+
+:::
+
+### Slots
+
+#### eyebrow
+
+Top-level utility navigation bar, which contains `qds-web-header-eyebrow`
+component.
+
+#### actions
+
+User action buttons such as Login, cart, favorites, notifications, etc.
+
+#### search
+
+- Desktop
+
+Search is an optional element to display.
+
+**In the default type**, search is displayed in the main row on the left. Max
+width is 648px
+
+![Search Default](search-default.svg)
+
+**In the compact type**, search is displayed in the main row on the right.
+Minimum width is 320 px, then it collapses to an icon button.
+
+![Search Compact](search-compact.svg)
+
+- Tablet / Mobile
+
+The Search bar is visible by default in both the default and menu type and
+collapsed into the “Search” icon in the scroll type.
+
+![Search Mobile](search-mobile.svg)
+
+**Search states**
+
+- **Default** - is displayed by default when a user does not interact with a
+  search.
+- **Active** - is displayed when a user clicked on search but has not started
+  typing.
+- **Filled** - is displayed when a user starts typing in a search input.
+
+**To start searching**, a user can:
+
+1. Press 'enter' on a keyboard.
+2. Click a 'search' mini-button inside the search input.
+3. Select an item from a global search pop-up.
+
+**To clear search**, a user can:
+
+1. Click a 'cross' mini-button inside the search input;
+2. Select a text inside a search input and delete it.
+
+**To cancel search**, a user can:
+
+1. Press 'esc' on a keyboard;
+2. **On a desktop:** click anywhere outside the search input, **on a tablet /
+   mobile:** click a 'cancel' button.
+
+#### nav
+
+Main navigation menu where `qds-web-nav` with `qds-web-nav-item` children are
+placed.
+
+#### cta
+
+Call-to-action button used for primary action (appears only for `type="default"`
+header)
+
+#### overlay
+
+Overlay content banner that appears below the header and covers the nav on
+scroll, and on mobile it covers the search on scroll.
+
+## Importing
+
+<CherryPickComponent component="QdsWebHeader" prism="websites" />
+
+## Platforms
+
+The header component is designed for 3 platforms:
+
+- desktop - 1024 px and higher
+- tablet - 768 px
+- mobile - 360 px to 767 px
+
+As of now, tablet and mobile have the same view.
+
+![Header Platform](platform.svg)
+
+## Anatomy
+
+The header consists of the following parts:
+
+**Mandatory elements**
+
+1. main row
+2. navigation row
+3. Schneider Electric logo
+4. nav (menu)
+
+**Optional elements**
+
+5. eyebrow
+6. eyebrow - start actions (max 5)
+7. eyebrow - end actions (max 5)
+8. secondary logo (for second brand / service)
+9. search
+10. actions (avatar + max 4):
+
+- on desktop, all are in the main row
+- on tablet/mobile, in the main row only 2 actions/ avatar + actions are placed,
+  and the remaining up to 3 actions/ 2 actions + avatar are moved to the menu;
+
+It is up to the consumer to decide which primary actions to keep in the main row
+and which to move to the menu.
+
+### Desktop
+
+![Anatomy Desktop](anatomy-desktop.svg)
+
+### Mobile
+
+![Anatomy Mobile](anatomy-mobile.png)
+
+## Component reference
+
+### Properties
+
+<StencilApiTable
+  componentTag="qds-web-header"
+  category="props"
+  data={stencilDocs}
+/>
+
+### Events
+
+<StencilApiTable
+  componentTag="qds-web-header"
+  category="events"
+  data={stencilDocs}
+/>
+
+[MDN web docs]: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/header
+[Header storybook]:
+  https://next--6581c4dbdbf51222681a534d.chromatic.com/?path=/docs/components-header-header--document

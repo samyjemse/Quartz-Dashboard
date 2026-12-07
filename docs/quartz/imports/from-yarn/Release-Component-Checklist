@@ -1,0 +1,44 @@
+---
+# SPDX-FileCopyrightText: © 2024 Schneider Electric
+#
+# SPDX-License-Identifier: Apache-2.0
+
+name:   ⤷ 4. Announce the release
+about:        Template task to make a release announcement
+title: 'Announce the release'
+labels: Community management
+assignees: quartz-fm
+---
+
+<!-- Make an announcement of the release to our community. -->
+
+## Set up
+
+- [ ] After creation, set this task status to _On hold_
+
+## Prepare the announcements
+
+- [ ] Open any Markdown editor which supports rich text rendering (VSCode is
+      fine)
+- [ ] Copy the applicable [announcement template][] contents into the editor
+- [ ] Edit the announcement contents and make sure they render properly
+
+## Make the announcement
+
+- [ ] Create a new conversation in the [Announcements 📢][] channel, and enable
+      advanced formatting
+- [ ] Set the "type" to "Announcement"
+- [ ] Download the [header background][] from Figma and use it for the
+      announcement
+- [ ] Copy the title and subtitle from the applicable [announcement template][]
+- [ ] Copy contents from the _Rich text rendering_ of the Markdown editor into
+      the announcement body in MS Teams. If the text appears colored, use the
+      _Clear formatting_ button in the toolbar (it will keep headings and links)
+- [ ] Publish the announcement
+
+[announcements 📢]:
+  https://teams.microsoft.com/l/channel/19%3a5192cc3f79ca49f487ce3f90bec921d9%40thread.skype/Announcements%2520%25F0%259F%2593%25A2?groupId=afc95960-9636-4def-942c-a01309a9bc0a&tenantId=6e51e1ad-c54b-4b39-b598-0ffe9ae68fef
+[header background]:
+  https://www.figma.com/file/Qy8wjGYzM9KoStyShXdTAA/Product-%7C-Visual-identity?node-id=1441-7927&t=h1yfpc9FKo2PALuE-4
+[announcement template]:
+  https://github.com/quartzds/general/wiki/Communication-templates#release-announcements

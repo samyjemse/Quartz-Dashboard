@@ -1,0 +1,277 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+intent: Use
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+
+# Content overview
+summary:
+  Template for component properties documentation, covering property guidelines,
+  usability, writing, accessibility, sustainability, and implementation
+  guidelines.
+answersTo:
+  - How do I document component properties?
+  - What guidelines apply to properties?
+  - What are design-only properties?
+  - How do states work in components?
+  - What platforms are supported?
+  - What themes are available?
+  - How do I handle boolean properties?
+topics:
+  - Property documentation
+  - Usability guidelines
+  - Writing guidelines
+  - Accessibility guidelines
+  - Sustainability guidelines
+  - Implementation guidelines
+  - Design-only properties
+---
+
+import { TwoCols } from '@site/src/Columns'
+import { Careful, Do, Dont, Example } from '@site/src/DoDont'
+
+:::tip What do we include here?
+
+A table of all properties? A list of links to the properties on this page?
+
+:::
+
+## 👉 Property template starts here 👈
+
+Intro text: short description, including link to the corresponding transversal
+principles (size, importance, etc.).
+
+Example intro texts:
+
+- Component$s follow the transversal [Control size][size-principle] principles.
+  Use the `standard` size unless you're in one of the specific contexts
+  described on that page.
+- Component$s follow the transversal [Importance][] principle through the `importance` property. Use the `standard` importance for the majority of component$s.
+
+:::careful Don't forget something important!
+
+Use caution blocks to warn about very important rules or usual mistakes.
+
+:::
+
+Provide one or more live code examples of the typical use cases related to the
+property:
+
+```tsx live
+<qds-checkbox text="This is a live code example"></qds-checkbox>
+```
+
+### Usability guidelines
+
+**Note**: include this section only when specific guidelines apply to the
+property.
+
+Make sure to first review the
+[_User experience_ general guidelines](/learn/guiding-principles/user-centric/#user-experience).
+
+- Guideline summary with **emphasized words** where necessary
+- Guideline summary with **emphasized words** where necessary
+- Guideline summary with **emphasized words** where necessary
+
+See the [XYZ reference article](#todo) for additional details and guidelines.
+
+You can also use Do/Don't blocks like these:
+
+<TwoCols>
+
+<Dont instructions="Don't do that." theme="light">
+
+![](https://placehold.co/300x200/webp?text=Don't)
+
+</Dont>
+
+<Do instructions="Do this instead." theme="light">
+
+![](https://placehold.co/300x200/webp?text=Do)
+
+</Do>
+
+</TwoCols>
+
+### Writing guidelines
+
+**Note**: include this section only when specific guidelines apply to the
+property.
+
+Make sure to first review the
+[_Writing for user interfaces_ general guidelines](/learn/guiding-principles/writing/).
+
+- Guideline summary with **emphasized words** where necessary
+- Guideline summary with **emphasized words** where necessary
+- Guideline summary with **emphasized words** where necessary
+
+Also, see the [XYZ reference article](#todo) for additional details and
+guidelines.
+
+### Accessibility guidelines
+
+**Note**: include this section only when specific guidelines apply to the
+property.
+
+Make sure to first review the
+[_Accessibility_ general guidelines](/learn/guiding-principles/accessibility/).
+
+- Guideline summary with **emphasized words** where necessary
+- Guideline summary with **emphasized words** where necessary
+- Guideline summary with **emphasized words** where necessary
+
+Also, see the [XYZ reference article](#todo) for additional details and
+guidelines.
+
+### Sustainability guidelines
+
+**Note**: include this section only when specific guidelines apply to the
+property.
+
+Make sure to first review the
+[_Sustainability_ general guidelines](/learn/guiding-principles/sustainability/).
+
+- Guideline summary with **emphasized words** where necessary
+- Guideline summary with **emphasized words** where necessary
+- Guideline summary with **emphasized words** where necessary
+
+Also, see the [XYZ reference article](#todo) for additional details and
+guidelines.
+
+### Implementation guidelines
+
+**Note**: include this section only when specific guidelines apply to the
+property.
+
+Don't forget the following guidelines when using component$ in your code:
+
+- Guideline summary with **emphasized words** where necessary
+- Guideline summary with **emphasized words** where necessary
+- Guideline summary with **emphasized words** where necessary
+
+Also, see the [XYZ reference article](#todo) for additional details and
+guidelines.
+
+**👉 Property template ends here 👈**
+
+## Design-only properties
+
+Also known as Figma-related properties, these parameters are necessary to make
+the designed component look like a developed one. Interactive components, for
+instance, are implemented with native states such as hover, pressed, etc. These
+have to be recreated in Figma as well.
+
+Quartz offers a set of customizable properties to tailor the component to your
+needs.
+
+:::faq Don’t see the booleans?
+
+Boolean properties (“on/off”) involve displaying or hiding an element referred
+to as 'optional'. In Figma, you can interact with either by toggling the
+associated switch. In code, specify the element to display. It will be hidden by
+default.
+
+:::
+
+### State
+
+The state property is intended to simulate the HTML interactions of interactive
+components.
+
+<TwoCols>
+
+<Example chipIcon='' chipText="default" theme="light">
+
+![](https://placehold.co/300x200/webp?text=default%20state)
+
+</Example>
+
+<Example chipIcon='' chipText="hover" theme="light">
+
+![](https://placehold.co/300x200/webp?text=hover%20state)
+
+</Example>
+
+<Example chipIcon='' chipText="pressed" theme="light">
+
+![](https://placehold.co/300x200/webp?text=pressed%20state)
+
+</Example>
+
+<Example chipIcon='' chipText="disabled" theme="light">
+
+![](https://placehold.co/300x200/webp?text=disabled%20state)
+
+</Example>
+
+</TwoCols>
+
+Each Quartz component is built on the atomic design approach. Elements
+highlighted refer to nested components that come from Quartz Open.
+
+## Themes and responsiveness
+
+Quartz offers different modes to customize the component’s appearance:
+
+- two collections with four modes for different **platforms**
+- two modes for **themes**.
+
+:::tip Figma tip (TODO)
+
+In Figma, the mode change is done via the Apply variable mode icon button within
+the Appearance section in the right-hand panel:
+
+![](figma-tip-variable-mode.webp)
+
+:::
+
+### Platforms
+
+Quartz offers distinct desktop and mobile versions of its components for
+improved accessibility and usability. The differences include: spacing, gaps,
+padding, font sizes, trigger sizes, etc.
+
+<TwoCols>
+  
+<Example chipText='Smartphone • 320–767px' chipIcon='mobile-phone' contentClassName="qds-platform-mobile" theme="light">
+
+![](https://placehold.co/322x200/webp?text=Smartphone%0Acode%20example)
+
+</Example>
+
+<Example chipText='Desktop • > 1280px' chipIcon='laptop-front' theme="light">
+
+![](https://placehold.co/322x200/webp?text=Desktop%0Acode%20example)
+
+</Example>
+
+</TwoCols>
+
+### Themes
+
+Quartz components are available in both Light and Dark mode for all their
+variants.
+
+<TwoCols>
+
+<Example chipText='Light'  chipIcon='sun' theme="light">
+
+![](https://placehold.co/322x200/webp?text=Light%20theme%0Acode%20example)
+
+</Example>
+
+<Example chipText='Dark'  chipIcon='moon' theme="dark">
+
+![](https://placehold.co/322x200/black/gray/webp?text=Dark%20theme%0Acode%20example)
+
+</Example>
+
+</TwoCols>
+
+[importance]: /learn/design-essentials/importance/
+[size-principle]: /learn/design-essentials/controls#size/

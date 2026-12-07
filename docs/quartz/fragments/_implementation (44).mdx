@@ -1,0 +1,253 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: Importance
+sidebar_position: 120
+hide_table_of_contents: true
+
+# Writing settings
+intent: Learn
+voice: Authoritative
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+
+# Content overview
+summary:
+  Defines the three levels of importance (subdued, standard, emphasized) used
+  consistently across the Quartz design system to establish visual hierarchy.
+answersTo:
+  - What are the three levels of importance in Quartz?
+  - When should I use emphasized importance?
+  - When should I use subdued importance?
+  - What is the default importance level?
+  - How do I create visual hierarchy using importance levels?
+  - What are the guidelines for using importance levels?
+  - Why shouldn't I emphasize all elements?
+topics:
+  - Importance levels
+  - Subdued importance
+  - Standard importance
+  - Emphasized importance
+  - Visual hierarchy
+  - Design system consistency
+  - Importance guidelines
+---
+
+import { ThreeCols, TwoCols } from '@site/src/Columns'
+import { Do, Dont } from '@site/src/DoDont'
+import IconHeader from '@site/src/IconHeader'
+
+<IconHeader icon="list-sort-ascending">
+
+# Importance
+
+Consistent expression of importance across the system.
+
+</IconHeader>
+
+## The three levels of importance
+
+Quartz defines three levels of importance: _subdued_, _standard_, and
+_emphasized_. These importance levels are used consistently across the whole
+design system:
+
+### Standard
+
+Most content on the screen uses the _standard_ importance level. This is the
+reference level and should be used by default:
+
+<figure className="mx-0">
+  <div className="qds-main-subsection">
+    <qds-title level="subsection">This is a standard subsection</qds-title>
+    <p>This is standard text.</p>
+    <qds-button text="A standard button" />
+  </div>
+  <figcaption>
+    Example of standard importance applied to a subsection, title, text, and
+    button.
+  </figcaption>
+</figure>
+
+Code playground:
+
+```jsx live
+<div className="qds-main-subsection">
+  <qds-title level="subsection">This is a standard subsection</qds-title>
+  <p>This is standard text.</p>
+  <qds-button text="A standard button" />
+</div>
+```
+
+### Emphasized
+
+To emphasize an element **relative to its siblings**, use the _emphasized_
+level:
+
+<figure className='mx-0'>
+
+<ThreeCols nomargin>
+  <div className="qds-main-subsection">
+    <qds-title level="subsection">This is a standard subsection</qds-title>
+    <p>With standard text.</p>
+  </div>
+  <div className="qds-main-subsection qds-emphasized">
+    <qds-title level="subsection">
+      This is an <strong>emphasized</strong> subsection
+    </qds-title>
+    <p>
+      This is standard text with <strong>emphasized words</strong>.
+    </p>
+    <div className="qds-controls qds-related w-full items-stretch">
+      <qds-button importance="emphasized" text="Emphasized" />
+      <qds-button text="Standard" />
+    </div>
+  </div>
+  <div className="qds-main-subsection">
+    <qds-title level="subsection">This is a standard subsection</qds-title>
+    <p>With standard text.</p>
+  </div>
+</ThreeCols>
+
+  <figcaption>
+    Example of emphasized importance applied to a subsection, title, text, and
+    button.
+  </figcaption>
+</figure>
+
+Code playground:
+
+```jsx live
+<div className="qds-main-subsection qds-emphasized">
+  <qds-title level="subsection">
+    This is an <strong>emphasized</strong> subsection
+  </qds-title>
+  <p>
+    This is standard text with <strong>emphasized words</strong>.
+  </p>
+  <div className="qds-controls qds-related flex-row">
+    <qds-button importance="emphasized" text="Emphasized" />
+    <qds-button text="Standard" />
+  </div>
+</div>
+```
+
+### Subdued
+
+To remove emphasis from an element **relative to its siblings**, use the
+_subdued_ level:
+
+<figure className="mx-0">
+  <ThreeCols nomargin>
+    <div className="qds-main-subsection">
+      <qds-title level="subsection">This is a standard subsection</qds-title>
+      <p>With standard text.</p>
+    </div>
+    <div className="qds-main-subsection qds-subdued">
+      <qds-title level="subsection">This is a subdued subsection</qds-title>
+      <div className="flex flex-col qds-related">
+        <p>This is standard text.</p>
+        <p className="qds-subdued">Text can be subdued, too.</p>
+      </div>
+      <div className="qds-controls qds-related w-full items-stretch">
+        <qds-button text="Standard" />
+        <qds-button importance="subdued" text="Subdued" />
+      </div>
+    </div>
+    <div className="qds-main-subsection">
+      <qds-title level="subsection">This is a standard subsection</qds-title>
+      <p>With standard text.</p>
+    </div>
+  </ThreeCols>
+  <figcaption>
+    Example of subdued importance applied to a subsection, title, text, and
+    button.
+  </figcaption>
+</figure>
+
+Code playground:
+
+```jsx live
+<div className="qds-main-subsection qds-subdued">
+  <qds-title level="subsection">This is a subdued subsection</qds-title>
+  <div className="flex flex-col qds-related">
+    <p>This is standard text.</p>
+    <p className="qds-subdued">Text can be subdued, too.</p>
+  </div>
+  <div className="qds-controls qds-related flex-row">
+    <qds-button text="Standard" />
+    <qds-button importance="subdued" text="Subdued" />
+  </div>
+</div>
+```
+
+## Guidelines
+
+### Do not use a level only because it looks better
+
+Respect the visual language hierarchy by applying _emphasized_ or _subdued_ only
+to a few elements from a group.
+
+<Dont instructions="Do not emphasize subsections just to make them look like elevated cards.">
+  <ThreeCols nomargin>
+    <div className="qds-main-subsection qds-emphasized">
+      <qds-title level="subsection">
+        This is an <strong>emphasized</strong> subsection
+      </qds-title>
+    </div>
+    <div className="qds-main-subsection qds-emphasized">
+      <qds-title level="subsection">
+        This is an <strong>emphasized</strong> subsection
+      </qds-title>
+    </div>
+    <div className="qds-main-subsection qds-emphasized">
+      <qds-title level="subsection">
+        This is an <strong>emphasized</strong> subsection
+      </qds-title>
+    </div>
+  </ThreeCols>
+</Dont>
+
+<Do instructions="Use the standard importance level by default">
+  <ThreeCols nomargin>
+    <div className="qds-main-subsection">
+      <qds-title level="subsection">This is a standard subsection</qds-title>
+    </div>
+    <div className="qds-main-subsection">
+      <qds-title level="subsection">This is a standard subsection</qds-title>
+    </div>
+    <div className="qds-main-subsection">
+      <qds-title level="subsection">This is a standard subsection</qds-title>
+    </div>
+  </ThreeCols>
+</Do>
+
+### Use the _standard_ level by default
+
+Start by creating all your content using the _standard_ level. Then selectively
+apply the _emphasized_ or _subdued_ levels to a few elements only.
+
+<Dont instructions="Do not emphasize all elements from a group.">
+  <div className="qds-controls qds-related flex-row flex-wrap justify-center">
+    <qds-button importance="emphasized" text="Button" />
+    <qds-button importance="emphasized" text="Button" />
+    <qds-button importance="emphasized" text="Button" />
+  </div>
+</Dont>
+<Dont instructions="Do not subdue all elements from a group.">
+  <div className="qds-controls qds-related flex-row flex-wrap justify-center">
+    <qds-button importance="subdued" text="Button" />
+    <qds-button importance="subdued" text="Button" />
+    <qds-button importance="subdued" text="Button" />
+  </div>
+</Dont>
+<Do instructions="Change emphasis only on a few elements from a group">
+  <div className="qds-controls qds-related flex-row flex-wrap justify-center">
+    <qds-button text="Button" />
+    <qds-button text="Button" />
+    <qds-button importance="emphasized" text="Button" />
+  </div>
+</Do>

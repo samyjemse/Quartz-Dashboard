@@ -1,0 +1,282 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: Footer Subscription
+
+# Writing settings
+intent: Use
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+
+# Content overview
+summary:
+  Learn how to use the Footer Subscription module to collect newsletter
+  sign-ups, configure labels and options, and manage subscription states and
+  validation.
+answersTo:
+  - What is the Footer Subscription component?
+  - How do I configure the subscription CTA and labels?
+  - How do I provide select options to Footer Subscription?
+  - How does disableSubscribe work in Footer Subscription?
+  - Which status values can Footer Subscription display?
+  - How do I add extra validation before enabling subscription?
+  - When should I use the Footer Subscription module?
+topics:
+  - Footer Subscription
+  - Newsletter signup
+  - Form labels
+  - Select options
+  - Validation
+  - Status states
+  - Footer modules
+---
+
+import stencilDocs from '@quartzds/websites/docs.json'
+import StencilApiTable from '@site/src/StencilApiTable'
+import StorybookComponentPreview from '@site/src/StorybookComponentPreview'
+
+import ApplyWebsitesStyles from '@site/src/ApplyWebsitesStyles'
+
+<ApplyWebsitesStyles />
+
+> The **Footer Subscription** is an optional module in the Footer component.
+
+## Overview
+
+<StorybookComponentPreview
+  component="footer-footer-subscription"
+  story="footer-subscription"
+  prism="websites"
+></StorybookComponentPreview>
+
+## Properties
+
+```jsx live
+<qds-web-footer-subscription
+  text="Subscription"
+  cta-label="Subscribe"
+  disable-subscribe="false"
+  select-options="Consumer;Developer;Sustainability;Company;Investors;Careers"
+>
+  <p>
+    I'd like to receive news and commercial info from Schneider Electric and its
+    affiliates via electronic communication means such as email, and I agree to
+    the collection of information on the opening and clicks on these emails
+    (using invisible pixels in the images), to measure performance of our
+    communications and improve them. For more details, please read our
+    <a
+      style={{ color: 'var(--qds-theme-link-standard-default)' }}
+      href="https://www.se.com/ww/en/about-us/legal/ib-to-diag-privacy-notice.jsp"
+      target="_blank"
+    >
+      Privacy Policy
+    </a>
+    .
+  </p>
+</qds-web-footer-subscription>
+```
+
+### text
+
+The `text` property sets the text to display in the module title.
+
+### ctaLabel
+
+The `ctaLabel` property sets the text to display in the CTA.
+
+### disableSubscribe
+
+The `disableSubscribe` property is a value checked to disable the submit button
+when there is an extra validation step in the `<slot name="action"/>`.
+
+By default it is set to **false** if there are any extra elements that require
+validation to enable the button, for example a checkbox or a captcha, the
+consumer must set this value to **true**.
+
+Check [Action slot][] for more information.
+
+### selectOptions
+
+The `selectOptions` property is mandatory and sets the text to display as the
+select options.
+
+As HTML attributes can only be strings, the `selectOptions` array must be also a
+`string`.
+
+Consumers can choose whether to use `;` to separate different values of the
+object list of strings or JSON stringify the `string[]` by using
+`JSON.stringify()`. stringified by the consumer into a string to be internally
+parsed into a string[].
+
+In the example above, we are using the first approach.
+
+### inputLabel
+
+The `inputLabel` property sets the text to display as the input label.
+
+### inputPlaceholder
+
+The `inputPlaceholder` property sets the text to display as the input
+placeholder.
+
+### selectLabel
+
+The `selectLabel` property sets the text to display as the select label.
+
+### selectDefaultOption
+
+The `selectDefaultOption` property sets the text to display as the select
+default option.
+
+### status
+
+The `status` property indicates the status of the request and has three options:
+
+- `error`
+- `pending`
+- `success`
+
+By default it is set to `pending` as there won't be any request until the submit
+button is clicked.
+
+When the user submits the form, the status will still be `pending` until the
+server responds. Once a response has been received, the consumer must set this
+value to `success` or `error` depending on the response status.
+
+If the request is successful, consumers must set this value to `success`. And,
+conversely, if the request was not successful, consumers must set this value to
+`error`.
+
+### titleFeedback
+
+The `titleFeedback` property sets the title text to display in the feedback
+message after the form is submitted.
+
+Consumer must set the value depending on the response status. If no
+`titleFeedback` is provided **'Thank you for joining us!'** will be shown for a
+successful response and **'Something went wrong on our side'** for an error
+response.
+
+In case of a successful response, the feedback will remain visible. If there is
+an error response, the feedback will remain visible for 5 seconds before the
+form is shown again.
+
+### subtitleFeedback
+
+The `subtitleFeedback` property sets the subtitle text to display in the
+feedback message after the form is submitted.
+
+Consumer must set the value depending on the response status. If no
+subtitleFeedback is provided, **'You have successfully subscribed to our
+newsletter'** will be shown for a successful response and **'Please try again
+later'** for an error response.
+
+In case of a successful response, the feedback will remain visible. If there is
+an error response, the feedback will remain visible for 5 seconds before the
+form is shown again.
+
+## Implementation tips
+
+### Slot
+
+The Footer component contains different content as [slot][].
+
+```jsx live
+<qds-web-footer-subscription
+  text="Subscription"
+  cta-label="Subscribe"
+  disable-subscribe="false"
+  select-options="Consumer;Developer;Sustainability;Company;Investors;Careers"
+>
+  <p>
+    I'd like to receive news and commercial info from Schneider Electric and its
+    affiliates via electronic communication means such as email, and I agree to
+    the collection of information on the opening and clicks on these emails
+    (using invisible pixels in the images), to measure performance of our
+    communications and improve them. For more details, please read our
+    <a
+      style={{ color: 'var(--qds-theme-link-standard-default)' }}
+      href="https://www.se.com/ww/en/about-us/legal/ib-to-diag-privacy-notice.jsp"
+      target="_blank"
+    >
+      Privacy Policy
+    </a>
+    .
+  </p>
+  <qds-checkbox
+    id="terms-checkbox"
+    slot="action"
+    text="I agree to the terms and conditions"
+  ></qds-checkbox>
+</qds-web-footer-subscription>
+```
+
+#### Default slot
+
+The Footer Subscription must contain a description right after the title. This
+text has to be provided by the content team.
+
+Take into account the following:
+
+- It must be wrapped in a `<p>` tag.
+
+- If this text has any link it must be wrapped in a `<a>` tag. A `style`
+  attribute will be needed in this case with the following properties:
+  - `color: var(--qds-theme-link-standard-default)`
+  - `text-decoration: underline`
+
+#### Action slot
+
+The Footer Subsccription can contain additional actions as `checkbox` or
+`captcha`.
+
+If these are needed take into account the following:
+
+- The new action elements must contain a `slot` attribute with "action" value.
+
+- If this new action element is required as an extra validation step to disable
+  the submit button we ask you to note the following:
+  - The consumer must have to set the value of the `disableSubscribe` property
+    to `true`. By default this prop will be set to `false` because the fixed
+    "input-group" elements have their own validation that allows the submit
+    action only if they are correctly completed. That way the submit button will
+    be disabled until the validation of these new elements is completed.
+
+  - This new validation must be done by the consumer, changing the value of the
+    `disableSubscribe` prop from `true` to `false` when they have ensured the
+    validation of the extra elements.
+
+:::important
+
+Consumers must do their own validation of the action slot's additional elements,
+and must change the value of `disableSubscribe` on their side if they want this
+new elements to be part of the condition to enable the submit button.
+
+:::
+
+## Component reference
+
+### Properties
+
+<StencilApiTable
+  componentTag="qds-web-footer-subscription"
+  category="props"
+  data={stencilDocs}
+/>
+
+### Events
+
+<StencilApiTable
+  componentTag="qds-web-footer-subscription"
+  category="events"
+  data={stencilDocs}
+/>
+
+[Action slot]:
+  /websites/build/components/footer/footer-subscription/#action-slot
+[slot]: /build/usage/components#slots

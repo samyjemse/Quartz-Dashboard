@@ -1,0 +1,33 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: Install Core package
+
+# Writing settings
+intent: Use
+voice: Useful
+tone: Neutral
+density: Concise
+audience: Beginner
+
+# Content overview
+summary: Instructions for installing the Quartz Core package using npm.
+answersTo:
+  - How do I install the Quartz Core package?
+  - What is the npm command to install Quartz Core?
+topics:
+  - Core package installation
+  - npm install
+---
+
+import CodeBlock from '@theme/CodeBlock'
+
+Add the <code>@quartzds/core{props.framework ? `-${props.framework}` :''}</code>
+package to your project with:
+
+<CodeBlock language="bash">
+  {`npm install @quartzds/core${props.framework ? `-${props.framework}` : ''}`}
+</CodeBlock>

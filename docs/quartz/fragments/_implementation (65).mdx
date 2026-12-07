@@ -1,0 +1,127 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: Theming support
+sidebar_position: 150
+
+# Writing settings
+intent: Learn
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+
+# Content overview
+summary:
+  Quartz supports theming through color tokens that control interface
+  appearance, offering Light and Dark themes that adapt to user preferences and
+  usage contexts while maintaining brand consistency.
+answersTo:
+  - What is a theme in Quartz?
+  - Which themes does Quartz provide?
+  - Why is theming important for users?
+  - How do themes support diverse usage contexts?
+  - How do themes work in Figma?
+  - How do you apply themes in code?
+  - How do themes work with platforms?
+topics:
+  - Color tokens
+  - Light and Dark themes
+  - User preference support
+  - Theme variable mode in Figma
+  - Runtime theme switching
+  - Theme and platform integration
+  - Brand consistency through themes
+---
+
+import IconHeader from '@site/src/IconHeader'
+
+<IconHeader icon="moon-slash-sun">
+
+# Theming support
+
+Quartz supports theming from the ground up, so every component adapts to the
+user's preferred appearance automatically.
+
+</IconHeader>
+
+## What is a theme?
+
+A theme is a coordinated set of [color tokens][color] that controls the overall
+appearance of the interface. By swapping one theme for another, backgrounds,
+surfaces, text, and interactive elements update consistently, without touching
+the layout or component structure.
+
+Quartz ships with two built-in themes: **Light** and **Dark**. Both are
+available for every [brand][brands] and designed to meet accessibility contrast
+requirements across all components.
+
+## Why theming matters
+
+### Respecting user preferences
+
+Most operating systems let users choose between light and dark modes. Honoring
+that preference shows respect for the people using your product and removes a
+common source of visual discomfort, especially in low-light conditions.
+
+### Supporting diverse usage contexts
+
+Quartz-powered products run in offices, on factory floors, and in the field. A
+dark theme can reduce eye fatigue during extended use, while a light theme
+provides maximum readability under bright ambient light. Theming lets a single
+codebase serve all of these environments.
+
+### Brand consistency at scale
+
+Because themes are delivered as design tokens tied to a brand, every product
+that uses the same brand automatically shares the same color palette. This
+ensures a coherent visual identity across the Schneider Electric ecosystem,
+regardless of how many teams contribute.
+
+## How it works
+
+Themes are part of the Quartz [brand assets][brands]. Each brand publishes its
+theme tokens, which flow into both design and development workflows:
+
+- **Light** &mdash; neutral, high-contrast palette suited for well-lit
+  environments.
+- **Dark** &mdash; subdued palette that reduces glare and eye strain in darker
+  settings.
+
+### In Figma
+
+Theme tokens are exposed as **Figma variables** organized under the **Theme**
+variable mode. Selecting a frame and switching the Theme mode in the
+**Appearance** panel instantly updates every color in that frame, from
+backgrounds and surfaces to text and interactive states. No manual recoloring is
+needed: all components reference the same variables, so a single mode switch
+propagates the new palette everywhere.
+
+### In code
+
+Each brand distributes its theme tokens as CSS custom properties through
+dedicated packages (e.g. `@quartzds/se-tokens`). Applying a theme at runtime
+means loading the corresponding stylesheet and calling the `setTheme()` helper.
+You can also auto-detect the user's OS preference with a media query and switch
+dynamically.
+
+Themes work hand-in-hand with **[platforms][]** such as Desktop and Mobile that
+control spacing, sizing, and typography. Together they give you full control
+over appearance without modifying component code.
+
+## Get started
+
+- **Install** theme tokens for your brand &mdash; see the [Web platform
+  setup][web-setup] guide.
+- **Apply** a theme and switch dynamically &mdash; see [Themes and
+  platforms][themes-platforms] for Figma and code instructions.
+- **Learn** how color tokens are organized &mdash; see [Color][].
+
+[brands]: /build/brands/
+[color]: /learn/design-essentials/color/
+[platforms]: /learn/system-foundations/multi-platform/
+[themes-platforms]: /build/usage/themes-platforms/
+[web-setup]: /build/installation/web-platform-setup/

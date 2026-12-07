@@ -1,0 +1,419 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: Card
+
+# Writing settings
+intent: Use
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Expert
+
+# Content overview
+summary:
+  Use the Card component to present content with consistent titles, icons,
+  importance levels, hero banners, interactivity, and disabled states in Quartz
+  documentation.
+answersTo:
+  - How do I use the Card component in Quartz documentation?
+  - How do I set a card title, subtitle, and kicker?
+  - How do I add an icon or hero banner to a card?
+  - How do I create an interactive card that links to another page?
+  - What importance levels are available for Card?
+  - How do I provide an image-based hero banner?
+  - How do I show a disabled card state?
+topics:
+  - Card component
+  - Component setup
+  - Titles and icons
+  - Hero banners
+  - Interactive cards
+  - Importance levels
+  - Disabled states
+---
+
+import IconHeader from '@site/src/IconHeader'
+import Card from '@site/src/Card'
+import { TwoCols } from '@site/src/Columns'
+
+<IconHeader icon="window-single-column">
+
+# Card
+
+A multi-purpose visual block that standardizes icon, title and content
+presentation.
+
+It follows the semantics of the _subsection_ level from the _main_ layer.
+
+</IconHeader>
+
+## Setup
+
+First, import the Card component at the top of your Markdown content:
+
+```md title="myPage.mdx"
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+title: My markdown page
+---
+
+import Card from '@site/src/Card'
+```
+
+Then, add the `<Card>` component in your content:
+
+{/* prettier-ignore-start */}
+```jsx
+<Card...options... >
+
+Don't forget empty lines around Markdown content.
+
+</Card>
+```
+{/* prettier-ignore-end */}
+
+## Title
+
+Use the `title`, `subtitle` and `kicker` properties to set the title of the
+card:
+
+<TwoCols className="items-start">
+
+{/* prettier-ignore-start */}
+```jsx
+<Card
+  kicker="This is the kicker"
+  title="This is the title"
+  subtitle="This is the subtitle">
+
+Don't forget to **add empty lines** 
+around Markdown content.
+
+</Card>
+```
+{/* prettier-ignore-end */}
+
+<Card
+  kicker="This is the kicker"
+  title="This is the title"
+  subtitle="This is the subtitle">
+
+Don't forget to **add empty lines** around Markdown content.
+
+</Card>
+
+</TwoCols>
+
+## Icon
+
+Use the `icon` property to display a large colorful icon at the top of the card.
+Give the name of an icon from the global library:
+
+<TwoCols className="items-start">
+
+{/* prettier-ignore-start */}
+```jsx
+<Card 
+  icon="magic-wand"
+  title="This is a title">
+
+This is the Markdown content of the card.
+
+</Card>
+```
+{/* prettier-ignore-end */}
+
+<Card icon="magic-wand" title="This is a title">
+
+This is the Markdown content of the card.
+
+</Card>
+
+</TwoCols>
+
+## Center content
+
+Use the `center` flag to center the contents of the card. This works best with
+subdued importance:
+
+<TwoCols className="items-start">
+
+{/* prettier-ignore-start */}
+```jsx
+<Card subdued center
+  icon="magic-wand"
+  title="This is a title">
+
+This is the Markdown content of the card.
+
+</Card>
+```
+{/* prettier-ignore-end */}
+
+<Card subdued center icon="magic-wand" title="This is a title">
+
+This is the Markdown content of the card.
+
+</Card>
+
+</TwoCols>
+
+## Importance
+
+The Card component follows the transversal [Importance principle][importance].
+
+### Standard (default)
+
+By default, the Card uses the _standard_ importance:
+
+<TwoCols className="items-start">
+
+{/* prettier-ignore-start */}
+
+```jsx
+<Card 
+  title="This is the title of the card">
+
+This is the Markdown content of the card.
+
+</Card>
+```
+
+{/* prettier-ignore-end */}
+
+<Card title="This is the title of the card">
+
+This is the Markdown content of the card.
+
+</Card>
+
+</TwoCols>
+
+### Subdued
+
+Set the `subdued` flag to apply the _subdued_ importance level:
+
+<TwoCols className="items-start">
+
+{/* prettier-ignore-start */}
+
+```jsx
+<Card subdued 
+  title="This is the title of the card">
+
+This is the Markdown content of the card.
+
+</Card>
+```
+
+{/* prettier-ignore-end */}
+
+<Card subdued title="This is the title of the card">
+
+This is the Markdown content of the card.
+
+**Note:** padding is removed in the _subdued_ importance, due to the specific
+formatting needs of this website.
+
+</Card>
+
+</TwoCols>
+
+### Emphasized
+
+Set the `emphasized` flag to apply the _emphasized_ importance level:
+
+<TwoCols className="items-start">
+
+{/* prettier-ignore-start */}
+```jsx
+<Card emphasized 
+  title="This is the title of the card">
+
+This is the Markdown content of the card.
+
+</Card>
+```
+{/* prettier-ignore-end */}
+
+<Card emphasized title="This is the title of the card">
+
+This is the Markdown content of the card.
+
+</Card>
+
+</TwoCols>
+
+## Interactive card
+
+Interactive cards are are mostly used in category index pages. They feature a
+hero banner (see further) to make the more appealing.
+
+Set the `href` property, [wrapped into `useBaseUrl()`][useBaseUrl], to make the
+card interactive and linking to another page:
+
+<TwoCols className="items-start">
+
+{/* prettier-ignore-start */}
+```jsx
+<Card heroIcon="magic-wand" 
+  title="This is an interactive card"
+  href={useBaseUrl('/learn/design-essentials/'}/>
+
+This is the Markdown content of the card.
+
+</Card>
+```
+{/* prettier-ignore-end */}
+
+<Card heroIcon="magic-wand" 
+  title="This is an interactive card"
+  href="/learn/design-essentials/">
+
+This is the Markdown content of the card.
+
+</Card>
+
+</TwoCols>
+
+:::careful Don't forget the trailing slash!
+
+There's a bug in the production environment that requires all URLs to include a
+`/` at their end.
+
+:::
+
+## Hero banner
+
+Interactive cards usually show _hero banners_. Banners can be configured from
+the following sources.
+
+### Icon-based banner (recommended)
+
+This is the recommended option. Use the `iconHero` property to provide the name
+of the icon to use in the banner:
+
+<TwoCols className="items-start">
+
+{/* prettier-ignore-start */}
+```jsx
+<Card heroIcon="magic-wand" 
+  title="This is the title of the card">
+
+This is the Markdown content of the card.
+
+</Card>
+```
+{/* prettier-ignore-end */}
+
+<Card heroIcon="magic-wand"  title="This is the title of the card">
+
+This is the Markdown content of the card.
+
+</Card>
+
+</TwoCols>
+
+### Image-based
+
+For specific needs, an image can be used for the hero banner. Use the
+`heroImage` property to provide a path to the image.
+
+This path can either be an imported reference to the image (recommended), or an
+absolute URL fragment to the image (not recommended).
+
+:::note
+
+The exact syntax differs depending on how you provide the path to the image.
+Take a careful look at the examples below to see if you should use curly braces
+(`{...}`) or double-quotes (`"..."`).
+
+:::
+
+<TwoCols className="items-start">
+
+<div>
+
+Imported reference example:
+
+{/* prettier-ignore-start */}
+```jsx
+import HeroBanner from './hero-banner.svg'
+
+<Card heroImage={HeroBanner}
+  title="This is the title of the card">
+
+This is the Markdown content of the card.
+
+</Card>
+```
+{/* prettier-ignore-end */}
+
+</div>
+
+<div>
+
+Absolute URL fragment example:
+
+{/* prettier-ignore-start */}
+```jsx
+<Card 
+  heroImage="/assets/images/.../hero-banner.svg"
+  title="This is the title of the card">
+
+This is the Markdown content of the card.
+
+</Card>
+```
+{/* prettier-ignore-end */}
+
+</div>
+
+</TwoCols>
+
+## Disabled state
+
+In a set of interactive cards, set the `disabled` flag to dim a card entirely,
+conveying it's disabled. This is useful with category index cards, to indicate
+topics that will be released later.
+
+:::note
+
+You can still provide the `href` property to a disabled card, it will be
+ignored. This is helpful to prepare the card or enable it locally when working
+on the new page.
+
+:::
+
+<TwoCols className="items-start">
+
+{/* prettier-ignore-start */}
+```jsx
+<Card disabled
+  heroIcon="magic-wand"
+  title="This is the title of the card">
+
+This topic will come soon.
+
+</Card>
+```
+{/* prettier-ignore-end */}
+
+<Card disabled heroIcon="magic-wand" title="This is the title of the card">
+
+This topic will come soon.
+
+</Card>
+
+</TwoCols>
+
+[importance]: /learn/design-essentials/importance/
+[useBaseUrl]:
+  /contribute/writing-for-quartz/docusaurus-components/#providing-urls-to-components

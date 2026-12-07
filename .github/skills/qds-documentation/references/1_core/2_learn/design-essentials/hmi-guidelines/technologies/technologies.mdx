@@ -1,0 +1,226 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: Technologies
+sidebar_position: 400
+
+# Writing settings
+intent: Learn
+voice: Authoritative
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+
+# Content overview
+summary:
+  Explains how technology affordances shape user experience in HMI design,
+  covering iOS/Android standards, screen sizes, response times, operating
+  systems, and display technologies including LCD, e-paper, touchscreens, and
+  augmented reality.
+answersTo:
+  - How do iOS and Android shape digital expectations?
+  - Why is screen size important in HMI design?
+  - What are the response time limits for user interaction?
+  - How does the operating system influence user experience?
+  - What are the pros and cons of LCD displays?
+  - What are the characteristics of e-paper displays?
+  - What should I know about touchscreen technology?
+topics:
+  - Technology affordances
+  - iOS and Android standards
+  - Screen size
+  - Response time
+  - Operating systems
+  - LCD displays
+  - Touchscreens
+---
+
+import IconHeader from '@site/src/IconHeader'
+
+<IconHeader icon="computer-chip">
+
+# Technologies
+
+Technology affordances, or the capabilities technologies offer, significantly
+shape the user experience.
+
+Frequent interaction builds user fluency, but it also creates implicit
+expectations about how these technologies should behave.
+
+</IconHeader>
+
+## iOS and Android shape digital expectations
+
+### Global interaction standards
+
+Smartphone conventions will be the point of comparison for our users in
+interacting with our products’ screens [Jakob’s law][jakobs-law].
+
+![](ios-android-logos.svg#center)
+
+Given their well-established technological foundation and ubiquity among
+billions of users, smartphone and tablet screens should be considered as a
+significantly more efficient user interface for interacting with our products.
+
+<div className="qds-main-section grid md:grid-cols-[auto,1fr]">
+
+![](dedicated-screen-illustration.svg#left)
+
+<div>
+
+## A dedicated and customized screen
+
+An efficient system should support blind interaction with the screen, minimizing
+the need for the operator to look at the keyboard. Ideally, key placement should
+be intuitive, **allowing the operator to focus entirely on the task at hand**.
+
+This approach may be preferable for safety or cybersecurity reasons, because an
+external device such as a smartphone or tablet might be compromised.
+
+</div>
+</div>
+
+## Screen size matters
+
+- Character size: dimensions of individual characters displayed on the interface
+- Text length: number of characters displayed within a single textual element
+- Interface guidance elements: visual cues that aid user navigation, such as
+  scroll bars and breadcrumbs
+
+Every usability heuristic designed to enhance the user experience on screens
+presents challenges when brought to small screen sizes.
+
+<figure>
+
+![](screen-size-illustration.svg)
+
+  <figcaption>A small screen makes interaction more difficult</figcaption>
+</figure>
+
+## Response time
+
+According to
+[Nielsen 1993](https://www.nngroup.com/articles/response-times-3-important-limits/),
+response time is perceived differently:
+
+- 0.1 s is perceived as instantaneous
+- 1 s: the user feels the delay but can manage the task
+- &gt;1 s: feedback is necessary
+
+![](response-time-illustration.svg#center)
+
+Response time emerges as a critical factor in successful interaction,
+influencing both user comfort and productivity. Shorter response times can
+enhance feelings of safety and trust in the product, while conversely, longer
+response times can render the system unusable and potentially hazardous.
+
+The technology used significantly shapes the user experience. It must therefore
+be tailored to users and their work context to support efficiency and safety.
+
+## Operating system (OS)
+
+Similar to industry leaders such as iOS, Android, Windows, macOS, or Linux,
+operating systems serve as the bedrock of the user experience.
+
+They influence factors such as response time, colors, layout, visual elements,
+animation, and the available interaction patterns.
+
+Every interface component is inextricably linked to the underlying capabilities
+of the operating system.
+
+![](os-layers-diagram.svg#center)
+
+## Screen quality and technology
+
+The optimal viewing angle of screens varies depending on the underlying
+technology.
+
+Furthermore, lighting conditions and the resulting reflections significantly
+impact user comfort. Both viewing angle and display orientation play a critical
+role in facilitating readability. In this regard, anti-glare screens offer a
+substantial benefit.
+
+![](screen-quality-illustration.svg#center)
+
+## LCD (Liquid Crystal Display)
+
+LCD is the most common display technology and comes in many forms. LCD screen
+quality is defined by:
+
+- Resolution (lines and columns),
+- Spatial performance (dpi),
+- Color performance (color gamut),
+- Temporal performance (refresh rate),
+- Brightness and contrast ratio.
+
+Pros and cons:
+
+- good contrast and legibility,
+- very high animation capacity,
+- high energy consumption.
+
+## e-Paper
+
+Low interaction and maximum energy savings.
+
+<figure>
+
+![](epaper-example.svg)
+
+<figcaption>SafePass eBadge system with geolocation tracking.</figcaption>
+</figure>
+
+- Unlike conventional flat panel displays that emit light, an electronic paper
+  display reflects ambient light, like paper.
+- This makes it more comfortable to read.
+- It provides a wider viewing angle than most light-emitting displays.
+- An e-paper display can be read in direct sunlight without the image appearing
+  to fade.
+
+Pros and cons:
+
+- Very low energy use
+- Good legibility in low-interaction contexts
+- Very limited animation capacity
+
+## Touchscreen
+
+Touchscreens have been commonly used since 2007 and the introduction of the
+first iPhone.
+
+![](touch-screen-illustration.svg#center)
+
+- A touch screen combines an input device (touch panel) and an output device
+  (display).
+- The display can be a LCD or an e-paper display.
+- Touchscreens are used at large scale and allow users to learn interaction
+  patterns quickly.
+- To be effective, **the interface must be informed by commonly used devices
+  such as smartphones** ([Jakob’s law][jakobs-law]).
+
+Pros and cons:
+
+- A very common technology. Customers often try to interact with a screen by
+  touching it first.
+- High user expectations ([Jakob’s law][jakobs-law])
+- Not usable with gloves, except dedicated ones
+
+## Augmented Reality (AR)
+
+An emerging technology with growing relevance.
+
+![](augmented-reality-illustration.svg#center)
+
+Augmented reality (AR) has the potential to revolutionize equipment maintenance
+and repair by providing operators with real-time visual instructions and
+guidance directly overlaid onto the physical equipment.
+
+Through the superimposition of relevant information, such as high-fidelity
+diagrams, real-time risk assessments, and step-by-step procedures, AR can
+streamline workflows, enhance operational efficiency, and mitigate the potential
+for errors and safety hazards.
+
+[jakobs-law]: https://lawsofux.com/jakobs-law/

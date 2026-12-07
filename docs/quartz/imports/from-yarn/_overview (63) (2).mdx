@@ -1,0 +1,134 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: Multi-brand support
+sidebar_position: 140
+
+# Writing settings
+intent: Learn
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+
+# Content overview
+summary:
+  Quartz supports multiple brands by decoupling component logic from visual
+  identity, allowing brands to reuse the same component libraries while
+  expressing distinct looks through design tokens and asset packages.
+answersTo:
+  - Why does Quartz support multiple brands?
+  - How are brands decoupled from components?
+  - What packages does a brand need to provide?
+  - What are the mandatory vs optional brand packages?
+  - How are brand packages named and distributed?
+  - Which brands are currently available?
+  - How do I get started with brand packages?
+topics:
+  - Multi-brand architecture
+  - Design token decoupling
+  - Mandatory brand packages
+  - Optional brand packages
+  - Schneider Electric brand
+  - Generic brand template
+  - Brand package distribution
+---
+
+import IconHeader from '@site/src/IconHeader'
+
+<IconHeader icon="box-dotted-line">
+
+# Multi-brand support
+
+Quartz is designed from the start to power multiple brands with a single set of
+component libraries.
+
+</IconHeader>
+
+## Why multi-brand?
+
+Schneider Electric operates a portfolio of brands that each need their own
+visual identity. Without a shared foundation, every brand would require its own
+components, its own design assets, and its own maintenance effort &mdash;
+multiplying costs and diverging user experiences over time.
+
+By decoupling brand identity from component logic, Quartz lets every brand reuse
+the same battle-tested libraries while expressing a distinct look and feel. This
+means:
+
+- **Significant cost savings** &mdash; component development, testing, and
+  maintenance happen once and benefit every brand.
+- **Consistent UX across brands** &mdash; interaction patterns, accessibility,
+  and quality stay the same regardless of the visual identity applied on top.
+- **Faster brand launches** &mdash; creating a new brand is a matter of
+  producing a set of token and asset packages, not rebuilding a component
+  library.
+
+## How brands are decoupled from components
+
+Quartz components never embed colors, fonts, or icons directly. Instead, they
+reference abstract [design tokens][color] &mdash; CSS custom properties for
+[themes][], [platforms][], and other visual attributes. A brand is simply the
+concrete set of values assigned to those tokens.
+
+Swapping brands means swapping token packages. The component code stays
+untouched. This clean separation is what makes it possible to support many
+identities from one codebase.
+
+## What a brand provides
+
+Every brand must publish at least the following **mandatory** packages:
+
+- **Design tokens** &mdash; [theme][themes] and [platform][platforms]
+  stylesheets that define colors, spacing, sizing, and typography.
+- **Core icons** &mdash; a minimal icon set used internally by Quartz
+  components.
+
+On top of these, a brand can publish any number of **optional** packages:
+
+- Additional icon libraries (e.g. general-purpose or domain-specific icons)
+- Fonts
+- Logotypes
+- Illustrations and other visual assets
+
+All packages are distributed under the `@quartzds` NPM scope, prefixed with the
+brand short name (e.g. `@quartzds/se-tokens`, `@quartzds/se-icons-core`). In
+Figma, brand libraries follow the **`{brand} | {type} | {name}`** naming
+convention.
+
+## Available brands
+
+### Schneider Electric
+
+**The primary brand** at the core of Quartz Open. It is the only brand that is
+fully supported today, providing a complete set of design tokens (light and dark
+themes, desktop and mobile platforms), multiple icon libraries, signature fonts
+(Nunito for applications, Arial Rounded for websites), and logotype assets. See
+the [Schneider Electric brand page][se-brand] for details.
+
+### Generic brand (template)
+
+The Generic brand is an **open-source template** designed to help teams
+bootstrap new brand packages. It ships the minimum required assets &mdash;
+design tokens and core icons &mdash; with neutral styling, so you can fork it,
+apply your own identity, and publish a fully compatible brand without starting
+from scratch. See the [Generic brand page][generic-brand] for details.
+
+## Get started
+
+- **Browse** available brands and their assets &mdash; see [Brands][].
+- **Install** brand packages for your project &mdash; see the [Web platform
+  setup][web-setup] guide.
+- **Understand** how brand tokens feed into themes and platforms &mdash; see
+  [Theming support][themes] and [Multi-platform support][platforms].
+
+[brands]: /build/brands/
+[color]: /learn/design-essentials/color/
+[generic-brand]: /build/brands/generic/
+[platforms]: /learn/system-foundations/multi-platform/
+[se-brand]: /build/brands/schneider-electric/
+[themes]: /learn/system-foundations/themes/
+[web-setup]: /build/installation/web-platform-setup/

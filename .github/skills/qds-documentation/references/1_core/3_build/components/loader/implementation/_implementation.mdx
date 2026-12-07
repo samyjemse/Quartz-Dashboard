@@ -1,0 +1,67 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Writing settings
+intent: Use
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+
+# Content overview
+summary:
+  Implementation guide for the Loader component, covering importing, API
+  reference for properties, events, and methods.
+answersTo:
+  - How do I import the Loader component?
+  - What properties are available for Loader components?
+  - What events do Loader components emit?
+  - What methods are available for Loader components?
+  - How do I implement Loaders in my project?
+topics:
+  - Loader importing
+  - Properties API
+  - Events API
+  - Methods API
+  - Component implementation
+---
+
+import CherryPickComponent from '@site/src/CherryPickComponent'
+import stencilDocs from '@quartzds/core/docs.json'
+import StencilApiTable from '@site/src/StencilApiTable'
+
+## Importing
+
+<CherryPickComponent
+  importScriptName="qds-loader"
+  bundlerFunctionName="defineCustomElementQdsLoader"
+  frameworksComponentName="QdsLoader"
+></CherryPickComponent>
+
+## API
+
+### Properties
+
+<StencilApiTable
+  componentTag="qds-loader"
+  category="props"
+  data={stencilDocs}
+/>
+
+### Events
+
+<StencilApiTable
+  componentTag="qds-loader"
+  category="events"
+  data={stencilDocs}
+/>
+
+### Methods
+
+<StencilApiTable
+  componentTag="qds-loader"
+  category="methods"
+  data={stencilDocs}
+/>

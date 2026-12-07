@@ -1,0 +1,24 @@
+{
+  "minimum_segment_size": 5,
+  "sources": {
+    "scorecard": {
+      "mode": "local",
+      "path": "../data/scorecard.csv",
+      "id_column": "REPLACE_WITH_RESPONSE_ID_COLUMN"
+    }
+  },
+  "survey_mapping": {
+    "id_column": "REPLACE_WITH_RESPONSE_ID_COLUMN",
+    "nps": {
+      "column": "REPLACE_WITH_RECOMMENDATION_COLUMN",
+      "type": "recommendation",
+      "minimum": 0,
+      "maximum": 10
+    },
+    "satisfaction": {
+      "column": "REPLACE_WITH_SATISFACTION_COLUMN",
+      "minimum": 1,
+      "maximum": 5
+    }
+  }
+}

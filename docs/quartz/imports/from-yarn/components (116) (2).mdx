@@ -1,0 +1,266 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+intent: Discover
+
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+
+# Content overview
+summary:
+  Overview of the dropdown component, covering usage guidelines, anatomy, design
+  and writing guidelines with examples and best practices.
+answersTo:
+  - What is a dropdown component?
+  - When should I use a dropdown?
+  - What is the difference between dropdown and dialog?
+  - What is the difference between dropdown and tooltip?
+  - What is the anatomy of a dropdown?
+  - What are the design guidelines for dropdowns?
+  - What are the writing guidelines for dropdown labels?
+topics:
+  - Dropdown definition
+  - When to use dropdowns
+  - Dropdown vs dialog
+  - Dropdown vs tooltip
+  - Component anatomy
+  - Design guidelines
+  - Writing guidelines
+---
+
+import { TwoCols } from '@site/src/Columns'
+import { Careful, Do, Dont, Example } from '@site/src/DoDont'
+import StorybookComponentPreview from '@site/src/StorybookComponentPreview'
+
+> A dropdown allows users to select an option (or multiple options) from a list
+> that appears when a trigger element, such a button, is clicked. It can include
+> visual cues, like arrow icons or hover effects, and a clear indication of the
+> selected item. The dropdown opens on interaction and closes when an option is
+> chosen, or by clicking outside.
+
+<StorybookComponentPreview
+  component="dropdown"
+  story="dropdown"
+></StorybookComponentPreview>
+
+## General usage
+
+### When to use
+
+- When you need to display a list of actions or navigation links related to a
+  trigger element (like buttons or icons)
+- When space is limited, and displaying all options inline would clutter the
+  interface
+- For secondary or contextual actions that aren’t part of the main workflow
+- To improve clarity by grouping related commands or links under a single
+  trigger
+- For menus that should only appear on demand
+
+### Common mistakes
+
+<TwoCols>
+
+<div>
+
+#### Dropdown vs. dialog
+
+A dialog is a modal window that interrupts the user's main flow until they take
+action. A dropdown displays a list of options related to a trigger element. It’s
+integrated into the main user flow.
+
+</div>
+
+<div>
+
+#### Dropdown vs. tooltip
+
+The tooltip is passive. Dropdowns require interaction with the user.
+Additionally, the tooltip activates when hovering over an element; the dropdown
+only appears when clicking on a control component.
+
+</div>
+
+</TwoCols>
+
+## Anatomy
+
+Each Quartz component is built on the atomic design approach. Elements
+highlighted refer to nested components that come from Quartz Open.
+
+<figure className="qds-main-subsection qds-theme-light">
+
+![](anatomy.webp)
+
+<figcaption>Anatomy of the `qds-dropdown` component</figcaption>
+</figure>
+
+1. Container
+2. Header subsection (optional)
+3. Content subsection
+4. Footer subsection (optional)
+5. qds-title (optional)
+6. slot
+7. qds-divider
+
+## Guidelines
+
+:::info Images may not match actual Quartz components
+
+The guidelines demonstrate recommended and discouraged practices concerning the
+use of a component. They shouldn’t be viewed as templates.
+
+:::
+
+### Design guidelines
+
+#### Put related items together
+
+We recommend that you group similar elements together, and separate the distinct
+ones. This improves usability.
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-put-related-items-together.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-put-related-items-together.webp)
+
+</Do>
+
+</TwoCols>
+
+<TwoCols>
+
+<div>
+
+#### Place cancellations at the bottom
+
+Make sure that you put all potentially destructive actions (like delete, remove,
+cancel...) at the bottom of the list. This makes them distinct enough that the
+user is unlikely to pick them by accident.
+
+</div>
+
+<Example theme="light">
+
+![](neutral-place-cancellations-at-the-bottom.webp)
+
+</Example>
+
+</TwoCols>
+
+<TwoCols>
+
+<div>
+
+#### Avoid overlap
+
+The dropdown is a floating component. To avoid triggering an action by accident,
+make sure that it doesn’t overlap with its trigger element.
+
+</div>
+
+<Dont theme="light">
+
+![](dont-avoid-overlap.webp)
+
+</Dont>
+
+</TwoCols>
+
+### Writing guidelines
+
+Make sure to review the general guidelines for **Writing for User Interface**.
+
+#### Keep it short
+
+Single words or simple phrases should be enough for most dropdown labels.
+Whenever possible, avoid full sentences or long, compound phrases.
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-keep-it-short.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-keep-it-short.webp)
+
+</Do>
+
+</TwoCols>
+
+#### Keep it simple
+
+Your labels should be clear, concise and easy to understand. Go for plain
+language (like “get” instead of “obtain”). Avoid jargon, acronyms, idioms or
+phrasal verbs.
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-keep-it-simple.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-keep-it-simple.webp)
+
+</Do>
+
+</TwoCols>
+
+<TwoCols>
+
+<div>
+
+#### Keep it consistent
+
+Make sure that you write labels that are consistent grammatically. If you use a
+noun for one single-word label, use nouns for all of them.
+
+</div>
+
+<Dont theme="light">
+
+![](dont-keep-it-consistent.webp)
+
+</Dont>
+
+</TwoCols>
+
+#### Use sentence case
+
+To maintain consistency, accessibility, and readability, we recommend writing
+all dropdown labels and helper text in sentence case (“Buy now”) rather than
+title case (“Buy Now”).
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-use-sentence-case.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-use-sentence-case.webp)
+
+</Do>
+
+</TwoCols>

@@ -1,0 +1,152 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+intent: Use
+
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+---
+
+import { TwoCols } from '@site/src/Columns'
+import { Careful, Do, Dont, Example } from '@site/src/DoDont'
+import stencilDocs from '@quartzds/core/docs.json'
+import StencilApiTable from '@site/src/StencilApiTable'
+
+## Available component properties
+
+<StencilApiTable
+  componentTag="qds-progress-bar"
+  category="props"
+  data={stencilDocs}
+/>
+
+## Property details
+
+### Value
+
+The `value` property specifies how much of the task has been completed. It must
+be a valid floating point number between `0` and `max`, or between `0` and `1`
+if `max` is omitted. If this property isn't specified, the progress bar is
+**indeterminate**, indicating that an activity is ongoing with no indication of
+how long it is expected to take.
+
+```jsx live
+<div class="qds-controls qds-related">
+  <div>
+    {' '}
+    <qds-label text="Determinate:"></qds-label>
+    <qds-progress-bar value="0.7"></qds-progress-bar>
+  </div>
+  <div>
+    <qds-label text="Indeterminate:"></qds-label>
+    <qds-progress-bar></qds-progress-bar>
+  </div>
+</div>
+```
+
+### Max
+
+The `max` property specifies how much work the task in progress requires. `max`
+must have a value greater than `0` and be a valid floating point number. When
+omitted, `max` defaults to `1`.
+
+```jsx live
+<div class="qds-controls qds-related">
+  <div>
+    <qds-label text="With max:"></qds-label>
+    <qds-progress-bar value="70" max="100"></qds-progress-bar>
+  </div>
+  <div>
+    <qds-label text="Without max:"></qds-label>
+    <qds-progress-bar value="0.7"></qds-progress-bar>
+  </div>
+</div>
+```
+
+### Size
+
+Progress bars follow the transversal [control size][size-principle] principles.
+Use the `standard` size unless you're in one of the specific contexts described
+on that page.
+
+```jsx live
+<div class="qds-controls qds-related">
+  <div class="qds-controls qds-related w-[200px]">
+    <qds-label size="small" text="Small size:"></qds-label>
+    <qds-progress-bar size="small" value="0.5"></qds-progress-bar>
+  </div>
+  <div class="qds-controls qds-related w-[200px]">
+    <qds-label text="Standard size:"></qds-label>
+    <qds-progress-bar value="0.5"></qds-progress-bar>
+  </div>
+  <div class="qds-controls qds-related w-[200px]">
+    <qds-label size="large" text="Large size:"></qds-label>
+    <qds-progress-bar size="large" value="0.5"></qds-progress-bar>
+  </div>
+</div>
+```
+
+## Themes and responsiveness
+
+Quartz offers different modes to customize the component’s appearance:
+
+- two collections with four modes for different **platforms**
+- two modes for **themes**.
+
+:::tip Figma tip
+
+In Figma, the mode change is done via the Apply variable mode icon button within
+the Appearance section in the right-hand panel:
+
+![](figma-tip-variable-mode.webp)
+
+:::
+
+### Platforms
+
+Quartz offers distinct desktop and mobile versions of its components for
+improved accessibility and usability. The differences include: spacing, gaps,
+padding, font sizes, trigger sizes, etc.
+
+<TwoCols>
+  
+<Example chipText='Smartphone • 320–767px' chipIcon='mobile-phone' contentClassName="qds-platform-mobile" theme="light">
+
+![](https://placehold.co/322x200/webp?text=Smartphone%0Acode%20example)
+
+</Example>
+
+<Example chipText='Desktop • > 1280px' chipIcon='laptop-front' theme="light">
+
+![](https://placehold.co/322x200/webp?text=Desktop%0Acode%20example)
+
+</Example>
+
+</TwoCols>
+
+### Themes
+
+Quartz components are available in both Light and Dark mode for all their
+variants.
+
+<TwoCols>
+
+<Example chipText='Light'  chipIcon='sun' theme="light">
+
+![](https://placehold.co/322x200/webp?text=Light%20theme%0Acode%20example)
+
+</Example>
+
+<Example chipText='Dark'  chipIcon='moon' theme="dark">
+
+![](https://placehold.co/322x200/black/gray/webp?text=Dark%20theme%0Acode%20example)
+
+</Example>
+
+</TwoCols>
+
+[size-principle]: /learn/design-essentials/controls#size/

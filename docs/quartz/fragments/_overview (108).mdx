@@ -1,0 +1,306 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+intent: Discover
+
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+
+# Content overview
+summary:
+  Overview of the chip component, covering usage guidelines, anatomy, design and
+  writing guidelines with examples and best practices.
+answersTo:
+  - What is a chip component?
+  - When should I use chips?
+  - What is the difference between chip and tag?
+  - What is the difference between chip and badge?
+  - What is the anatomy of a chip?
+  - What are the design guidelines for chips?
+  - What are the writing guidelines for chip labels?
+topics:
+  - Chip definition
+  - When to use chips
+  - Chip vs tag
+  - Chip vs badge
+  - Component anatomy
+  - Design guidelines
+  - Writing guidelines
+---
+
+import { TwoCols } from '@site/src/Columns'
+import { Careful, Do, Dont, Example } from '@site/src/DoDont'
+import StorybookComponentPreview from '@site/src/StorybookComponentPreview'
+
+> The chip is an interactive element that allows users to make a selection from
+> a list of options. It’s also used to display items like filters or tags.
+
+<StorybookComponentPreview
+  component="chip"
+  story="chip"
+></StorybookComponentPreview>
+
+## General usage
+
+### When to use
+
+- To display selected items from a list (like filters or categories)
+- To show user-generated content (e.g. user interests, skills)
+- To allow users to remove or modify selections quickly
+
+### Common mistakes
+
+<TwoCols>
+
+<div>
+
+#### Chip vs. tag
+
+Tags are typically static and non-interactive. Chips can be interactive
+(removable, selectable, etc.).
+
+</div>
+
+<div>
+
+#### Chip vs. badge
+
+Badges (like counters or indicators) are used to display counts or statuses.
+They’re not interactive.
+
+</div>
+
+</TwoCols>
+
+## Anatomy
+
+Each Quartz component is built on the atomic design approach. Elements
+highlighted refer to nested components that come from Quartz Open.
+
+<figure className="qds-main-subsection qds-theme-light">
+
+![](anatomy.webp)
+
+<figcaption>Anatomy of the `qds-chip` component</figcaption>
+</figure>
+
+1. Container
+2. Icon (optional)
+3. Text
+4. Focus ring
+5. Check icon
+6. qds-mini-button
+
+## Guidelines
+
+:::info Images may not match actual Quartz components
+
+The guidelines demonstrate recommended and discouraged practices concerning the
+use of a component. They shouldn’t be viewed as templates.
+
+:::
+
+### Design guidelines
+
+#### Maintain consistent sizing
+
+Keep your chips the same size to ensure visual harmony and a consistent reading
+experience.
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-maintain-consistent-sizing.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-maintain-consistent-sizing.webp)
+
+</Do>
+
+</TwoCols>
+
+<TwoCols>
+
+<div>
+
+#### Use appropriate icons
+
+Clear, familiar iconography is important to help represent the purpose and
+result of the action. Avoid abstract, gimmicky icons to minimize the risk of
+confusion.
+
+</div>
+
+<Example theme="light">
+
+![](neutral-use-appropriate-icons.webp)
+
+</Example>
+
+</TwoCols>
+
+<TwoCols>
+
+<div>
+
+#### Enable checking chips for selections
+
+Unlike the checkbox, the "checkable" chip is designed for multiple choice
+without needing to validate a selection.
+
+</div>
+
+<Example theme="light">
+
+![](neutral-enable-checking-chips-for-selections.webp)
+
+</Example>
+
+</TwoCols>
+
+<TwoCols>
+
+<div>
+
+#### Use closable chips with selector
+
+The "closable" chip is typically related to selections, such as filters. The
+“close” icon on a chip should only appear after the choice represented by the
+chip is selected.
+
+</div>
+
+<Example theme="light">
+
+![](neutral-use-closable-chips-with-selector.webp)
+
+</Example>
+
+</TwoCols>
+
+<TwoCols>
+
+<div>
+
+#### Truncate with tooltips
+
+Your labels should be short (one to three words max). If the label does exceed a
+certain length, apply truncation with an ellipsis (“...”). A tooltip will
+display the full text on hover, in focus states, and for the long press on
+mobile.
+
+:::info
+
+The tooltip has set default behavior. It should be placed according to the
+component's position.
+
+:::
+
+</div>
+
+<Example theme="light">
+
+![](neutral-truncate-with-tooltips.webp)
+
+</Example>
+
+</TwoCols>
+
+### Writing guidelines
+
+#### Keep it short
+
+Single words or simple phrases should be enough for most chips. Whenever
+possible, avoid full sentences or long, compound phrases.
+
+**Note:** This does not apply to user-generated chips. If the user types in a
+full sentence, the chip should reflect that.
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-keep-it-short.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-keep-it-short.webp)
+
+</Do>
+
+</TwoCols>
+
+#### Separate multiple items
+
+Don’t put multiple separate entities in a single chip. If you find yourself
+putting things together that could work as standalone chips, separate them.
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-separate-multiple-items.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-separate-multiple-items.webp)
+
+</Do>
+
+</TwoCols>
+
+#### Avoid punctuation
+
+Much like tags, chips shouldn’t contain any punctuation at all. Don’t use
+periods, commas, em-dashes or hyphens. Separate more complex chip labels into
+their own chips.
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-avoid-punctuation.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-avoid-punctuation.webp)
+
+</Do>
+
+</TwoCols>
+
+#### Use sentence case
+
+Start your chip labels with a capital letter to improve readability. This helps
+make each chip visually and cognitively distinct. Don’t write them in
+all-capitals or title case, unless the chip label contains proper nouns.
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-use-sentence-case.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-use-sentence-case.webp)
+
+</Do>
+
+</TwoCols>

@@ -1,0 +1,301 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: Segmented Control
+
+# Writing settings
+intent: Use
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+
+# Content overview
+summary:
+  Learn how to use segmented controls to switch between closely related views or
+  options, including selection rules, limits, and differences from tabs.
+answersTo:
+  - What is a segmented control?
+  - When should I use a segmented control?
+  - When should I avoid using a segmented control?
+  - How does a segmented control differ from tabs?
+  - How many segmented items should I include?
+  - How do selected and disabled segmented items behave?
+  - Which properties are important on qds-segmented and qds-segmented-item?
+topics:
+  - Segmented control
+  - Option switching
+  - View selection
+  - Tabs comparison
+  - Disabled states
+  - Selected states
+  - Component properties
+---
+
+import stencilDocs from '@quartzds/websites/docs.json'
+import CherryPickComponent from '@site/src/CherryPickComponent'
+import StencilApiTable from '@site/src/StencilApiTable'
+import StorybookComponentPreview from '@site/src/StorybookComponentPreview'
+
+import ApplyWebsitesStyles from '@site/src/ApplyWebsitesStyles'
+
+<ApplyWebsitesStyles />
+
+> A **segmented control** is a linear set of options which is used to switch
+> between options or views of similar or related content. Only one segment can
+> be selected at a time.
+
+Two components are needed: `<qds-segmented>` that contains the items and
+`<qds-segmented-item>`.
+
+## Overview
+
+### Segmented item
+
+Segmented items should be contained in a `qds-segmented` component.
+
+<StorybookComponentPreview
+  component="segmented-item"
+  prism="websites"
+  story="segmented-item"
+></StorybookComponentPreview>
+
+## Common usage
+
+### When to use
+
+- Use with a limited set of options, usually between 2 to 5\*.
+- Use a segmented control to provide closely related choices that affect an
+  object, state, or view.
+- Use to display the same information in different views (e.g. list view vs card
+  view).
+- Make a single selection used in place of a radio button or dropdown.
+
+:::careful Crucial information necessary for users to succeed.
+
+There is an edge case when segmented control contains more than 5 items. It can
+be used only on Desktop. For mobile consider using dropdown.
+
+:::
+
+### When not to use
+
+- Don't use when the set of options is variable or can change dynamically based
+  on user input or system conditions.
+- Don't use for navigating between different sections or views of the website.
+  For this purpose consider using tabs.
+- Don't use if each segment contain unique content that can not be found in
+  other segment. Use [tabs][] instead.
+- For binary actions, such as "yes/no" use a switch instead of a segmented
+  button.
+
+### Segmented control vs. tabs
+
+Tapping a tab reveal new content. Usually, content within one tab doesn't live
+inside another.
+
+Tapping a segmented control will filter a smaller content segment in the current
+view or change its presentation. Content in one segment is likely to exist in
+another.
+
+## Properties
+
+The following properties are indeed needed for the `qds-segmented-item`.
+
+:::important `qds-segmented` need a single property `label` used to add a
+descriptive label `aria-label` to the whole group.
+
+:::
+
+### Selected
+
+Whether or not the segmented item is selected.
+
+```jsx live
+<qds-segmented label="States example">
+  <qds-segmented-item importance="emphasized" text="Selected" selected />
+  <qds-segmented-item importance="standard" text="Default" />
+  <qds-segmented-item importance="standard" text="Disabled" disabled />
+</qds-segmented>
+```
+
+### Disabled
+
+Use the `disabled` attribute to disable a segment item. Clicks will be
+suppressed until the disabled state is removed.
+
+### Text
+
+The `text` property sets the label displayed in the button.
+
+```jsx live
+<qds-segmented label="Graphic views of progress and status">
+  <qds-segmented-item text="List view" selected />
+  <qds-segmented-item text="Dashboard view" />
+</qds-segmented>
+```
+
+### Icon
+
+Use the `icon-name` property to display an icon on the segment. Quartz will look
+into the `default` icon library unless you specify another library using the
+`icon-library` property.
+
+See the [Usage > Icons][] instructions for more details.
+
+```jsx live
+<qds-segmented label="Graphic views of progress and status">
+  <qds-segmented-item text="List view" icon-name="list-bullets" selected />
+  <qds-segmented-item text="Dashboard view" icon-name="squares-checked" />
+</qds-segmented>
+```
+
+Setting an `icon-only` to true will make the button show only an icon and the
+text on a tooltip.
+
+```jsx live
+<qds-segmented label="Graphic views of progress and status">
+  <qds-segmented-item
+    text="List view"
+    icon-name="list-bullets"
+    icon-only="true"
+    selected
+  />
+  <qds-segmented-item
+    text="Dashboard view"
+    icon-name="squares-checked"
+    icon-only="true"
+  />
+</qds-segmented>
+```
+
+### Size
+
+Segmented items follow the transversal [control size][size-principle]
+principles.
+
+The size of the segmented control depends on the layout and hierarchical level.
+Make sure segmented buttons have adequate margins from the edge of the viewport
+or frame.
+
+There are 3 height sizes for the segmented control: `small`, `standard`, and
+`large`. Choose a size that best fits your layout's density.
+
+```jsx live
+<div className="qds-controls qds-related">
+  <div className="qds-controls qds-related flex flex-row">
+    <qds-label inline text="Standard size:" />
+    <qds-segmented label="States and size example">
+      <qds-segmented-item importance="emphasized" text="Selected" selected />
+      <qds-segmented-item importance="standard" text="Default" />
+      <qds-segmented-item importance="standard" text="Disabled" disabled />
+    </qds-segmented>
+  </div>
+  <div className="qds-controls qds-related flex flex-row">
+    <qds-label inline size="large" text="Large size:" />
+    <qds-segmented label="States and size example">
+      <qds-segmented-item
+        importance="emphasized"
+        text="Selected"
+        size="large"
+        selected
+      />
+      <qds-segmented-item importance="standard" text="Default" size="large" />
+      <qds-segmented-item
+        importance="standard"
+        text="Disabled"
+        size="large"
+        disabled
+      />
+    </qds-segmented>
+  </div>
+  <div className="qds-controls-small qds-related flex flex-row">
+    <qds-label inline size="small" text="Small size:" />
+    <qds-segmented label="States and size example">
+      <qds-segmented-item
+        importance="emphasized"
+        text="Selected"
+        size="small"
+        selected
+      />
+      <qds-segmented-item importance="standard" text="Default" size="small" />
+      <qds-segmented-item
+        importance="standard"
+        text="Disabled"
+        size="small"
+        disabled
+      />
+    </qds-segmented>
+  </div>
+</div>
+```
+
+## General guidance
+
+- **Avoid crowding the segments** with too many options.
+- Use **clear and short phrases** for segment labels. Preferably use nouns or
+  nous phrases for labels.
+- Pay attention to the **width** of the segmented control. Don't allow segment
+  to wrap to a new line.
+- If icons are used without a label they must **clearly communicate their
+  meaning**.
+- **Be consistent** with the way visual cues are used in each segment.
+- All icons should be of the **same style** (filled or outline).
+
+### Content
+
+- As much as possible, use content with a **similar size in each segment**.
+  Avoid mixing long copy and short copy.
+- Text in segmented control should **never wrap or truncate**. Consider using
+  dropdown or radio button instead.
+- If control fit into the layout width on Desktop, but doesn't fit on Tablet
+  and/or Mobile, **replace it with dropdown** or consider using another control.
+- If there are **5+ segments** that don't fit into the layout width **consider
+  using another control**.
+
+## Importing
+
+<CherryPickComponent component="QdsWebSegmented" prism="websites" />
+<CherryPickComponent component="QdsWebSegmentedItem" prism="websites" />
+
+## Platforms
+
+Segmented control component is designed two platforms `mobile / desktop`.
+
+## Mobile view
+
+Segments should not wrap to the new line. If there are too many segments that
+don't fit into the screen width the dropdown menu appears that allows to switch
+between segments.
+
+Segmented control might not be needed on Mobile due to layout change. e.g.
+Switch between product view is not needed on Mobile.
+
+## Anatomy
+
+![Segmented Control Anatomy](segmented-control-anatomy.svg)
+
+## Component reference
+
+### `qds-segmented`
+
+<StencilApiTable
+  componentTag="qds-segmented"
+  category="props"
+  data={stencilDocs}
+/>
+
+### `qds-segmented-item`
+
+<StencilApiTable
+  componentTag="qds-segmented-item"
+  category="props"
+  data={stencilDocs}
+/>
+
+[size-principle]: /learn/design-essentials/controls#size/
+[tabs]: /build/components/tabbar
+[Usage > Icons]: /build/usage/icons/#icon-properties-in-components/

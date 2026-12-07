@@ -1,0 +1,434 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: Typography
+sidebar_position: 220
+
+# Writing settings
+intent: Learn
+voice: Authoritative
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+
+# Content overview
+summary:
+  Covers typography guidelines including signature fonts (Nunito), system fonts,
+  paragraph styles (alignment, spacing, line length), and title hierarchy with
+  proper usage rules.
+answersTo:
+  - What is the signature font for digital applications?
+  - What system fonts are used on different platforms?
+  - How should paragraph text be aligned?
+  - What are the guidelines for line length in body text?
+  - What is the structure of a title group?
+  - What are the allowed combinations for title elements?
+  - How should emphasis be used in titles?
+topics:
+  - Signature font (Nunito)
+  - System fonts
+  - Paragraph alignment
+  - Line length
+  - Title hierarchy
+  - Title components
+  - Capitalization rules
+---
+
+import IconHeader from '@site/src/IconHeader'
+import { TwoCols, ThreeCols } from '@site/src/Columns'
+import Card from '@site/src/Card'
+import { Do, Dont } from '@site/src/DoDont'
+
+import BannerFont from './banner-font.jpg'
+import BannerParagraph from './banner-paragraph.jpg'
+import BannerTitles from './banner-titles.jpg'
+
+<IconHeader icon="letter-b-bold">
+
+# Typography
+
+Typography is a means of visually communicating the purpose and message of an
+application.
+
+An appropriate typographic style and visual hierarchy help present the most
+important content and guide users toward the most relevant information.
+
+</IconHeader>
+
+<ThreeCols>
+  <Card heroImage={BannerFont} title="Fonts" href="#fonts">
+    List of authorized fonts, where to use them, and where to get them.
+  </Card>
+  <Card
+    heroImage={BannerParagraph}
+    title="Paragraph styles"
+    href="#paragraph-styles"
+  >
+    Recommended practices for working with paragraph text.
+  </Card>
+  <Card heroImage={BannerTitles} title="Titles" href="#titles">
+    Styles defined for Titles and the Title Group, and the different options by
+    content hierarchy type.
+  </Card>
+</ThreeCols>
+
+## Fonts
+
+### Signature font
+
+The standard font for all digital applications is [Nunito][nunito-google].
+
+The simplicity of Nunito ensures that typography does not distract from content
+or message. Its rounded shapes add a softer, more human feel and echo the style
+of our pictographic language:
+
+<figure>
+
+![](nunito-sample.svg)
+
+  <figcaption>Preview of the Nunito font.</figcaption>
+</figure>
+
+Nunito is used in application names, content titles, and components across all
+platforms and devices.
+
+See the [Brand identity setup][brand-setup] page for details about how to set up
+and use Nunito in your projects.
+
+### System fonts
+
+System fonts are fonts that are already available on the user's device. This has
+several benefits:
+
+- They are optimized for legibility on their target devices.
+- They are neutral and familiar to the reader, which is ideal for prose content.
+- They do not need to be downloaded, which reduces the footprint of the
+  application.
+
+The font used depends on the operating system:
+
+- on iOS, iPad OS, macOS and tvOS: [SF Pro][apple-fonts], a neutral, flexible,
+  sans-serif typeface, supporting over 150 languages across Latin, Greek, and
+  Cyrillic scripts.
+- on Android: [Roboto][roboto-google], optimized for a more natural reading
+  rhythm, supporting Latin, Greek (partial) and Cyrillic scripts.
+- on Windows: [Segoe UI][segoe-ui-ms], an extended sans-serif font family
+  supporting many different languages.
+
+<figure>
+
+![](system-fonts.svg)
+
+  <figcaption>
+    Preview of the main system fonts (SF Pro, Roboto, Segoe UI).
+  </figcaption>
+</figure>
+
+### Special cases
+
+- **Arial Rounded MT Pro**\
+  Used for the **se.com web platform only**. Never use Arial Rounded and Arial
+  in other digital content. See the [Typography page][typography] on the global
+  brand portal for more about Arial Rounded MT Pro .
+- **Noto fonts**\
+  When Nunito is not supported for your targeted language (e.g. Arabic, Chinese,
+  Cyrillic, Greek, Korean, Thai, etc.), you can use the [Noto
+  fonts][noto-google] as an alternative.
+
+## Paragraph styles
+
+Using the correct paragraph styles creates text blocks that are both readable
+and visually balanced.
+
+### Paragraph alignment
+
+Never justify text. For the Latin alphabet, prefer left alignment over centered
+alignment and use full line breaks between paragraphs.
+
+<TwoCols>
+  <Dont
+    instructions="Centered text is more difficult to read on content exceeding 3 lines"
+    contentClassName="text-center"
+  >
+
+    Let all these things just sort of happen. Automatically, all of these
+    beautiful, beautiful things will happen. Each highlight must have its own
+    private shadow. The sun wouldn't forget them.
+
+  </Dont>
+  <Do instructions="Left-aligned text is recommended for Latin characters.">
+    Let all these things just sort of happen. Automatically, all of these
+    beautiful, beautiful things will happen. Each highlight must have its own
+    private shadow. The sun wouldn't forget them.
+  </Do>
+</TwoCols>
+
+### Spacing
+
+The leading (line height) has been defined to keep the alignment on our 4 px
+grid. Do not change the leading and tracking values.
+
+<TwoCols>
+  <Dont instructions="Do not customize the text settings."
+  contentClassName="qds-main-section qds-related">
+
+    {/* prettier-ignore-start */}
+
+    <p style={{ lineHeight: '100%' }}>Let all these things just sort of happen.
+      Automatically, all of these beautiful, beautiful things will happen.</p>
+    <p style={{ lineHeight: '200%' }}>Let all these things just sort of happen.
+      Automatically, all of these beautiful, beautiful things will happen.</p>
+
+    {/* prettier-ignore-end */}
+
+  </Dont>
+  <Do
+    contentClassName="justify-center"
+    instructions="Follow the pre-defined leading and tracking."
+    contentClassName="qds-main-section qds-related">
+
+    Let all these things just sort of happen. Automatically, all of these
+    beautiful, beautiful things will happen. Each highlight must have its own
+    private shadow. The sun wouldn't forget them.
+
+  </Do>
+</TwoCols>
+
+### Body text line length
+
+To avoid the drawbacks of lines that are too long or too short, keep body text
+within a range of 45 to 90 characters per line, including spaces.
+
+:::tip Tailwind utility class
+
+Use the [`max-w-prose`][tailwind-max-w-prose] utility class from the optional
+[`@quartzds/tailwind-preset`][tailwind-preset] package to get automatic
+character-based width (see example below).
+
+:::
+
+<Dont
+  contentClassName="items-center"
+  instructions="Have too short or too long text lines."
+  contentClassName="qds-main-section qds-related">
+
+{/* prettier-ignore-start */}
+
+<p style={{ width: '20rem' }}>Let all these things just sort of happen. 
+Automatically, all of these beautiful, beautiful things will happen. 
+Each highlight must have its own private shadow. The sun wouldn't forget them.</p>
+
+{/* prettier-ignore-end */}
+
+Let all these things just sort of happen. Automatically, all of these beautiful,
+beautiful things will happen. Each highlight must have its own private shadow.
+The sun wouldn't forget them.
+
+</Dont>
+<Do
+  contentClassName="items-center"
+  instructions="Keep the number of characters between 45 and 90 per line."
+  contentClassName="qds-main-section qds-related">
+
+{/* prettier-ignore-start */}
+
+<p className="max-w-prose">Let all these things just sort of happen. 
+Automatically, all of these beautiful, beautiful things will happen. 
+Each highlight must have its own private shadow. The sun wouldn't forget them.</p>
+
+{/* prettier-ignore-end */}
+
+</Do>
+
+## Titles
+
+Titles can be used at the top of most content groupings inside the screen.
+
+Quartz provides the [Title component][qds-title] which takes care of the
+formatting and sophisticated layout of titles, including multiline content and
+proper icon positioning.
+
+A title group is made up of:
+
+- the mandatory **title** summarizes the related content using as few words as
+  possible;
+- the optional **subtitle** provides additional information;
+- the **kicker** is a short phrase that precedes the title, which can be used to
+  present a classification;
+- a **pictogram** can be added on the left of the main title to provide
+  additional visual cues.
+
+<figure>
+  <div className="qds-main-subsection items-center">
+    <qds-title
+      layer="main"
+      level="section"
+      kicker="The kicker reminds of the classification"
+      subtitle="The subtitle provides additional information"
+      icon-name="paper-airplane"
+    >
+      The title provides the main information
+    </qds-title>
+  </div>
+  <figcaption>Preview of the Title group structure</figcaption>
+</figure>
+
+### Title hierarchy
+
+Rather than providing a flat list of title levels, Quartz organizes titles along
+the standard [content hierarchy][content-hierarchy] at the heart of its visual
+language. The [Title component][qds-title] parameter names and values thus
+follow this **layer/level** hierarchy.
+
+From a technical perspective, the [Title's `tag` parameter][qds-title-tag] lets
+developers decide which HTML tag is used underneath, independently from the
+layer/level settings. This is important to follow the [HTML section headings
+recommendations][mdn-headings] enabling [good accessibility of
+headings][wai-headings] in a page.
+
+### Allowed combinations
+
+- The icon, subtitle and kicker are always used **in addition to** the title and
+  can be hidden individually.
+- **Never hide the title** while keeping the icon, kicker or subtitle.
+
+<Dont instructions="Omit the title.">
+  <div class="qds-main-subsection">
+    <qds-title
+      layer="main"
+      level="subsection"
+      kicker="A kicker alone"
+    ></qds-title>
+  </div>
+  <div class="qds-main-subsection">
+    <qds-title
+      layer="main"
+      level="subsection"
+      subtitle="A subtitle alone"
+    ></qds-title>
+  </div>
+  <div class="qds-main-subsection">
+    <qds-title
+      layer="main"
+      level="subsection"
+      kicker="A kicker"
+      subtitle="And a subtitle, without title"
+    ></qds-title>
+  </div>
+</Dont>
+
+<Do instructions="Use any combination of options, as long as the title is always provided.">
+  <div class="qds-main-subsection">
+    <qds-title level="subsection">A title alone is fine</qds-title>
+  </div>
+  <div class="qds-main-subsection">
+    <qds-title layer="main" level="subsection" kicker="A kicker">
+      With a title
+    </qds-title>
+  </div>
+  <div class="qds-main-subsection">
+    <qds-title
+      layer="main"
+      level="subsection"
+      subtitle="With a subtitle is convenient"
+    >
+      A title
+    </qds-title>
+  </div>
+  <div class="qds-main-subsection">
+    <qds-title
+      layer="main"
+      level="subsection"
+      kicker="A kicker"
+      subtitle="And a subtitle for maximum expressiveness"
+    >
+      With a title
+    </qds-title>
+  </div>
+</Do>
+
+### Capitalization
+
+- For the title, use normal sentence capitalization.
+- Prefer short titles and keep the text on one line as much as possible.
+- Avoid ALL-CAPS everywhere or any other form of capitalization.
+
+### Emphasis
+
+- Emphasis can only be used on the main title and is forbidden on the subtitle
+  and kicker.
+- When emphasizing words, always keep styles to a minimum to avoid interrupting
+  the reader and adding noise.
+- Never emphasize the entire title.
+
+<TwoCols>
+  <Dont instructions="Emphasize all the words of the title">
+    <div class="qds-main-subsection items-start">
+      <qds-title
+        layer="main"
+        level="subsection"
+        kicker="Kicker can't be emphasized"
+        subtitle="Subtitle can't be emphasized"
+        icon-name="gauge"
+      >
+        <strong>A title with all words emphasized</strong>
+      </qds-title>
+    </div>
+  </Dont>
+  <Do instructions="Limit emphasis to a few words.">
+    <div class="qds-main-subsection">
+      <qds-title
+        layer="main"
+        level="subsection"
+        kicker="A kicker"
+        subtitle="A subtitle providing details"
+        icon-name="gauge"
+      >
+        Emphasize only the <strong>main information</strong>
+      </qds-title>
+    </div>
+  </Do>
+</TwoCols>
+
+:::soon
+
+### Color
+
+- Only emphasized title elements can be colored.
+- The only colors allowed are the status colors, as described in the Feedback
+  design patterns page.
+- Never use more than one status color per title.
+- If the title conveys a status, the icon can take the status color.
+
+<figure>
+
+![](title-with-status.svg)
+
+  <figcaption>
+    Status color applied on the emphasized title words and associated icon.
+  </figcaption>
+</figure>
+
+This cannot be achieved yet in code, only in Figma.
+
+:::
+
+[nunito-google]:
+  https://fonts.google.com/specimen/Nunito?query=nunito&noto.query=nunito
+[brand-setup]: /build/brands/
+[apple-fonts]: https://developer.apple.com/fonts/
+[roboto-google]: https://fonts.google.com/specimen/Roboto
+[segoe-ui-ms]: https://learn.microsoft.com/en-us/typography/font-list/segoe-ui
+[typography]: https://brand.se.com/content/typography
+[noto-google]: https://fonts.google.com/noto
+[tailwind-max-w-prose]: https://tailwindcss.com/docs/max-width#reading-width
+[tailwind-preset]: https://www.npmjs.com/package/@quartzds/tailwind-preset
+[qds-title]: /build/components/title/
+[content-hierarchy]: /learn/design-essentials/content-hierarchy/
+[qds-title-tag]: /build/components/title#setting-html-heading-level/
+[mdn-headings]:
+  https://developer.mozilla.org/en-US/docs/Web/HTML/Element/Heading_Elements
+[wai-headings]: https://www.w3.org/WAI/tutorials/page-structure/headings/

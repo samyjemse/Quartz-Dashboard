@@ -1,0 +1,136 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: Multi-platform support
+sidebar_position: 130
+
+# Writing settings
+intent: Learn
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+
+# Content overview
+summary:
+  Quartz adapts components to different device classes through platform tokens
+  that control spacing, gaps, sizing, and typography, supporting desktop,
+  tablet, and mobile form factors.
+answersTo:
+  - What is a platform in Quartz?
+  - Which platforms does Quartz support?
+  - Why is multi-platform support important?
+  - How do platforms differ from themes?
+  - How do you apply a platform in code?
+  - How are platform tokens used in Figma?
+  - How does Quartz handle different device classes?
+topics:
+  - Platform tokens
+  - Desktop, tablet, and mobile platforms
+  - Spacing and sizing adaptation
+  - Platform vs theme distinction
+  - Figma platform variables
+  - Runtime platform switching
+  - Cross-device consistency
+---
+
+import IconHeader from '@site/src/IconHeader'
+
+<IconHeader icon="arrows-horizontal-line-vertical">
+
+# Multi-platform support
+
+Quartz adapts every component to the device it runs on, so a single design
+scales from desktop monitors to mobile screens.
+
+</IconHeader>
+
+## What is a platform?
+
+A platform is a set of design tokens that controls the structural properties of
+the interface: [spacing][], gaps, paddings, sizing, and [typography][]. While
+[themes][] define the color palette, platforms define the physical dimensions
+that make components comfortable to read and interact with on a given device
+class.
+
+Quartz ships with the following platforms:
+
+- **Desktop** &mdash; screens &ge; 1025 px wide.
+- **Tablet** &mdash; screens between 601 px and 1024 px wide.
+- **Mobile** &mdash; screens &le; 600 px wide.
+
+:::tip Quartz is a _desktop-first_ Design System
+
+Components are primarily designed for desktop, then adapted for smaller screens.
+
+:::
+
+## Why multi-platform support matters
+
+### Adapting to the user's device
+
+Users interact with Schneider Electric products on workstations, tablets on the
+factory floor, and phones in the field. Each device has different screen real
+estate, pointer precision, and touch-target requirements. Platform tokens
+automatically adjust spacing, font sizes, and control dimensions so the
+interface stays usable everywhere.
+
+### One codebase, every form factor
+
+Because platform differences are expressed as swappable token sets rather than
+ad-hoc CSS overrides, a single codebase supports all device classes. Switching
+from Desktop to Mobile is a token swap rather than a redesign.
+
+### Consistency with theming
+
+Platforms work hand-in-hand with [themes][]. Together they form the two
+dimensions of appearance: themes control color, platforms control structure.
+Both are delivered as [brand assets][brands] and can be changed independently at
+runtime.
+
+## How it works
+
+Each [brand][brands] publishes platform tokens as CSS custom properties through
+dedicated packages (e.g. `@quartzds/se-tokens`). Platform styles live alongside
+theme styles.
+
+### In Figma
+
+Platform tokens are exposed as **Figma variables** organized under the
+**Platform** variable mode. Select any frame, open the **Appearance** panel, and
+switch the Platform mode to see every spacing, sizing, and typography value
+update at once. Combined with the Theme mode, you can preview any device-theme
+combination without duplicating frames.
+
+### In code
+
+Apply a platform at runtime with the `setPlatform()` helper:
+
+```js
+import { setPlatform } from '@quartzds/core'
+
+setPlatform('desktop')
+```
+
+You can also detect the viewport and react to changes using media queries, so
+the platform follows the user's device automatically. See [Themes and
+platforms][themes-platforms] for complete code examples.
+
+## Get started
+
+- **Install** platform tokens for your brand &mdash; see the [Web platform
+  setup][web-setup] guide.
+- **Apply** a platform and switch dynamically &mdash; see [Themes and
+  platforms][themes-platforms] for Figma and code instructions.
+- **Learn** how spacing and sizing tokens are organized &mdash; see [Spacing][]
+  and [Typography][].
+
+[brands]: /build/brands/
+[spacing]: /learn/design-essentials/spacing/
+[themes]: /learn/system-foundations/themes/
+[themes-platforms]: /build/usage/themes-platforms/
+[typography]: /learn/design-essentials/typography/
+[web-setup]: /build/installation/web-platform-setup/

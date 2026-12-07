@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: © 2024 Schneider Electric
+#
+# SPDX-License-Identifier: Apache-2.0
+
+SPDX-PackageDownloadLocation = "NOASSERTION"
+SPDX-PackageName = "Quartz dashboard"
+version = 1
+
+[[annotations]]
+SPDX-FileCopyrightText = "© 2024 Schneider Electric"
+SPDX-License-Identifier = "Apache-2.0"
+path = [
+  "**.json",
+  "**.png",
+  ".yarnrc.yml",
+  "yarn.lock",
+]
+precedence = "aggregate"

@@ -1,0 +1,155 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+intent: Use
+
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+---
+
+import stencilDocs from '@quartzds/core/docs.json'
+import StencilApiTable from '@site/src/StencilApiTable'
+import CherryPickComponent from '@site/src/CherryPickComponent'
+
+## Importing
+
+<CherryPickComponent component="QdsTitle"></CherryPickComponent>
+
+## API
+
+### Properties
+
+<StencilApiTable componentTag="qds-title" category="props" data={stencilDocs} />
+
+### Events
+
+<StencilApiTable
+  componentTag="qds-title"
+  category="events"
+  data={stencilDocs}
+/>
+
+### Methods
+
+<StencilApiTable
+  componentTag="qds-title"
+  category="methods"
+  data={stencilDocs}
+/>
+
+## Implementation tips
+
+### Setting HTML heading level
+
+As
+[recommended by the web standards](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/Heading_Elements),
+the `<h1>-<h6>` tags should be used to describe the semantic structure of the
+document, not to set visual styles of the headings.
+
+The `qds-title` component enables this good practice by decoupling the visual
+hierarchy, defined by its `layer` and `importance` properties, from the semantic
+structure, defined by its `tag` property.
+
+In the following example, as there is only one section on the screen, that
+section can use the `h1` level, and its subsections can use the `h2` level:
+
+```jsx live
+<div class="qds-main-section qds-related items-stretch">
+  <qds-title level="section" tag="h1">
+    The unique section uses a h1 heading
+  </qds-title>
+  <div class="flex flex-row qds-related">
+    <div class="qds-main-subsection flex-1">
+      <qds-title level="subsection" tag="h2">
+        This subsection uses a h2 heading
+      </qds-title>
+      <p>Some paragraph text.</p>
+    </div>
+    <div class="qds-main-subsection flex-1">
+      <qds-title level="subsection" tag="h2">
+        This subsection uses a h2 heading
+      </qds-title>
+      <p>Some paragraph text.</p>
+    </div>
+  </div>
+</div>
+```
+
+In that other example, there are two sections on the screen, so they should use
+the `h2` level, while their subsections use the `h3` level:
+
+```jsx live
+<div class="qds-main">
+  <div class="qds-main-section qds-related items-stretch">
+    <qds-title level="section" tag="h2">
+      This first section uses a h2 heading
+    </qds-title>
+    <div class="flex flex-row qds-related">
+      <div class="qds-main-subsection flex-1">
+        <qds-title level="subsection" tag="h3">
+          This subsection uses a h3 heading
+        </qds-title>
+        <p>Some paragraph text.</p>
+      </div>
+      <div class="qds-main-subsection flex-1">
+        <qds-title level="subsection" tag="h3">
+          This subsection uses a h3 heading
+        </qds-title>
+        <p>Some paragraph text.</p>
+      </div>
+    </div>
+  </div>
+  <div class="qds-main-section qds-related items-stretch">
+    <qds-title level="section" tag="h2">
+      This second section uses a h2 heading
+    </qds-title>
+    <div class="flex flex-row qds-related">
+      <div class="qds-main-subsection flex-1">
+        <qds-title level="subsection" tag="h3">
+          This subsection uses a h3 heading
+        </qds-title>
+        <p>Some paragraph text.</p>
+      </div>
+      <div class="qds-main-subsection flex-1">
+        <qds-title level="subsection" tag="h3">
+          This subsection uses a h3 heading
+        </qds-title>
+        <p>Some paragraph text.</p>
+      </div>
+    </div>
+  </div>
+</div>
+```
+
+### Custom width
+
+Titles have a default size, depending on their type. Use the `width` CSS
+property as you usually do to set a custom width.
+
+For example, you can use the `flex-1` utility class from our [Tailwind
+preset][tailwind]:
+
+```jsx live
+<div class="qds-main-subsection">
+  <div class="flex self-stretch items-center">
+    <qds-title class="flex-1" level="subsection">
+      This is a title
+    </qds-title>
+    <qds-button icon-name="alarm-clock" text="Remind me"></qds-button>
+  </div>
+</div>
+```
+
+Or you can use the `w-full` utility class for mobile display:
+
+```jsx live
+<qds-title class="w-full" level="subsection">
+  This is a title
+</qds-title>
+```
+
+[tailwind]: /build/installation/web-platform-setup#install-tailwind

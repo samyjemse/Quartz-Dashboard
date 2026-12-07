@@ -1,0 +1,168 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+intent: Use
+
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+---
+
+import { TwoCols } from '@site/src/Columns'
+import { Careful, Do, Dont, Example } from '@site/src/DoDont'
+import stencilDocs from '@quartzds/core/docs.json'
+import StencilApiTable from '@site/src/StencilApiTable'
+
+Quartz offers a set of customizable properties to tailor the component to your
+needs.
+
+- Labels follow the transversal [Control size][size-principle] principles. Use
+  the `standard` size unless you're in one of the specific contexts described on
+  that page.
+- Labels follow the transversal [Importance][] principle through the
+  `importance` property. Use the `standard` importance for the majority of
+  labels.
+
+## Available component properties
+
+<StencilApiTable componentTag="qds-label" category="props" data={stencilDocs} />
+
+## Property details
+
+### Text
+
+The `text` property defines the text of the label.
+
+```tsx live
+<qds-label text="Date of birth"></qds-label>
+```
+
+### Required
+
+The `required` property lets you mark a form field as a required one. Users
+won't be able to proceed until they fill the field.
+
+```tsx live
+<qds-label text="Date of birth" required></qds-label>
+```
+
+### Inline
+
+When using the component in a horizontal layout, use the `inline` property to
+activate the height parameters. This ensures consistent alignment.
+
+```tsx live
+<label class="qds-controls qds-related flex-row">
+  <qds-label inline text="Name:"></qds-label>
+  <qds-input required></qds-input>
+</label>
+```
+
+### Size
+
+The `size` property adjusts the visual prominence of the label based on its
+context and platform.
+
+```tsx live
+<div class="qds-controls qds-related">
+  <label class="qds-controls qds-related flex flex-row">
+    <qds-label inline text="Standard size:"></qds-label>
+    <qds-input></qds-input>
+  </label>
+  <label class="qds-controls-large qds-related flex flex-row">
+    <qds-label inline size="large" text="Large size:"></qds-label>
+    <qds-input size="large"></qds-input>
+  </label>
+  <label class="qds-controls-small qds-related flex flex-row">
+    <qds-label inline size="small" text="Small size:"></qds-label>
+    <qds-input size="small"></qds-input>
+  </label>
+</div>
+```
+
+### Importance
+
+The `importance` property has two levels (standard and emphasized) that allows
+the label to be more visible and have more impact on the interface.
+
+```tsx live
+<div class="qds-controls qds-related">
+  <label class="qds-controls qds-related flex flex-row">
+    <qds-label inline text="Standard importance:"></qds-label>
+    <qds-input></qds-input>
+  </label>
+  <label class="qds-controls-large qds-related flex flex-row">
+    <qds-label
+      inline
+      importance="emphasized"
+      text="Emphasized importance:"
+    ></qds-label>
+    <qds-input></qds-input>
+  </label>
+</div>
+```
+
+## Themes and responsiveness
+
+Quartz offers different modes to customize the component’s appearance:
+
+- two collections with four modes for different **platforms**
+- two modes for **themes**.
+
+:::tip Figma tip
+
+In Figma, the mode change is done via the Apply variable mode icon button within
+the Appearance section in the right-hand panel:
+
+![](figma-tip-variable-mode.webp)
+
+:::
+
+### Platforms
+
+Quartz offers distinct desktop and mobile versions of its components for
+improved accessibility and usability. The differences include: spacing, gaps,
+padding, font sizes, trigger sizes, etc.
+
+<TwoCols>
+  
+<Example chipText='Smartphone • 320–767px' chipIcon='mobile-phone' contentClassName="qds-platform-mobile" theme="light">
+
+![](https://placehold.co/322x200/webp?text=Smartphone%0Acode%20example)
+
+</Example>
+
+<Example chipText='Desktop • > 1280px' chipIcon='laptop-front' theme="light">
+
+![](https://placehold.co/322x200/webp?text=Desktop%0Acode%20example)
+
+</Example>
+
+</TwoCols>
+
+### Themes
+
+Quartz components are available in both Light and Dark mode for all their
+variants.
+
+<TwoCols>
+
+<Example chipText='Light'  chipIcon='sun' theme="light">
+
+![](https://placehold.co/322x200/webp?text=Light%20theme%0Acode%20example)
+
+</Example>
+
+<Example chipText='Dark'  chipIcon='moon' theme="dark">
+
+![](https://placehold.co/322x200/black/gray/webp?text=Dark%20theme%0Acode%20example)
+
+</Example>
+
+</TwoCols>
+
+[importance]: /learn/design-essentials/importance/
+[size-principle]: /learn/design-essentials/controls#size/

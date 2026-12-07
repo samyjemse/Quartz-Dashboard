@@ -1,0 +1,91 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+intent: Use
+
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+
+# Content overview
+summary:
+  Implementation guide for action item component, covering importing, API
+  reference, truncation behavior, and integration with dropdown.
+answersTo:
+  - How do I import the action item component?
+  - What events does action item emit?
+  - What methods are available on action item?
+  - How does truncation work for action items?
+  - Where should action items be used?
+  - How do action items integrate with dropdown?
+  - What are implementation tips for action items?
+topics:
+  - Action item importing
+  - Events API
+  - Methods API
+  - Text truncation
+  - Dropdown integration
+  - Component dependencies
+  - Implementation examples
+---
+
+import stencilDocs from '@quartzds/core/docs.json'
+import CherryPickComponent from '@site/src/CherryPickComponent'
+import StencilApiTable from '@site/src/StencilApiTable'
+
+## Importing
+
+<CherryPickComponent component="QdsActionItem"></CherryPickComponent>
+
+## API
+
+### Events
+
+<StencilApiTable
+  componentTag="qds-action-item"
+  category="events"
+  data={stencilDocs}
+/>
+
+### Methods
+
+<StencilApiTable
+  componentTag="qds-action-item"
+  category="methods"
+  data={stencilDocs}
+/>
+
+## Implementation tips
+
+### Truncation
+
+Quartz components all come with specified truncation behavior.
+
+```jsx live
+<qds-action-item
+  class="w-[100px]"
+  text="A long text for action item"
+></qds-action-item>
+```
+
+## Dependencies and interactions
+
+Action items should always be used within the qds-dropdown component.
+
+```jsx live
+<div>
+  <qds-button
+    id="dropdown-button"
+    text="Dropdown"
+    action="dropdown"
+  ></qds-button>
+  <qds-dropdown target="#dropdown-button">
+    <qds-action-item disabled text="Disabled Action"></qds-action-item>
+    <qds-action-item text="Action Item 1"></qds-action-item>
+    <qds-action-item text="Action Item 2"></qds-action-item>
+  </qds-dropdown>
+</div>
+```

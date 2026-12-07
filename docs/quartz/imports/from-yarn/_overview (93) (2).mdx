@@ -1,0 +1,327 @@
+---
+# SPDX-FileCopyrightText: © 2025 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+---
+
+import { TwoCols } from '@site/src/Columns'
+import { Careful, Do, Dont, Example } from '@site/src/DoDont'
+import StorybookComponentPreview from '@site/src/StorybookComponentPreview'
+
+> A breadcrumb, or breadcrumb trail, is a navigational element that’s typically
+> placed between a site’s header and main content. It can show a hierarchy of
+> the current page in relation to the site's structure; or it can be a list of
+> links the user followed to get to the current page.
+>
+> Breadcrumb trails help the user understand their current location on a website
+> or in an application. They can also help users get back to where they were
+> before, and reduce the number of clicks needed to get to a higher-level page.
+
+<StorybookComponentPreview
+  component="breadcrumbItem"
+  story="breadcrumb-item"
+></StorybookComponentPreview>
+
+## General usage
+
+### When to use
+
+- On pages with a complex hierarchical structure (e.g., multi-level sections,
+  product categories)
+- In situations where the user should be able to quickly navigate back to
+  previous levels or parent pages
+
+### Common mistakes
+
+<TwoCols>
+
+<div>
+
+#### Breadcrumb vs. pagination
+
+Pagination should be used to navigate between sequential items (page 1, then
+page 2, then page 3, etc.), not hierarchical paths.
+
+</div>
+
+<div>
+
+#### Breadcrumb vs. link
+
+Generic links navigate to different pages. Breadcrumbs show structure and
+history, specifically; and the navigation is typically limited to a single
+website or product environment.
+
+</div>
+
+<div>
+
+#### Breadcrumb vs. tree select item
+
+Trees, like breadcrumbs, show hierarchical data. However, trees should be used
+to enable selection between the data. They shouldn’t be used to display
+navigation history.
+
+</div>
+
+</TwoCols>
+
+## Overview
+
+### Anatomy
+
+Each Quartz component is built on the atomic design approach. Elements
+highlighted refer to nested components that come from Quartz Open.
+
+<figure>
+
+![](anatomy.webp)
+
+<figcaption>Anatomy of the `qds-breadcrumb` component</figcaption>
+</figure>
+
+1. Container
+2. qds-breadcrumb-item
+3. Icon (optional)
+4. Label
+5. Divider
+6. qds-icon-button
+7. Focus ring
+
+## Guidelines
+
+:::info Images may not match actual Quartz components
+
+The guidelines demonstrate recommended and discouraged practices concerning the
+use of a component. They shouldn’t be viewed as templates.
+
+:::
+
+### Design guidelines
+
+#### Save it for complex hierarchies
+
+Only use the breadcrumb if you need to display a dense navigation architecture
+that the user has to be able to navigate. Otherwise, the component will take up
+UI space unnecessarily without bringing real value.
+
+<TwoCols>
+
+<Dont>
+
+![](dont-save-it-for-complex-hierarchies.webp)
+
+</Dont>
+
+<Do>
+
+![](do-save-it-for-complex-hierarchies.webp)
+
+</Do>
+
+</TwoCols>
+
+<TwoCols>
+
+<div>
+
+#### Make breadcrumbs clickable
+
+Each breadcrumb in a trail must be fully clickable. This makes it possible for
+the user to quickly navigate between different sections of a navigational
+structure, going back and forth if needed.
+
+</div>
+
+<Dont>
+
+![](dont-make-breadcrumbs-clickable.webp)
+
+</Dont>
+
+</TwoCols>
+
+#### Don't skip pages
+
+Make sure your breadcrumb trail includes all the pages on the path to the
+current one. Don’t skip any of them (from the starting point on). The user needs
+to be able to see their history and navigate around it fully.
+
+<TwoCols>
+
+<Dont>
+
+![](dont-dont-skip-pages.webp)
+
+</Dont>
+
+<Do>
+
+![](do-dont-skip-pages.webp)
+
+</Do>
+
+</TwoCols>
+
+<TwoCols>
+
+<div>
+
+#### Avoid horizontal scrolling
+
+To facilitate clickability, try to avoid horizontal scrolling wherever possible.
+That sort of interaction is inconvenient and frustrating for users. It forces
+them to scroll back and forth, and prevents them from seeing the full label of a
+breadcrumb.
+
+</div>
+
+<Dont>
+
+![](dont-avoid-horizontal-scrolling.webp)
+
+</Dont>
+
+</TwoCols>
+
+<TwoCols>
+
+<div>
+
+#### Save space with nested breadcrumbs
+
+Sometimes, breadcrumb trails can get long. One way to rectify that is to nest
+the middle, in-between breadcrumb items into a menu activated on a click or tap,
+similar to a dropdown.
+
+**Note**: qds-breadcrumb is not compatible with the qds-dropdown component. Use
+the qds-icon-button component for nesting instead.
+
+</div>
+
+<Example>
+
+![](neutral-save-space-with-nested-breadcrumbs.webp)
+
+</Example>
+
+</TwoCols>
+
+<TwoCols>
+
+<div>
+
+#### Truncate with tooltips
+
+Your labels should be short (one to three words max). If the label does exceed a
+certain length, apply truncation with an ellipsis (“...”). A tooltip will
+display the full text on hover, in focus states, and for the long press on
+mobile.
+
+:::info
+
+The tooltip has set default behavior. It should be placed according to the
+qds-action-item’s position.
+
+:::
+
+</div>
+
+<Example>
+
+![](neutral-truncate-with-tooltips.webp)
+
+</Example>
+
+</TwoCols>
+
+#### Use icons sparingly
+
+We recommend adding a relevant icon **at the beginning** of a breadcrumb to
+indicate the position of the home page to the user. However, **do not add icons
+for subordinate levels**. This creates unnecessary visual density and adds to
+the user’s mental load.
+
+<TwoCols>
+
+<Dont>
+
+![](dont-use-icons-sparingly.webp)
+
+</Dont>
+
+<Do>
+
+![](do-use-icons-sparingly.webp)
+
+</Do>
+
+</TwoCols>
+
+<TwoCols>
+
+<div>
+
+#### Save space on mobile
+
+On mobile, a single breadcrumb pointing up a level may be all that is necessary
+to support user goals. Keep space limitations in mind and avoid overcrowding
+small screens with complex trails.
+
+</div>
+
+<Example>
+
+![](neutral-save-space-on-mobile.webp)
+
+</Example>
+
+</TwoCols>
+
+### Writing guidelines
+
+Make sure to review the general guidelines for **Writing for User Interface**.
+
+<TwoCols>
+
+<div>
+
+#### Match page titles
+
+The breadcrumbs represent the pages within a site’s hierarchy, or the path the
+user took to get to the current page. As such, the labels of the crumbs **must
+match the titles of the pages** they lead to.
+
+For guidelines on how to write page titles, visit the **Title component page**.
+
+</div>
+
+<Example>
+
+![](neutral-match-page-titles.webp)
+
+</Example>
+
+</TwoCols>
+
+#### Use sentence case
+
+To maintain consistency, accessibility and readability, we recommend to write
+all form labels and helper text in sentence case (“Buy now”) rather than title
+case (“Buy Now”).
+
+<TwoCols>
+
+<Dont>
+
+![](dont-use-sentence-case.webp)
+
+</Dont>
+
+<Do>
+
+![](do-use-sentence-case.webp)
+
+</Do>
+
+</TwoCols>

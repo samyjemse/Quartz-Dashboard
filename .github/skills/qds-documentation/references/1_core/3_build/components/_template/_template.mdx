@@ -1,0 +1,86 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: Component$
+hide_title: true
+hide_table_of_contents: true
+
+# Writing settings
+intent: Use
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+
+# Content overview
+summary:
+  This template provides a structured starting point for creating new component
+  documentation pages in Quartz. It includes instructions for duplication,
+  placeholder replacement, and pre-built examples for quick customization.
+answersTo:
+  - How do I create a new component documentation page in Quartz?
+  - What are the steps to duplicate and customize this template?
+  - What placeholder text and images need to be replaced?
+  - How is the component documentation structured in this template?
+  - What tabs are included in the component template, and what do they cover?
+  - Where can I find pre-built examples for component documentation?
+  - What files need to be edited when creating a new component page?
+topics:
+  - Component documentation template
+  - Page duplication and customization
+  - Placeholder replacement
+  - Overview, properties, and implementation tabs
+  - Accessibility guidelines
+  - Image requirements
+  - Pre-built examples
+---
+
+import { QdsTab, QdsTabbar, QdsTitle } from '@quartzds/core-react'
+
+import Accessibility from './accessibility/_accessibility.mdx'
+import Implementation from './implementation/_implementation.mdx'
+import Overview from './overview/_overview.mdx'
+import Properties from './properties/_properties.mdx'
+
+:::tip **Get started** with this template
+
+1. Duplicate this folder and all its contents a new one for your component
+2. For each `.mdx` file in the subfolders:
+   1. Search for `component$` and replace it with the name of your component in
+      lowercase (ex: `button`). Make sure to enable the _Preserve Case_ option
+      (`AB` icon in the replace text field).
+   2. Replace placeholder images with real images in `webp` format exported from
+      Figma
+   3. Edit with real contents. Copy/paste pre-built examples to save time.
+3. Delete these instructions
+
+:::
+
+<div className="page-nav">
+  <QdsTitle>Component$</QdsTitle>
+  <QdsTabbar>
+    <QdsTab text="Overview" panel="#tab-overview" />
+    <QdsTab text="Properties" panel="#tab-properties" />
+    <QdsTab text="Implementation" panel="#tab-implementation" />
+    {/* <QdsTab text="🚧 Accessibility" panel="#tab-accessibility" /> */}
+  </QdsTabbar>
+</div>
+
+<div id="tab-overview">
+  <Overview />
+</div>
+
+<div id="tab-properties">
+  <Properties />
+</div>
+
+<div id="tab-implementation">
+  <Implementation />
+</div>
+
+<div id="tab-accessibility">
+  <Accessibility />
+</div>

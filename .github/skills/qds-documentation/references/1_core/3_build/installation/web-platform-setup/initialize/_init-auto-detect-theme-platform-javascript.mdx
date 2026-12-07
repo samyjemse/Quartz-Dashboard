@@ -1,0 +1,75 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: Auto-detect theme and platform with JavaScript
+
+# Writing settings
+intent: Use
+voice: Useful
+tone: Neutral
+density: Concise
+audience: Beginner
+
+# Content overview
+summary:
+  Guide to using JavaScript and window.matchMedia() to auto-detect and monitor
+  theme preferences and platform types dynamically in Quartz applications.
+answersTo:
+  - How do I auto-detect theme in Quartz?
+  - How do I auto-detect platform in Quartz?
+  - How do I use window.matchMedia() with Quartz?
+  - How do I monitor theme changes in Quartz?
+  - How do I monitor platform changes in Quartz?
+  - What is the watchMediaQuery helper function?
+topics:
+  - Theme auto-detection
+  - Platform auto-detection
+  - window.matchMedia()
+  - Media query monitoring
+  - Dynamic theme switching
+  - Platform detection
+  - JavaScript initialization
+---
+
+Use [`window.matchMedia()`][] when initializing your app to [monitor media
+queries][media-queries-js] and adjust theme and platform dynamically:
+
+```js
+import { setTheme } from '@quartzds/core'
+
+/**
+ * Helper watching a media query: fires the callback on change and immediately with the current value.
+ */
+function watchMediaQuery(query, callback: (matches) => void) {
+  const mql = window.matchMedia(query)
+  mql.addEventListener('change', (event) => callback(event.matches))
+  callback(mql.matches)
+}
+
+// Auto-detect and monitor theme preference
+watchMediaQuery('(prefers-color-scheme: dark)', (isDark) => {
+  setTheme(isDark ? 'dark' : 'light')
+})
+
+// Auto-detect and monitor platform based on viewport width
+watchMediaQuery('screen and (min-width: 1025px)', (isDesktop) => {
+  if (isDesktop) setPlatform('desktop')
+})
+watchMediaQuery(
+  'screen and (min-width: 601px) and (max-width: 1024px)',
+  (isTablet) => {
+    if (isTablet) setPlatform('tablet')
+  },
+)
+watchMediaQuery('screen and (max-width: 600px)', (isMobile) => {
+  if (isMobile) setPlatform('mobile')
+})
+```
+
+[`window.matchMedia()`]:
+  https://developer.mozilla.org/en-US/docs/Web/API/Window/matchMedia
+[media-queries-js]:
+  https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Media_queries/Testing

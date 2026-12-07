@@ -1,0 +1,229 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: The content-first approach
+sidebar_position: 220
+toc_max_heading_level: 2
+
+# Writing settings
+intent: Learn
+voice: Authoritative
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+
+# Content overview
+summary:
+  The content-first approach prioritizes organizing content before designing
+  layouts, using a content hierarchy model to create meaningful, user-focused
+  interfaces with Quartz templates and components.
+answersTo:
+  - What is the content-first approach?
+  - Why is the content-first approach important?
+  - How does Quartz support the content-first approach?
+  - How do you define information architecture?
+  - What is the content hierarchy model?
+  - How do you prioritize subsections with importance levels?
+  - How do you build layouts using Quartz templates?
+topics:
+  - Content-first methodology
+  - Information architecture
+  - Content hierarchy model
+  - Importance levels (emphasized, standard, subdued)
+  - Wireframing and layout design
+  - Quartz templates
+  - Content-driven design
+---
+
+import IconHeader from '@site/src/IconHeader'
+
+<IconHeader icon="rectangle-right-angles-inside">
+
+# The content-first approach
+
+Let content drive design architecture.
+
+Putting our users first means we understand the content they need at all times.
+Designing the content before the user interface ensures we put the focus on what
+matters.
+
+</IconHeader>
+
+<figure className="px-0">
+  <iframe
+    src="https://schneiderelectric-my.sharepoint.com/personal/sesa590811_se_com/_layouts/15/embed.aspx?UniqueId=804bf24a-a115-409b-b138-185371aa811a&embed=%7B%22hvm%22%3Atrue%2C%22ust%22%3Atrue%7D&referrer=StreamWebApp&referrerScenario=EmbedDialog.Create"
+    className="video-tutorial"
+    allowfullscreen
+    title="Introduction video from Nicole Brown"
+  ></iframe>
+  <figcaption>Introduction video contributed by Nicole Brown.</figcaption>
+</figure>
+
+## What is the content-first approach?
+
+The content-first approach focuses on collecting and **organizing textual and
+visual content before defining the visual layout** of a product.
+
+It **prioritizes content** and establishes a **[content hierarchy][]**, which
+helps to structure and present content meaningfully for a **better user
+experience**.
+
+## Why is the content-first approach important?
+
+The content-first approach **prioritizes meaningful content** and supports a
+**better user experience**.
+
+### It helps **gain clarity** on what matters
+
+Organizing content creates a stronger foundation with a **clear hierarchy**.
+Structuring content early also helps teams **sort information by
+[importance][]**.
+
+### It improves the **user experience**
+
+Starting with content and user research helps teams **gain real insight** into
+what is being presented. This leads to a **better user experience** and a more
+successful product.
+
+### It makes the product **more robust** over time
+
+Listing and organizing content creates a **strong foundation with a clear
+hierarchy**. A content-first mindset helps ensure that the interface evolves to
+support what it contains.
+
+## How Quartz supports the content-first approach
+
+Quartz defines a **[content hierarchy][]** model as the **backbone of its visual
+language**. By following the content-first approach and matching it with that
+[content hierarchy][], you will **benefit from the prebuilt Quartz templates**.
+Those templates are designed to be **flexible** while ensuring excellent
+**visual consistency** across screens and applications.
+
+## How does the content-first approach work?
+
+### 1. Define the global **information architecture**
+
+Start with an **information architecture** of the entire application to help
+organize content and match the navigation with user activity flows.
+
+<figure>
+  
+![](information-architecture.svg)
+
+  <figcaption>Example diagram of an information architecture</figcaption>
+</figure>
+
+### 2. For every screen, define the **content hierarchy**
+
+Organize content along the **layer/section/subsection** hierarchy, as described
+in the [Content hierarchy][] design concept, and document it alongside the
+information architecture:
+
+Here's an example of a content structure based on Quartz's
+layer/section/subsection hierarchy:
+
+{/* <!-- lint disable --> */}
+
+> **HOME SCREEN**
+>
+> **Main layer**
+>
+> - Overview — _section_
+>   - Building health — _subsection_
+>   - Savings — _subsection_
+>   - Power consumption — _subsection_
+> - Energy performance — _section_
+>   - Most demanding assets — _subsection_
+>   - Grid consumption — _subsection_
+>   - Solar production — _subsection_
+>
+> **Side panel**
+>
+> - Top 5 alarms — _section_
+> - Maintenance — _section_
+>   - Due tasks — _subsection_
+>   - Upcoming tasks — _subsection_
+
+{/* <!-- lint enable --> */}
+
+:::important Subsections always belong to a parent section
+
+They cannot live on their own.
+
+:::
+
+### 3. **Prioritize** subsections
+
+Subsections support the global **[Importance][]** design concept, which means
+all subsections have an equal, or **standard**, importance. Update the content
+structure to indicate which subsections are **emphasized** or **subdued**:
+
+Here's the updated content structure highlighting the different importance
+levels of the subsections:
+
+{/* <!-- lint disable --> */}
+
+> **HOME SCREEN**
+>
+> **Main layer**
+>
+> - Overview — _section_
+>   - **Building health** — _**emphasized** subsection_
+>   - Savings — _subsection_
+>   - (Power consumption) — _**subdued** subsection_
+> - Energy performance — _section_
+>   - **Most demanding assets** — _**emphasized** subsection_
+>   - Grid consumption — _subsection_
+>   - Solar production — _subsection_
+>
+> **Side panel**
+>
+> - Top 5 alarms — _section_
+> - Maintenance — _section_
+>   - **Due tasks** — _**emphasized** subsection_
+>   - Upcoming tasks — _subsection_
+
+{/* <!-- lint enable --> */}
+
+:::important [Importance][] is always **relative to the siblings**
+
+Do not emphasize or subdue all subsections in the same group.
+
+:::
+
+### 4. **Build the layout** using Quartz templates
+
+First build a wireframe to translate the [content hierarchy][] into a screen
+layout:
+
+<figure>
+
+![](sample-wireframe.svg)
+
+  <figcaption>
+    Wireframe reflecting the content hierarchy defined in the previous steps.
+  </figcaption>
+</figure>
+
+Then use the Quartz templates to build the final layout so it matches the
+content hierarchy you defined earlier:
+
+<figure>
+
+![](sample-layout-templates.jpg)
+
+  <figcaption>Final layout built using Quartz's templates.</figcaption>
+</figure>
+
+### 5. **Build the content** using Quartz components and patterns
+
+Finally, add the detailed content using the Quartz [components][] and [design
+patterns][].
+
+[Content hierarchy]: /learn/design-essentials/content-hierarchy/
+[Importance]: /learn/design-essentials/importance/
+[components]: /build/components/
+[design patterns]: #/build/design-patterns/

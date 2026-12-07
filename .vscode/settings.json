@@ -1,0 +1,14 @@
+{
+  "css.validate": false,
+  "eslint.options": {
+    "ignorePath": ".lintignore"
+  },
+  "files.associations": {
+    ".lintignore": "gitignore"
+  },
+  "html.customData": ["node_modules/@quartzds/core-next/dist/vscode.html-custom-data.json"],
+  "prettier.ignorePath": ".lintignore",
+  "typescript.tsdk": "node_modules/typescript/lib",
+  "typescript.enablePromptUseWorkspaceTsdk": true,
+  "python.terminal.useEnvFile": true
+}

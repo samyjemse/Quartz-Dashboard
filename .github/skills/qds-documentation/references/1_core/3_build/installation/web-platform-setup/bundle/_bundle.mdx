@@ -1,0 +1,525 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: Bundle
+
+# Writing settings
+intent: Use
+voice: Useful
+tone: Neutral
+density: Concise
+audience: Beginner
+
+# Content overview
+summary:
+  Complete guide to bundling Quartz assets including component libraries,
+  utility classes, brand stylesheets, icons, and Tailwind integration across
+  Angular, React, Vue, and Web Components.
+answersTo:
+  - How do I bundle Quartz assets?
+  - How do I bundle component libraries?
+  - How do I bundle brand stylesheets?
+  - How do I bundle icon SVG files?
+  - How do I configure Tailwind with Quartz?
+  - How do I import utility classes?
+  - What is the asset structure for Web Components?
+topics:
+  - Asset bundling
+  - Component libraries
+  - Brand stylesheets
+  - Icon bundling
+  - Utility classes
+  - Tailwind integration
+  - Platform-specific bundling
+---
+
+import BundleIconsViteExample from './_bundle-icons-vite-example.mdx'
+import BundleBrandStylesheets from './_bundle-brand-stylesheets.mdx'
+
+import {
+  Angular,
+  PagePlatformSelector,
+  PlatformFilter,
+  Reactt,
+  Vue,
+  WebComponents,
+} from '@site/src/PlatformFilter'
+
+<PlatformFilter>
+
+<WebComponents>
+
+There is no universal way of bundling assets in a native web context. It's up to
+you to define what fits best to your environment. You may deploy them on a CDN
+or in a static assets folder on your web server.
+
+:::info Convention
+
+In the following of this page, we will use the `<ASSETS>` placeholder to denote
+the base url where your assets are available in production, for example
+`/assets/qds`
+
+:::
+
+</WebComponents>
+
+</PlatformFilter>
+
+### Component libraries {#bundle-component-libraries}
+
+<PlatformFilter>
+
+<Angular>
+
+Component libraries are automatically bundled by Angular.
+
+</Angular>
+
+<Reactt>
+
+Component libraries are automatically bundled by React.
+
+</Reactt>
+
+<Vue>
+
+Component libraries are automatically bundled by Vue.
+
+</Vue>
+
+<WebComponents>
+
+If you're not using any bundler, make sure that the component libraries you
+installed are deployed to your `<ASSETS>/lib` destination.
+
+Here's an example node script that you can run in your build pipeline:
+
+```ts
+import fs from 'node:fs'
+
+const STATIC_ASSETS_FOLDER = './assets/qds'
+
+fs.cpSync(
+  `./node_modules/@quartzds/core/`,
+  `${STATIC_ASSETS_FOLDER}/lib/core`,
+  {
+    recursive: true,
+  },
+)
+
+// Repeat for other assets...
+```
+
+</WebComponents>
+
+</PlatformFilter>
+
+### Utility classes
+
+Component libraries may ship with stylesheets providing utility classes. For
+example, the Core library provides utility classes for implementing the [Content
+Hierarchy][] styles in the `styles/core.css` file.
+
+<PlatformFilter>
+
+<Angular>
+
+Import the utility stylesheets in your root `styles.css` file:
+
+```css title="styles.css"
+@import '@quartzds/core-angular/styles/core.css';
+```
+
+Alternatively, add them to the
+[`architect.build.options.styles`][angular-config-styles] section of the
+`angular.json` configuration file:
+
+```json title="angular.json"
+{
+  "projects": {
+    "my-project": {
+      "architect": {
+        "build": {
+          "options": {
+            "styles": ["node_modules/@quartzds/core-angular/styles/core.css"]
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+</Angular>
+
+<Reactt>
+
+Import the utility stylesheets in your root `index.css` file:
+
+```css title="index.css"
+@import '@quartzds/core-react/styles/core.css';
+```
+
+Alternatively, import them in your main component file:
+
+```tsx title="index.tsx"
+import '@quartzds/core-react/styles/core.css'
+```
+
+</Reactt>
+
+<Vue>
+
+Import the utility stylesheets in your root `index.css` file:
+
+```css title="index.css"
+@import '@quartzds/core-vue/styles/core.css';
+```
+
+Alternatively, import them in your main file:
+
+```tsx title="main.js"
+import '@quartzds/core-vue/styles/core.css'
+```
+
+</Vue>
+
+<WebComponents>
+
+Link the utility stylesheets in the page header using [`<link>` tags][mdn-link]:
+
+{/* prettier-ignore-start */}
+```html
+<html>
+  <head>
+    <link rel="stylesheet" href="<ASSETS>/lib/core/styles/core.css" />
+  </head>
+</html>
+```
+{/* prettier-ignore-end */}
+
+</WebComponents>
+
+</PlatformFilter>
+
+### Brand stylesheets
+
+<BundleBrandStylesheets />
+
+<PlatformFilter>
+
+<Angular>
+
+Pick the stylesheets needed by your project and import them in your root
+`index.css` file:
+
+```css title="index.css"
+@import '@quartzds/se-tokens/websites/platform/desktop.css';
+@import '@quartzds/se-tokens/websites/platform/mobile.css';
+@import '@quartzds/se-tokens/websites/platform/tablet.css';
+@import '@quartzds/se-tokens/websites/theme/dark.css';
+@import '@quartzds/se-tokens/websites/theme/light.css';
+```
+
+Alternatively, add them to the
+[`architect.build.options.styles`][angular-config-styles] section of the
+`angular.json` configuration file:
+
+```json title="angular.json"
+{
+  "projects": {
+    "my-project": {
+      "architect": {
+        "build": {
+          "options": {
+            "styles": [
+              "node_modules/@quartzds/se-tokens/dist/websites/platform/desktop.css",
+              "node_modules/@quartzds/se-tokens/dist/websites/platform/mobile.css",
+              "node_modules/@quartzds/se-tokens/dist/websites/platform/tablet.css",
+              "node_modules/@quartzds/se-tokens/dist/websites/theme/light.css",
+              "node_modules/@quartzds/se-tokens/dist/websites/theme/dark.css"
+            ]
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+</Angular>
+
+<Reactt>
+
+Pick the stylesheets needed by your project and import them in your root
+`index.css` file:
+
+```css title="index.css"
+@import '@quartzds/se-tokens/websites/platform/desktop.css';
+@import '@quartzds/se-tokens/websites/platform/mobile.css';
+@import '@quartzds/se-tokens/websites/platform/tablet.css';
+@import '@quartzds/se-tokens/websites/theme/dark.css';
+@import '@quartzds/se-tokens/websites/theme/light.css';
+```
+
+Alternatively, import them in your main component file:
+
+```tsx title="App.tsx"
+import '@quartzds/se-tokens/websites/platform/desktop.css'
+import '@quartzds/se-tokens/websites/platform/mobile.css'
+import '@quartzds/se-tokens/websites/platform/tablet.css'
+import '@quartzds/se-tokens/websites/theme/dark.css'
+import '@quartzds/se-tokens/websites/theme/light.css'
+```
+
+</Reactt>
+
+<Vue>
+
+Pick the stylesheets needed by your project and import them in in your root
+`index.css` file:
+
+```css title="index.css"
+@import '@quartzds/se-tokens/dist/websites/platform/desktop.css';
+@import '@quartzds/se-tokens/dist/websites/platform/mobile.css';
+@import '@quartzds/se-tokens/dist/websites/platform/tablet.css';
+@import '@quartzds/se-tokens/dist/websites/theme/dark.css';
+@import '@quartzds/se-tokens/dist/websites/theme/light.css';
+```
+
+Alternatively, import them in your main file:
+
+```tsx title="main.js"
+import '@quartzds/se-tokens/dist/websites/platform/desktop.css'
+import '@quartzds/se-tokens/dist/websites/platform/mobile.css'
+import '@quartzds/se-tokens/dist/websites/platform/tablet.css'
+import '@quartzds/se-tokens/dist/websites/theme/dark.css'
+import '@quartzds/se-tokens/dist/websites/theme/light.css'
+```
+
+</Vue>
+
+<WebComponents>
+
+Pick the stylesheets needed by your project and make sure they're deployed to
+your `<ASSETS>/css` destination. Then link them in the page header using
+[`<link>` tags][mdn-link]:
+
+{/* prettier-ignore-start */}
+```html
+<html>
+  <head>
+    <link rel="stylesheet" href="<ASSETS>/css/theme/dark.css" />
+    <link rel="stylesheet" href="<ASSETS>/css/theme/light.css" />
+    <link rel="stylesheet" href="<ASSETS>/css/platform/desktop.css" />
+    <link rel="stylesheet" href="<ASSETS>/css/platform/mobile.css" />
+    <link rel="stylesheet" href="<ASSETS>/css/platform/tablet.css" />
+    <link rel="stylesheet" href="<ASSETS>/css/platform/tablet.css" />
+  </head>
+</html>
+```
+{/* prettier-ignore-end */}
+
+</WebComponents>
+
+</PlatformFilter>
+
+:::careful Order matters!
+
+Make sure to keep any local CSS stylesheet imports after the Quartz stylesheets
+to keep them with a higher priority over Quartz's stylesheets.
+
+:::
+
+### Tailwind (optional) {#bundle-tailwind}
+
+If you use Tailwind, follow the instructions for the specific version you use.
+
+#### Tailwind v3
+
+With Tailwind v3, **use only the `utilities` layer** in your Tailwind CSS file:
+
+```css title="tailwind.css"
+@tailwind utilities;
+
+/* Add your custom styles here */
+```
+
+#### Tailwind v4 (experimental)
+
+:::experimental
+
+**Do not `@import "tailwindcss";`** in your main CSS file. Instead, use layers
+to mix Quartz tokens and Tailwind utilities as shown below.
+
+:::
+
+```css
+/* @import "tailwindcss"; <= Do **NOT** do that */
+
+@theme default {
+  /*
+  Breakpoint values must be provided in the default theme in order for responsive prefixes (e.g. `lg:*`) to work.
+  Because we do not `@import` the whole 'tailwindcss' package to exclude unwanted classes, we must explicitly provide those breakpoints.
+  */
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+  --breakpoint-2xl: 96rem;
+}
+
+@layer theme {
+  /* Theme tokens */
+  @import '@quartzds/se-tokens/core/theme/light.css';
+  @import '@quartzds/se-tokens/core/theme/dark.css';
+
+  /* Platform tokens */
+  @import '@quartzds/se-tokens/core/platform/desktop.css';
+  @import '@quartzds/se-tokens/core/platform/tablet.css';
+  @import '@quartzds/se-tokens/core/platform/mobile.css';
+}
+
+@layer base {
+  /* Tailwind's reset */
+  @import 'tailwindcss/preflight.css';
+
+  /* Core utilities */
+  @import '@quartzds/core/styles/core.css';
+}
+
+@layer utilities {
+  /* Tailwind utilities */
+  @import 'tailwindcss/utilities.css';
+}
+```
+
+### Icons SVGs
+
+<PlatformFilter>
+
+<Angular>
+
+Add icon SVGs to the static assets in the
+[`architect.build.options.assets`][angular-config-assets] section of the
+`angular.json` configuration file:
+
+```json title="angular.json"
+{
+  "projects": {
+    "my-project": {
+      "architect": {
+        "build": {
+          "options": {
+            "assets": [
+              {
+                "glob": "*.svg",
+                "input": "node_modules/@quartzds/se-icons-core/dist/stroke",
+                "output": "assets/qds/icons/core"
+              },
+              {
+                "glob": "*.svg",
+                "input": "node_modules/@quartzds/se-icons-general/dist/stroke",
+                "output": "assets/qds/icons/default"
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+</Angular>
+
+<Reactt>
+
+Add the icon libraries to your bundled assets by configuring your bundler (Vite,
+Webpack, etc.) to copy the SVG files.
+
+<BundleIconsViteExample />
+
+</Reactt>
+
+<Vue>
+
+Add the icon libraries to your bundled assets by configuring your bundler (Vite,
+Webpack, etc.) to copy the SVG files.
+
+<BundleIconsViteExample />
+
+</Vue>
+
+<WebComponents>
+
+Copy the SVG files from icon libraries to your `<ASSETS>` destination, using a
+different subfolder for each icon library.
+
+For example:
+
+- `<ASSETS>/icons/core` -> Core icons SVG files
+- `<ASSETS>/icons/default` -> Default icons SVG files
+
+:::tip Use the brand icon libraries helpers
+
+The `@quartzds/se-icons-core` and `@quartzds/se-icons-general` libraries expose
+global constants providing the internal path to the SVG files that you can use
+to configure your deployment.
+
+Using these helpers prevents breaking changes if the libraries change their
+internal organization in the future.
+
+Here's an example script using these helpers to copy SVG files to a static
+assets folder:
+
+```ts
+import { strokeIconsInternalFolder as coreInternalPath } from '@quartzds/se-icons-core'
+import { strokeIconsInternalFolder as generalInternalPath } from '@quartzds/se-icons-general'
+
+import fs from 'node:fs'
+
+const STATIC_ASSETS_FOLDER = './assets/qds'
+
+fs.cpSync(
+  `./node_modules/@quartzds/se-icons-core/${coreInternalPath}/`,
+  `${STATIC_ASSETS_FOLDER}/icons/core`,
+  {
+    recursive: true,
+  },
+)
+
+fs.cpSync(
+  `./node_modules/@quartzds/se-icons-general/${generalInternalPath}/`,
+  `${STATIC_ASSETS_FOLDER}/icons/default`,
+  {
+    recursive: true,
+  },
+)
+```
+
+:::
+
+</WebComponents>
+
+</PlatformFilter>
+
+### Other brand assets
+
+Brands may provide additional assets to use in your project: custom fonts,
+logotypes, illustrations, videos, etc. Please refer to each brand package to get
+info on how to set up and use those assets.
+
+For example, the Schneider Electric brand provides the `@quartzds/se-fonts`
+package with custom fonts used in the _Websites_ prism.
+
+[Content Hierarchy]: /learn/design-essentials/content-hierarchy/
+[mdn-link]:
+  https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/link
+[angular-config-styles]:
+  https://angular.dev/reference/configs/workspace-config#styles-and-scripts-configuration
+[angular-config-assets]:
+  https://angular.dev/reference/configs/workspace-config#assets-configuration

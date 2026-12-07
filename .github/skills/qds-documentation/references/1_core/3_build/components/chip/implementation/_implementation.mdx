@@ -1,0 +1,67 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+intent: Use
+
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+
+# Content overview
+summary:
+  Implementation guide for chip component, covering importing, API reference for
+  properties, events, methods, and truncation behavior.
+answersTo:
+  - How do I import the chip component?
+  - What properties are available for chips?
+  - What events do chips emit?
+  - What methods are available on chips?
+  - How does truncation work for chips?
+  - How do I implement chips in my project?
+topics:
+  - Chip importing
+  - Properties API
+  - Events API
+  - Methods API
+  - Text truncation
+  - Component implementation
+---
+
+import stencilDocs from '@quartzds/core/docs.json'
+import StencilApiTable from '@site/src/StencilApiTable'
+import CherryPickComponent from '@site/src/CherryPickComponent'
+
+## Importing
+
+<CherryPickComponent component="QdsChip"></CherryPickComponent>
+
+## API
+
+### Properties
+
+<StencilApiTable componentTag="qds-chip" category="props" data={stencilDocs} />
+
+### Events
+
+<StencilApiTable componentTag="qds-chip" category="events" data={stencilDocs} />
+
+### Methods
+
+<StencilApiTable
+  componentTag="qds-chip"
+  category="methods"
+  data={stencilDocs}
+/>
+
+## Implementation tips
+
+### Truncation
+
+Quartz components all come with specified truncation behavior.
+
+```jsx live
+<qds-chip class="w-[100px]" text="A long text for chip"></qds-chip>
+```

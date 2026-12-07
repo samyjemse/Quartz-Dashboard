@@ -1,0 +1,273 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: Best practices
+sidebar_position: 300
+
+# Writing settings
+intent: Learn
+voice: Authoritative
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+
+# Content overview
+summary:
+  Provides practical HMI design best practices covering navigation, system
+  feedback, alarms, focus states, scrolling, steppers, long press interactions,
+  functional consistency, animation, and sounds.
+answersTo:
+  - How should navigation adapt to screen size?
+  - What are the benefits of single-key scrolling?
+  - What is effective system feedback?
+  - How should alarm criticality be displayed?
+  - What is the purpose of focus states?
+  - How do I design effective scroll bars?
+  - When should I use long press interactions?
+topics:
+  - Navigation structure
+  - System feedback
+  - Alarm criticality
+  - Focus states
+  - Scroll bars
+  - Long press interactions
+  - Functional consistency
+---
+
+import IconHeader from '@site/src/IconHeader'
+
+<IconHeader icon="light-bulb-on">
+
+# Best practices
+
+This section gathers practical best practices for HMI design, drawn from
+usability research and industry standards. Following these recommendations helps
+teams build interfaces that are easier to use, more reliable, and safer for
+operators.
+
+</IconHeader>
+
+## Navigation structure must adapt to screen size
+
+Navigation structures, control keys, and screen templates must adapt to screen
+size.
+
+![](navigation-adapt-to-screen-size.svg#center)
+
+Screen size determines how much information can be displayed. It directly
+affects the screen template and can change the content tree. Additional
+directional navigation keys can improve navigation on larger screens.
+
+## Use one key to control scrolling
+
+Single-key navigation lets operators browse a long list of items with one key,
+helping them stay focused on the task.
+
+![](one-key-for-scrolling.svg#center)
+
+A single navigation key simplifies interaction and makes interface exploration
+easier:
+
+- It reduces the cognitive load created by multiple navigation keys, allowing
+  operators to focus on core tasks such as searching and exploring menus.
+- It helps users stay focused on the task at hand.
+- It supports more intuitive and efficient movement through the application,
+  which can reduce task completion time.
+- It can improve accessibility.
+
+## System feedback
+
+System feedback includes any visual cue that informs users about the state of a
+system or the outcome of their actions, such as micro-interactions, progress
+bars, state changes, confirmations, and error messages.
+
+![](system-feedback-illustration.svg#center)
+
+Effective feedback:
+
+- Confirms actions, displays results, and provides real-time system status.
+- Helps users correct errors, suggests next steps, and enables fine-tuning of
+  actions.
+- Fosters a sense of control and understanding of the system.
+
+## Alarm criticality
+
+Alarm criticality is a specific and important form of feedback for our users.
+
+![](alarm-criticity-symbols.svg#center)
+
+Criticality levels:
+
+- Emphasize the urgency of system feedback.
+- Combine colors, shapes, and symbols to create clear differentiation, with
+  blink frequency added when needed.
+- Support faster understanding of the notification system.
+
+## Focus
+
+A focus state uses visual feedback to inform users of their current position
+within the navigation structure.
+
+![](focus-feedback.svg#center)
+
+This not only enhances users' understanding of the overall layout but also
+facilitates their navigation through different sections or pages.
+
+By readily identifying their location within the hierarchy, users maintain a
+sense of orientation, minimizing the risk of getting lost or disoriented while
+exploring the application.
+
+## Scroll bar
+
+A scroll bar is a key navigation aid for long item lists. It gives users visual
+feedback about their current position within the content.
+
+![](scroll-feedback.svg#center)
+
+A scroll bar shows the user's position within the content. It helps users gauge
+how much content remains and understand the overall length of a list.
+
+The pixel size of the scroll bar should be proportional to the length of the
+list of items it allows you to browse: the longer the list, the smaller the
+scroll bar.
+
+Ideally, on a touchscreen, the scroll bar should be an interactive element that
+allows the user to browse the list of items.
+
+Additionally, truncating the last displayed item on the screen provides a subtle
+visual cue, implying that further content exists beyond the current viewport and
+encouraging the user to scroll down.
+
+## Finite list of items
+
+A finite list gives operators a clear understanding of their current position
+within the navigation process.
+
+![](finite-list-items.svg#center)
+
+Clearly indicating the start and end within a list of items enhances users'
+understanding of the overall navigational structure.
+
+This fosters efficiency by minimizing the time users expend in exploring the
+available item lists.
+
+## Steppers guide through step-by-step operations
+
+They guide users through a process or workflow.
+
+![](stepper-illustration.svg#center)
+
+Steppers support task completion by dividing complex forms into simpler steps.
+They provide a clear sense of progress and help users understand their current
+position in the process.
+
+Decomposing complex tasks or forms into smaller, more manageable steps enhances
+usability. By segmenting the process into discrete chunks, users feel less
+overwhelmed and can focus on completing each step sequentially.
+
+This approach demonstrably improves user experience by minimizing cognitive
+load. To prevent errors and provide users with immediate feedback, stepper forms
+should include validation mechanisms that ensure accurate and valid information
+is entered at each step.
+
+## Long press
+
+A long-press interaction can provide contextual shortcuts that enhance
+navigation, such as scrolling, preview, or returning home.
+
+![](long-press-illustration.svg#center)
+
+:::important Definition
+
+A long press, as defined by the ISO 9241-410:2008 standard, refers to a key
+actuation lasting beyond 500 ms, with an upper threshold set at 750 ms.
+
+:::
+
+A long press on a key can either replicate the function of a short press (e.g.,
+rapid navigation through a list with a long press on the arrow key) or activate
+additional functionalities, such as navigating to the top level of the interface
+with a long press on the “Back” key.
+
+Alternatively, a long press can activate a secondary function related to the
+short press. For example, a long press on the "OK" button might enable direct
+saving of the entered values, thus bypassing the need for double confirmation in
+critical choices.
+
+To minimize unintended long press activations, the activation delay should be
+set to the extended interaction time recommended by the international standard
+ISO 9241-410:2008 (i.e., 750 milliseconds).
+
+| Keys            | Short press                       | Long press                        |
+| --------------- | --------------------------------- | --------------------------------- |
+| OK              | validate                          | save changes                      |
+| Back            | unvalidate, go back               | exit changes, return to main page |
+| Navigation keys | move focus, change value settings | fast scroll                       |
+
+<figure>
+
+![](long-press-navigation-example.svg)
+
+<figcaption>Example workflow using long press to navigate through a hierarchy of pages.</figcaption>
+</figure>
+
+## Functional Consistency
+
+![](functional-consistency-illustration.svg#center)
+
+To ensure a consistent user experience, all our applications must adhere to the
+following design principles:
+
+- Iconography and color scheme: these elements should be identical across all
+  applications to represent the different states of the same component.
+- Presentation: fonts, data presentation and visualization, and character
+  spacing must be coherent.
+- Menu terminology: the naming conventions, wording, and definitions of
+  functionality must be consistent throughout all applications.
+- Navigation structure and menu layout: for functions that serve the same
+  purpose, the navigation structure and menu layout should be consistent within
+  a product.
+
+## Animation
+
+Animation can provide immediate feedback to users.
+
+![](animation-illustration.svg#center)
+
+:::careful
+
+Use pulsing lights purposefully and with care.
+
+:::
+
+Because they attract significant visual attention, using them as the primary
+stimulus can distract operators and reduce efficiency. Animations and
+micro-interactions can improve the user experience, but overuse can annoy users
+and interfere with task completion.
+
+Keep these principles in mind:
+
+- Animations can guide attention and highlight critical information, such as
+  safety alarms or urgent messages.
+- Subtle micro-interactions can improve the user experience.
+- Pulses can improve element visibility, reinforce icon meaning, and provide an
+  additional information channel beyond color and shape.
+
+## Sounds
+
+Use sounds for critical alarms only.
+
+![](audio-feedback-illustration.svg#center)
+
+Sounds help users locate the source of an alarm, alongside blinking lights.
+
+To make the alarm sound effective, it should be set at least 15 db higher than
+the ambient noise level.
+
+The alarm tone itself should incorporate a variety of frequencies and possess a
+distinct character that minimizes the risk of confusion with either other alarms
+or environmental sounds. Alarms must not frighten, overwhelm, or otherwise
+incapacitate users more than necessary.

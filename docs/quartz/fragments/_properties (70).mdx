@@ -1,0 +1,389 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+title: Schneider Electric
+sidebar_position: 10
+toc_max_heading_level: 2
+
+intent: Use
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Beginner
+
+# Content overview
+summary:
+  Comprehensive guide to the Schneider Electric brand in Quartz, covering design
+  tokens, icon libraries, fonts, and logotypes for web platforms.
+answersTo:
+  - What assets does the Schneider Electric brand provide?
+  - How to install Schneider Electric design tokens?
+  - What icon libraries are available for Schneider Electric?
+  - How to set up Schneider Electric fonts in different frameworks?
+  - How to use Schneider Electric logotypes in Angular, React, Vue, and Web
+    Components?
+  - What themes and platforms does Schneider Electric support?
+  - Where to find Schneider Electric icon websites?
+topics:
+  - Schneider Electric brand
+  - Design tokens
+  - Core and general icons
+  - Arial Rounded MT and Nunito fonts
+  - Light and dark themes
+  - Desktop and mobile platforms
+  - Logotype integration
+---
+
+import IconHeader from '@site/src/IconHeader'
+import {
+  Angular,
+  PagePlatformSelector,
+  PlatformFilter,
+  Reactt,
+  Vue,
+  WebComponents,
+} from '@site/src/PlatformFilter'
+
+import BundleBrandStylesheets from '../installation/web-platform-setup/bundle/_bundle-brand-stylesheets.mdx'
+
+import useBaseUrl from '@docusaurus/useBaseUrl'
+
+<IconHeader image={useBaseUrl('/assets/images/logo-symbol.svg')}>
+
+# Schneider Electric
+
+The primary brand in Quartz Open.
+
+Use the [SE Brand Storybook][] to explore the assets available in the brand
+packages.
+
+<PagePlatformSelector />
+
+</IconHeader>
+
+:::important Follow general setup instructions first
+
+See the [Figma setup][] and [Development setup][] pages for instructions on
+configuring the required packages for the Core library.
+
+:::
+
+::::internal
+
+## Overview
+
+This page covers the Schneider Electric brand assets available in Quartz,
+including tokens, icons, fonts, and logo assets.
+
+Schneider Electric brand packages use the `SE` or `se-` prefix:
+
+| Asset             | Description                                                   | Figma library                     | NPM package                  |
+| ----------------- | ------------------------------------------------------------- | --------------------------------- | ---------------------------- |
+| **Design tokens** | Theme and platform styles                                     | _Included in component libraries_ | `@quartzds/se-tokens`        |
+| **Core icons**    | Mandatory icons for Quartz components                         | _Included in component libraries_ | `@quartzds/se-icons-core`    |
+| **General icons** | 1000+ general-purpose icons to use in your UI                 | `SE \| Icons \| General`          | `@quartzds/se-icons-general` |
+| **Fonts**         | Fonts used by the _Websites_ prism                            | _Not applicable_                  | `@quartzds/se-fonts`         |
+| **Assets**        | Logotypes for the Schneider Electric brand and product ranges | _Not yet available_               | `@quartzds/se-assets`        |
+
+## Design tokens
+
+The Schneider Electric brand provides the following themes:
+
+- `light` theme: a clean, classic theme
+- `dark` theme: a more vibrant, modern theme
+
+:::tip Let users choose their theme
+
+Avoid enforcing a specific theme. Use the same theme as the user's system
+preferences.
+
+:::
+
+The Schneider Electric brand provides the following platforms:
+
+- `desktop`: screen width >= 1025px
+- `tablet` (not yet supported): screen width between 601px and 1024px
+- `mobile`: screen widths \<= 600px
+
+:::tip Automatically toggle the platform from context
+
+Products on the web platform should automatically apply the correct platform
+with _media queries_.
+
+:::
+
+### In Figma
+
+Schneider Electric tokens are embedded in the component libraries. You do not
+need to enable them separately.
+
+Refer to the [usage instructions][figma usage] to learn how to apply them to
+your designs.
+
+### In code
+
+Install the `@quartzds/se-tokens` package in your project.
+
+<BundleBrandStylesheets />
+
+See the [development setup][] pages for detailed instructions on initializing
+the theme and platform.
+
+## Icon libraries
+
+The Schneider Electric brand provides two icon libraries:
+
+- _Core_ icons: mandatory icons for Quartz components
+- _General_ icons: 1000+ general-purpose icons to use in your UI
+
+### Icon websites
+
+Each library includes a dedicated website where you can:
+
+- Search for icons
+- Copy icon names (for use in Quartz)
+- Download icon files (for non-Quartz use)
+
+Access the icon websites:
+
+- [Core icons library][core-icons-website]
+- [General icons library][general-icons-website]
+
+To request a new icon or suggest improvements, submit a request through the
+[Workfront request portal][icons-request].
+
+### In Figma
+
+In Figma, Core icons do not need any additional setup. They are already embedded
+in the component libraries.
+
+The `SE | Icons | General` library is enabled by default in new Figma files. For
+older files, you should [enable it][figma enable library] manually.
+
+### In code
+
+Install and register the following icon packages:
+
+| Package                      | Register as |
+| ---------------------------- | ----------- |
+| `@quartzds/se-icons-core`    | `core`      |
+| `@quartzds/se-icons-general` | `default`   |
+
+See the [development setup][] pages for detailed instructions on setting up icon
+libraries in your project.
+
+## Fonts
+
+### In Figma
+
+The default font is _Nunito_, an open source font readily available in Figma.
+
+For products in the _Websites_ prism, the _Arial Rounded MT_ is pre-installed in
+our Figma Enterprise account, so you do not need to install it separately.
+
+### In code
+
+#### Websites prism
+
+Products in the Websites prism scope use the "Arial Rounded MT" proprietary
+font.
+
+:::danger Do not use Arial Rounded MT in applications!
+
+Due to licensing restrictions, you must not use this font outside websites.
+
+:::
+
+Install the `@quartzds/se-fonts` package to use it in your product. This package
+contains the web font files as well as a CSS file containing the font family
+declarations.
+
+<PlatformFilter>
+
+<Angular>
+
+Import the default stylesheet in your root `styles.css` file with:
+
+```css title="styles.css"
+@import '@quartzds/se-fonts';
+```
+
+Angular bundler will automatically include the font files in your output.
+
+</Angular>
+
+<Reactt>
+
+Import the font stylesheet in your main component file (`App.tsx` or
+`index.tsx`):
+
+```tsx title="index.tsx"
+import '@quartzds/se-fonts'
+```
+
+Alternatively, import it in your root `index.css` file with:
+
+```css title="index.css"
+@import '@quartzds/se-fonts';
+```
+
+React bundler will automatically include the font files in your output.
+
+</Reactt>
+
+<Vue>
+
+Import the font stylesheet in your main file:
+
+```tsx title="main.js"
+import '@quartzds/se-fonts'
+```
+
+Alternatively, import them in your root `index.css` file with:
+
+```css title="index.css"
+@import '@quartzds/se-fonts';
+```
+
+Vue bundler will automatically include the font files in your output.
+
+</Vue>
+
+<WebComponents>
+
+Make sure the contents of the `node_modules/@quartzds/se-fonts/dist` folder are
+deployed to your static `<ASSETS>/fonts` destination. Then link the `index.css`
+file in your page header:
+
+```html
+<html>
+  <head>
+    <link rel="stylesheet" href="<ASSETS>/fonts/index.css" />
+  </head>
+</html>
+```
+
+</WebComponents>
+
+</PlatformFilter>
+
+#### Applications prism
+
+Applications use the [Nunito][] font with the `normal` and `bold` weights. Click
+the "Get font" button to see all available options to use Nunito in your
+application.
+
+When possible, import the font from the Google CDN using `@import` or `<link>`
+tags. If your application must work offline, you can download the font files and
+bundle them with your app.
+
+## Logotypes setup
+
+### In Figma
+
+The assets library is not yet available in Figma.
+
+### In code
+
+<PlatformFilter>
+
+<Angular>
+
+Add entries in the [`architect.build.options.assets`][angular-config-assets]
+section of the `angular.json` configuration file, using _glob selectors_ to
+target the SVG files you need:
+
+```json title="angular.json"
+{
+  "projects": {
+    "my-project": {
+      "architect": {
+        "build": {
+          "options": {
+            "assets": [
+              {
+                "glob": "**/*.svg",
+                "input": "node_modules/@quartzds/se-assets/logos",
+                "output": "assets/qds/logos"
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+Then use the SVGs in a component template:
+
+```html title="myComponent.template.html"
+<img src="/assets/qds/logos/logo-se-light.svg" alt="Schneider Electric logo" />
+```
+
+</Angular>
+
+<Reactt>
+
+Import and use SVG files directly in your component code:
+
+```tsx title="MyComponent.tsx"
+import SELogoLight from '@quartzds/se-assets/logos/logo-se-light.svg'
+
+function MyComponent() {
+  return <img src={SELogoLight} alt="Schneider Electric logo" />
+}
+```
+
+</Reactt>
+
+<Vue>
+
+Import and use SVG files directly in your component code:
+
+```html title="MyComponent.vue"
+<script setup>
+  import SELogoLight from '@quartzds/se-assets/logos/logo-se-light.svg'
+</script>
+
+<template>
+  <img :src="SELogoLight" alt="Schneider Electric logo" />
+</template>
+```
+
+</Vue>
+
+<WebComponents>
+
+Make sure the SVG files from the `node_modules/@quartzds/se-assets` folder are
+deployed to your static `<ASSETS>/logos` destination. Then use them in your HTML
+code:
+
+```html
+<img src="<ASSETS>/logos/logo-se-light.svg" alt="Schneider Electric logo" />
+```
+
+</WebComponents>
+
+</PlatformFilter>
+
+::::
+
+[SE Brand Storybook]:
+  https://pages.github.schneider-electric.com/quartzds/brand-se/
+[core-icons-website]:
+  https://pages.github.schneider-electric.com/quartzds/brand-se/iframe.html?viewMode=docs&id=icons-core-core-icon-library--docs&globals=
+[general-icons-website]:
+  https://pages.github.schneider-electric.com/quartzds/brand-se/iframe.html?viewMode=docs&id=icons-general-general-icon-library--docs&globals=
+[icons-request]:
+  https://schneiderelec.my.workfront.com/requests/new?activeTab=tab-new-helpRequest&projectID=6508c04a0013f0d78fb935a9bbf23896&path=
+[figma setup]: /build/installation/figma-setup
+[figma enable library]:
+  https://help.figma.com/hc/en-us/articles/1500008731201-Add-or-remove-a-library-from-a-design-file
+[figma usage]: /build/usage/themes-platforms/#in-figma
+[development setup]: /build/installation/web-platform-setup
+[angular-config-assets]:
+  https://angular.dev/reference/configs/workspace-config#assets-configuration
+[Nunito]: https://fonts.google.com/specimen/Nunito

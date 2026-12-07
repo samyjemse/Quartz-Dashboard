@@ -1,0 +1,124 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+title: Generic brand (template)
+sidebar_position: 20
+toc_max_heading_level: 2
+
+intent: Use
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Beginner
+
+# Content overview
+summary:
+  Describes the Generic brand template for Quartz, including its design tokens,
+  themes, platforms, and core icons packages.
+answersTo:
+  - What is the Generic brand in Quartz?
+  - What packages does the Generic brand provide?
+  - What themes are available in the Generic brand?
+  - What platforms are supported by the Generic brand?
+  - How to install Generic brand design tokens?
+  - How to install Generic brand core icons?
+  - Can I register a default icon library?
+topics:
+  - Generic brand
+  - Design tokens
+  - Light and dark themes
+  - Desktop and mobile platforms
+  - Core icons
+  - NPM packages
+  - Icon library registration
+---
+
+import IconHeader from '@site/src/IconHeader'
+import BundleBrandStylesheets from '../installation/web-platform-setup/bundle/_bundle-brand-stylesheets.mdx'
+
+<IconHeader icon="box-dotted-line">
+
+# Generic brand (template)
+
+An open-source sample brand for testing Quartz and bootstrapping your own brand.
+
+:::info Not available in Figma
+
+This sample brand is available only to developers. It is not intended for use in
+Figma.
+
+:::
+
+</IconHeader>
+
+:::important Follow general setup instructions first
+
+See the [Figma setup][] and [Development setup][] pages for instructions on
+configuring the mandatory packages for the Core libraries.
+
+:::
+
+## Overview
+
+The Generic brand provides the mandatory packages to make Quartz work, under the
+`generic-` prefix:
+
+| Asset             | Description                           | NPM package                    |
+| ----------------- | ------------------------------------- | ------------------------------ |
+| **Design tokens** | Themes and platforms styles           | `@quartzds/generic-tokens`     |
+| **Core icons**    | Mandatory icons for Quartz components | `@quartzds/generic-icons-core` |
+
+## Design tokens
+
+The Generic brand provides the following themes:
+
+- `light` theme: a clean, classic theme
+- `dark` theme: a more vibrant, modern theme
+
+:::tip Let users choose their theme
+
+Avoid enforcing a specific theme. Use the same theme as the user's system
+preferences.
+
+:::
+
+The Generic brand provides the following platforms:
+
+- `desktop`: screen width >= 1025px
+- `tablet` (not yet supported): screen width between 601px and 1024px
+- `mobile`: screen widths \<= 600px
+
+:::tip Automatically toggle the platform from context
+
+Products implemented on the web platform should automatically apply the correct
+platform using _media queries_.
+
+:::
+
+Install the `@quartzds/generic-tokens` package in your project.
+
+<BundleBrandStylesheets />
+
+See the [development setup][] page for detailed instructions on initializing the
+theme and platform.
+
+## Core icons library
+
+Install the `@quartzds/generic-icons-core` package in your project, then
+register it as the `core` library.
+
+:::note Optionally register a `default` icon library
+
+The Generic brand does not provide any icon other than the mandatory _Core
+icons_. You can register any open-source icon library as the `default` that will
+be used by default to resolve icon names in Quartz components.
+
+:::
+
+See the [development setup][] page for detailed instructions on setting up icon
+libraries in your project.
+
+[figma setup]: /build/installation/figma-setup
+[development setup]: /build/installation/web-platform-setup

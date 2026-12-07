@@ -1,0 +1,66 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+intent: Use
+
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+---
+
+import CherryPickComponent from '@site/src/CherryPickComponent'
+import stencilDocs from '@quartzds/core/docs.json'
+import StencilApiTable from '@site/src/StencilApiTable'
+
+## Importing
+
+<CherryPickComponent component="QdsTooltip"></CherryPickComponent>
+
+## API
+
+### Events
+
+<StencilApiTable
+  componentTag="qds-tooltip"
+  category="events"
+  data={stencilDocs}
+/>
+
+### Methods
+
+<StencilApiTable
+  componentTag="qds-tooltip"
+  category="methods"
+  data={stencilDocs}
+/>
+
+## Implementation tips
+
+### Using slots for custom content
+
+The tooltip component supports slots, allowing you to include custom HTML
+content within the tooltip. This is useful for adding rich content like images,
+links, or formatted text.
+
+```jsx live
+<div class="qds-controls qds-unrelated">
+  <qds-button id="tooltip-button" text="Default fitting behavior"></qds-button>
+  <qds-tooltip
+    target="#tooltip-button"
+    role="dialog"
+    aria-labelledby="title"
+    placement="right"
+  >
+    <qds-title id="title">
+      Example <strong>Emphasized title</strong>
+    </qds-title>
+    <p>
+      Example tooltip with some <strong>strong text</strong> for added emphasis!
+    </p>
+    <qds-button text="Footer"></qds-button>
+  </qds-tooltip>
+</div>
+```

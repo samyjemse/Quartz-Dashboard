@@ -1,0 +1,104 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: Lottie player
+
+# Writing settings
+intent: Use
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Expert
+
+# Content overview
+summary:
+  Learn how to embed Lottie animations in MDX pages by importing animation
+  files, rendering them with LottiePlayer, and configuring playback options.
+answersTo:
+  - How do I use the LottiePlayer component?
+  - How do I import a Lottie animation file into an MDX page?
+  - Which animation file formats does LottiePlayer support?
+  - How do I autoplay or loop a Lottie animation?
+  - How do I make a Lottie animation play on hover?
+  - What does the src property expect on LottiePlayer?
+  - Where can I find the full list of LottiePlayer options?
+topics:
+  - LottiePlayer component
+  - Animation files
+  - JSON animations
+  - dotLottie files
+  - Playback options
+  - MDX imports
+  - Interactive media
+---
+
+import IconHeader from '@site/src/IconHeader'
+
+import LottiePlayer from '@site/src/LottiePlayer'
+import LottieExample from './quartz-logo-facets.json'
+
+<IconHeader icon="arrow-triangle-right">
+
+# Lottie player
+
+This component displays a [Lottie animation file][lottie]. Note that lottie
+files can have either the `.json` or `.lottie` extension, depending on how they
+were exported.
+
+</IconHeader>
+
+## Setup
+
+First, import the `<LottiePlayer>` component at the top of your markdown
+content:
+
+```md title="myPage.mdx"
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+title: My markdown page
+---
+
+import LottiePlayer from '@site/src/LottiePlayer'
+```
+
+Then, copy the `.lottie` or `.json` file next to your `.mdx` page, and import a
+reference to it:
+
+```md
+import MyAnimation from './my-animation.lottie'
+```
+
+Finally, add the component where you want to display the animation, using the
+following syntax:
+
+```jsx
+<LottiePlayer src={MyAnimation} autoplay />
+```
+
+Example:
+
+```jsx
+<LottiePlayer src={LottieExample} autoplay loop />
+```
+
+<LottiePlayer src={LottieExample} autoplay loop />
+
+## Options
+
+- `src={...}`: source of the animation (see above)
+- `autoplay`: auto-start the animation on load
+- `loop`: if the animation should loop
+- `playOnHover`: play the animation on mouse hover and pause on mouse out
+
+See the [dotLottie Player documentation][dotlottie] for the complete list of
+options.
+
+[lottie]: https://lottiefiles.com/what-is-lottie
+[dotlottie]:
+  https://developers.lottiefiles.com/docs/dotlottie-player/dotlottie-react/properties/

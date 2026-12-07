@@ -1,0 +1,54 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+intent: Use
+
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+
+# Content overview
+summary:
+  Implementation guide for checkbox component, covering importing, API reference
+  for events and methods.
+answersTo:
+  - How do I import the checkbox component?
+  - What events do checkboxes emit?
+  - What methods are available on checkboxes?
+  - How do I implement checkboxes in my project?
+topics:
+  - Checkbox importing
+  - Events API
+  - Methods API
+  - Component implementation
+  - Web components
+---
+
+import stencilDocs from '@quartzds/core/docs.json'
+import CherryPickComponent from '@site/src/CherryPickComponent'
+import StencilApiTable from '@site/src/StencilApiTable'
+
+## Importing
+
+<CherryPickComponent component="QdsCheckbox"></CherryPickComponent>
+
+## API
+
+### Events
+
+<StencilApiTable
+  componentTag="qds-checkbox"
+  category="events"
+  data={stencilDocs}
+/>
+
+### Methods
+
+<StencilApiTable
+  componentTag="qds-checkbox"
+  category="methods"
+  data={stencilDocs}
+/>

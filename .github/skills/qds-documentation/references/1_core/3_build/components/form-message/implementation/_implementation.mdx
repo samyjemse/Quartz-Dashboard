@@ -1,0 +1,60 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Writing settings
+intent: Use
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+
+# Content overview
+summary:
+  Implementation guide for the Form Message component, covering importing, API
+  reference for events and methods, and truncation behavior.
+answersTo:
+  - How do I import the Form Message component?
+  - What events does the Form Message component emit?
+  - What methods are available for the Form Message component?
+  - How does truncation work for Form Messages?
+  - How do I implement Form Messages in my project?
+topics:
+  - Form Message importing
+  - Events API
+  - Methods API
+  - Truncation behavior
+  - Component implementation
+---
+
+import CherryPickComponent from '@site/src/CherryPickComponent'
+import stencilDocs from '@quartzds/core/docs.json'
+import StencilApiTable from '@site/src/StencilApiTable'
+
+## Importing
+
+<CherryPickComponent component="QdsFormMessage"></CherryPickComponent>
+
+## API
+
+### Events
+
+<StencilApiTable
+  componentTag="qds-form-message"
+  category="events"
+  data={stencilDocs}
+/>
+
+### Methods
+
+<StencilApiTable
+  componentTag="qds-form-message"
+  category="methods"
+  data={stencilDocs}
+/>
+
+### Truncation
+
+The form message is never truncated; it always displays its full content
+regardless of the container size.

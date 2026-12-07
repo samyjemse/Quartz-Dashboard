@@ -1,0 +1,233 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: Iconography
+sidebar_position: 250
+
+# Writing settings
+intent: Learn
+voice: Authoritative
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+
+# Content overview
+summary:
+  Covers iconography guidelines including icon definitions, where icons appear
+  in interfaces, best practices for touch targets and accessibility, and
+  resources for finding and requesting icons.
+answersTo:
+  - What are icons in the Quartz design system?
+  - How do icons differ from logotypes, technical symbols, and illustrations?
+  - Where do icons appear in digital interfaces?
+  - What are the best practices for icon touch target sizes?
+  - What accessibility guidelines apply to icons?
+  - How should I choose and use icons consistently?
+  - Where can I find and request icons?
+topics:
+  - Icon definition
+  - Icon styles
+  - Components with icons
+  - Signs
+  - App icons
+  - Touch target sizes
+  - Icon accessibility
+---
+
+import IconHeader from '@site/src/IconHeader'
+import { TwoCols, FourCols } from '@site/src/Columns'
+import Card from '@site/src/Card'
+
+<IconHeader icon="arrow-outline-up-right">
+
+# Iconography
+
+Icons help illustrate Schneider Electric value and solutions. They support
+communication without requiring lengthy explanations.
+
+</IconHeader>
+
+## Definition
+
+Icons are simplified representations of an object, location, action, or idea.
+They should be easy to decode and recognizable at small sizes. Icons can carry
+meaning across languages and contexts.
+
+<FourCols>
+  <Card subdued center icon="house" />
+  <Card subdued center icon="globe-pacific" />
+  <Card subdued center icon="arrow-outline-rotate-right" />
+  <Card subdued center icon="person-inside-circle" />
+</FourCols>
+
+Our icons use a distinctive open-line style, are shared across Schneider
+Electric products and communications, and are part of our brand identity.
+
+### Other graphic elements that are not icons
+
+<TwoCols level="subsection" ratio="1-5" className="items-center">
+  
+![](logotypes-examples.svg)
+
+<div>
+
+#### Logotypes and glyphs
+
+A logotype is a wordmark or a combined symbol that is usually a registered
+identifier for a brand, while icons are simple functional graphics representing
+one idea or object.
+
+</div>
+
+</TwoCols>
+
+<TwoCols level="subsection" ratio="1-5" className="items-center">
+
+![](technical-symbols-examples.svg)
+
+<div>
+
+#### Technical symbols
+
+Some technical and legal symbols follow standard conventions that cannot be
+altered to fit a specific style, including electrical, electronic, safety,
+sustainability, packaging, and pneumatic symbols. Therefore, they are not
+included in the icon library.
+
+</div>
+
+</TwoCols>
+
+<TwoCols level="subsection" ratio="1-5" className="items-center">
+
+![](illustration-example.webp)
+
+<div>
+
+#### Illustrations
+
+Illustrations are more complex representations that can depict entire scenes.
+Unlike icons, which are functional, illustrations are used primarily to support
+storytelling or atmosphere.
+
+</div>
+
+</TwoCols>
+
+### Where icons appear
+
+In digital interfaces, icons can be used in different elements:
+
+<TwoCols level="subsection" ratio="1-5" className="items-center">
+
+![](location-example-components.svg)
+
+<div>
+
+#### Components
+
+Components such as title blocks and buttons can include icons to reinforce the
+function or message they convey.
+
+</div>
+</TwoCols>
+
+<TwoCols level="subsection" ratio="1-5" className="items-center">
+
+![](location-example-signs.svg)
+
+<div>
+
+#### Signs
+
+Signs combine defined icons with background shapes such as circles, triangles,
+rounded squares, or hexagons. They use specific brand colors to convey
+information, warnings, or status.
+
+</div>
+
+</TwoCols>
+
+<TwoCols level="subsection" ratio="1-5" className="items-center">
+
+![](location-example-app-icons.svg)
+
+<div>
+
+#### App Icons
+
+Signature app icons use specific styles and backgrounds to represent Schneider
+Electric digital applications. They are trademarked and have a distinct identity
+compared with other icon uses.
+
+</div>
+
+</TwoCols>
+
+<TwoCols level="subsection" ratio="1-5" className="items-center">
+
+![](location-example-illustrations.svg)
+
+<div>
+
+#### Illustrations
+
+To maintain consistent meaning between icons and illustrations and to reinforce
+brand identity, icons are used inside illustrative compositions.
+
+</div>
+</TwoCols>
+
+## Best practices
+
+### Respect a minimum touch target size
+
+Provide adequate padding for interactive elements that contain icons so touch
+targets remain large enough to tap easily. In digital contexts, follow platform
+conventions for hit-area padding on interactive icons, for example a minimum of
+44 px on mobile.
+
+![](minimum-touch-area.svg)
+
+### Follow accessibility guidelines
+
+- If an icon is purely decorative and appears with accompanying text, do not
+  include text within the `<i>` element.
+- If an icon appears without text, the text within the `<i>` element must be
+  clear, concise, and meaningful.
+- Choose well-known icons when possible. The more familiar an icon is, the more
+  likely users are to understand it.
+- Be consistent. When users learn an icon's meaning or function, reusing that
+  icon for a different purpose creates confusion.
+- If the icon is actionable, for example a menu icon, make sure it is focusable
+  and has meaningful, concise alternative text.
+- The color contrast ratio between the icon and its background should be at
+  least 3:1.
+
+## Resources
+
+- Use the [SE General icons website][icons-website] to search for icons and
+  download them.
+- Browse the [Figma library][icons-figma-lib]
+- Browse the [Github repository][icons-github-repo]
+- [Request a new icon][request-icon]
+
+Additional resources:
+
+- [General brand guidelines for icons][brand-guidelines]
+- Developer usage guide (not yet available)
+- Icon guidelines for physical products and packaging (not yet available)
+- [Guidelines for creating new icons][icon-creation-styleguide]
+
+[icons-website]:
+  https://pages.github.schneider-electric.com/quartzds/brand-se/?path=/docs/icon-libraries-global-icons--docs
+[icons-figma-lib]:
+  https://www.figma.com/design/h4FnpYFGrbXuUNHmafYlUQ/%F0%9F%9A%A7-SE-%7C-Pictograms-%7C-1.0-beta.14?node-id=290-107&node-type=frame&t=Ulr5iI56Xf3uDyCx-11
+[icons-github-repo]: https://github.com/quartzds/brand-se
+[request-icon]:
+  https://schneiderelec.my.workfront.com/requests/new?activeTab=tab-new-helpRequest&projectID=6508c04a0013f0d78fb935a9bbf23896&path=
+[brand-guidelines]: https://brand.se.com/content/iconography
+[icon-creation-styleguide]: /contribute/other-topics/icon-creation-styleguide/

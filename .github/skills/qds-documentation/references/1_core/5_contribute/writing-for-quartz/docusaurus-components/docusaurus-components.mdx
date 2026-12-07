@@ -1,0 +1,331 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: Docusaurus components
+
+# Writing settings
+intent: Use
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Expert
+
+# Content overview
+summary:
+  Discover the custom Docusaurus components available in Quartz and learn the
+  MDX patterns for linking pages, supplying images, and composing richer
+  documentation layouts.
+answersTo:
+  - Which custom Docusaurus components are available in Quartz?
+  - How do I use Quartz components inside MDX pages?
+  - How do I provide internal URLs to Docusaurus components?
+  - How do I use useBaseUrl with component href properties?
+  - How do I provide images to custom components?
+  - Which components are available for layout, content blocks, and developer
+    docs?
+  - Where can I find documentation for a specific custom component?
+topics:
+  - Docusaurus components
+  - MDX authoring
+  - Internal links
+  - useBaseUrl
+  - Image imports
+  - Documentation layout
+  - Contributor docs
+---
+
+import IconHeader from '@site/src/IconHeader'
+import Card from '@site/src/Card'
+import { TwoCols } from '@site/src/Columns'
+import useBaseUrl from '@docusaurus/useBaseUrl'
+
+<IconHeader icon="squares-right-angles">
+
+# Docusaurus components
+
+Custom Docusaurus components that makes your writing experience a breeze.
+
+</IconHeader>
+
+:::tip This section is for contributors
+
+If you're looking for how to **use** Quartz to build your product, please refer
+to the _Build_ section.
+
+:::
+
+## Using components in markdown
+
+Docusaurus uses a special flavor of Markdown named [MDX][]. Simply put, it
+allows including code into the content (using the [JSX][] syntax). This, in
+turn, allows us to create custom components with simple syntax that gives you
+more control of the page layout from your Markdown file.
+
+:::faq Having a doubt about the syntax?
+
+Check [Docusaurus's Markdown documentation][docusaurus-mdx] for an accurate
+description of what you can do.
+
+:::
+
+## Providing URLs to components
+
+Some components (for example the [Card][]) accept URLs in their `href`
+parameters.
+
+In such cases, you must provide URLs relative to the root of the website and
+wrap them into the [`useBaseUrl()`][docusaurus-useBaseUrl] function.
+
+First, **import the `useBaseUrl` function** at the top of your Markdown content:
+
+```md title="myPage.mdx"
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+title: My markdown page
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+```
+
+Then, **wrap the target url into `{useBaseUrl('/your/url/here/')}`** and provide
+this to the `href` property:
+
+{/* prettier-ignore-start */}
+```jsx
+<Card href={useBaseUrl('/contribute/writing-for-quartz/docusaurus-components/admonition/')}>
+
+Don't forget empty lines around Markdown content.
+
+</Card>
+```
+{/* prettier-ignore-end */}
+
+:::careful Mind the `{` curly braces `}`!
+
+Because we're wrapping the URL fragment into a function call, **replace** the
+double-quotes `"` with `{` curly braces `}`:
+
+<TwoCols level="subsection" nomargin>
+
+```jsx title="✅ Correct"
+<Card href={useBaseUrl('/...../')}>
+```
+
+```jsx title="❌ Incorrect"
+<Card href="useBaseUrl('/...../')">
+<Card href="{useBaseUrl('/...../')}">
+```
+
+</TwoCols>
+
+:::
+
+### How to find the URL to a specific page
+
+When running the website locally on your computer:
+
+1. Navigate to the page you want to link to
+2. Look at your browser's address bar
+3. Copy the fragment of the URL that comes after the `http://localhost:3000`
+   part, including the starting and trailing slashes `/`.
+4. Paste that fragment into the `{useBaseUrl('')}` wrapper in the `href`
+   property.
+
+### Example
+
+1. Navigate to _Learn > Design essentials > Importance_
+2. The address bar displays
+   `http://localhost:3000/learn/design-essentials/importance/`
+3. Copy the `/learn/design-essentials/importance/` fragment into the
+   `useBaseUrl` of the `href` property
+
+{/* prettier-ignore-start */}
+```jsx
+<Card href={useBaseUrl('/learn/design-essentials/importance/')}>
+
+Don't forget empty lines around Markdown content.
+
+</Card>
+```
+{/* prettier-ignore-end */}
+
+:::careful Don't forget the trailing slash!
+
+There's a bug in the production environment that requires all URLs to include a
+`/` at their end.
+
+:::
+
+## Providing images to components
+
+Some components accept images in their properties, like the `heroImage` property
+of the [Card][] component. The cleanest way to provide images is to put them
+next to the `.mdx` page that consumes them and import them in the page.
+
+First, **import the image** at the top of your Markdown content. You can give it
+any name you want with CapitalizedCasing, and prepent the `./` characters before
+the name of the image file:
+
+```md title="myPage.mdx"
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+title: My markdown page
+---
+
+import MyPreferredImageName from './some-image.svg';
+```
+
+Then, privde this image name, wrapped into `{` curly braces `}`, to the
+component property:
+
+{/* prettier-ignore-start */}
+```jsx
+<Card heroImage={MyPreferredImageName}>
+
+Don't forget empty lines around Markdown content.
+
+</Card>
+```
+{/* prettier-ignore-end */}
+
+:::careful Mind the `{` curly braces `}`!
+
+Because we're importing the image, **replace** the double-quotes `"` with `{`
+curly braces `}`:
+
+<TwoCols level="subsection" nomargin>
+
+```jsx title="✅ Correct"
+<Card heroImage={MyImage}>
+```
+
+```jsx title="❌ Incorrect"
+<Card heroImage="MyImage">
+<Card heroImage="{MyImage}">
+```
+
+</TwoCols>
+
+:::
+
+## Components
+
+### Layout
+
+<TwoCols>
+
+<Card heroIcon="window-full-screen" title="Icon header" href={useBaseUrl('/contribute/writing-for-quartz/docusaurus-components/icon-header/')}>
+
+Standardized header with icon and lead text.
+
+</Card>
+
+<Card heroIcon="window-multi-column" title="Columns" href={useBaseUrl('/contribute/writing-for-quartz/docusaurus-components/columns/')}>
+
+Organize content in up to four responsive columns.
+
+</Card>
+
+</TwoCols>
+
+### Content blocks
+
+<TwoCols>
+
+<Card heroIcon="magnifying-glass-square-dotted-line" title="Storybook component preview" href={useBaseUrl('/contribute/writing-for-quartz/docusaurus-components/storybook-component-preview/')}>
+
+Embed the Storybook preview of a component
+
+</Card>
+
+<Card heroIcon="light-bulb-on" title="Admonition" href={useBaseUrl('/contribute/writing-for-quartz/docusaurus-components/admonition/')}>
+
+Highlight important information in boxes.
+
+</Card>
+
+<Card heroIcon="eye-slash" title="Visibility admonitions" href={useBaseUrl('/contribute/writing-for-quartz/docusaurus-components/visibility-admonitions/')}>
+
+Special admonitions to control the scope of publishing of a given block of
+content.
+
+</Card>
+
+<Card heroIcon="window-single-column" title="Card" href={useBaseUrl('/contribute/writing-for-quartz/docusaurus-components/card/')}>
+
+A multi-purpose visual block that standardizes icon, title and content
+presentation.
+
+</Card>
+
+<Card heroIcon="stars-small-3" title="Guiding principle" href={useBaseUrl('/contribute/writing-for-quartz/docusaurus-components/guiding-principle/')}>
+
+Standardized card for guiding principles.
+
+</Card>
+
+<Card heroIcon="check-circle" title="Do / Don't" href={useBaseUrl('/contribute/writing-for-quartz/docusaurus-components/do-dont/')}>
+
+Highlight important guidelines with examples.
+
+</Card>
+
+<Card heroIcon="arrow-triangle-right" title="Lottie player" href={useBaseUrl('/contribute/writing-for-quartz/docusaurus-components/lottie-player/')}>
+
+Display a Lottie animation file.
+
+</Card>
+
+</TwoCols>
+
+### Developer documentation
+
+<TwoCols>
+
+<Card heroIcon="dropper" title="Cherry-pick component" href={useBaseUrl('/contribute/writing-for-quartz/docusaurus-components/cherry-pick-component/')}>
+
+Tell developers how to import a single component.
+
+</Card>
+
+<Card heroIcon="table" title="Stencil API table" href={useBaseUrl('/contribute/writing-for-quartz/docusaurus-components/stencil-api-table/')}>
+
+Display component's properties, events and functions.
+
+</Card>
+
+</TwoCols>
+
+### Other
+
+<TwoCols>
+
+<Card heroIcon="globe-lines" title="Apply Websites styles" href={useBaseUrl('/contribute/writing-for-quartz/docusaurus-components/apply-websites-styles/')}>
+
+Apply styles from the _Websites_ prism to a specific page.
+
+</Card>
+
+<Card disabled heroIcon="laptop-side" title="Apply Applications styles" href={useBaseUrl('/contribute/writing-for-quartz/docusaurus-components/apply-apps-styles/')}>
+
+Apply styles from the _Applications_ prism to a specific page.
+
+</Card>
+
+</TwoCols>
+
+[mdx]: https://mdxjs.com/
+[jsx]: https://react.dev/learn/writing-markup-with-jsx
+[docusaurus-mdx]: https://docusaurus.io/docs/3.7.0/markdown-features
+[Card]: /contribute/writing-for-quartz/docusaurus-components/card/
+[docusaurus-useBaseUrl]:
+  https://docusaurus.io/docs/3.7.0/docusaurus-core#useBaseUrl

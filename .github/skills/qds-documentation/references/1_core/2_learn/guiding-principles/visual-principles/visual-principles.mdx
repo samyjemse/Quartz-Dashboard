@@ -1,0 +1,159 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: Visual principles
+sidebar_position: 120
+hide_table_of_contents: true
+
+# Writing settings
+intent: Learn
+voice: Authoritative
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+
+# Content overview
+summary:
+  Quartz visual principles are built on Focus and Engage intentions, with eight
+  core principles that create meaningful, enjoyable, and consistent user
+  experiences across all interfaces.
+answersTo:
+  - What are the two main intentions of Schneider Electric interfaces?
+  - What is the Unbox principle?
+  - How does the Highlight principle work?
+  - What is the purpose of the Layers principle?
+  - How does the Status principle indicate system state?
+  - What is the Attract principle?
+  - How do the visual principles create consistency?
+topics:
+  - Focus and Engage intentions
+  - Unbox: Content over containers
+  - Highlight: Making important content stand out
+  - Layers: Creating depth and hierarchy
+  - Status: Color dominance for system state
+  - Attract: Bold graphics and movement
+  - Dynamic: Interactions and transitions
+---
+
+import Card from '@site/src/Card'
+import { TwoCols } from '@site/src/Columns'
+import IconHeader from '@site/src/IconHeader'
+import LottiePlayer from '@site/src/LottiePlayer'
+
+import BannerEngage from './banner-engage.svg'
+import BannerFocus from './banner-focus.svg'
+import PrincipleAnnounce from './principle-announce.json'
+import PrincipleAttract from './principle-attract.json'
+import PrincipleDynamic from './principle-dynamic.json'
+import PrincipleGlobal from './principle-global.json'
+import PrincipleHighlight from './principle-highlight.json'
+import PrincipleLayers from './principle-layers.json'
+import PrincipleStatus from './principle-status.json'
+import PrincipleUnbox from './principle-unbox.json'
+
+<IconHeader icon="waves-left-right">
+
+# Visual principles
+
+Through our interfaces, we strive to create experiences that convey meaning and
+evoke emotion for our users.
+
+</IconHeader>
+
+At Schneider Electric, our intentions are summarized by two words: **Focus** and
+**Engage**.
+
+<TwoCols>
+
+<Card heroImage={BannerFocus} title="We help our users focus on the task at hand.">
+
+We aim for straightforward interfaces that cultivate simplicity, and we organize
+content so it stays contextual.
+
+</Card>
+
+<Card heroImage={BannerEngage} title="We design an enjoyable and memorable experience.">
+
+Through graphical representations and modular interfaces, we create a fluid and
+memorable experience.
+
+</Card>
+
+</TwoCols>
+
+Based on these two intentions, the following visual principles strengthen that
+foundation:
+
+<TwoCols ratio="2-3" className="items-center">
+
+<LottiePlayer src={PrincipleUnbox} loop autoplay />
+<Card subdued title="Unbox" subtitle="Content over containers">
+
+Emphasize only the most important information on the screen. This helps users
+identify what matters and what is secondary. If every section is emphasized,
+none of them stands out.
+
+</Card>
+
+<LottiePlayer src={PrincipleHighlight} loop autoplay />
+<Card subdued title="Highlight" subtitle="Make what is important stand out">
+
+Do not show information when it is not relevant. This makes what is important
+stand out.
+
+</Card>
+
+<LottiePlayer src={PrincipleLayers} loop autoplay />
+<Card subdued title="Layers" subtitle="Create hierarchy with a depth effect">
+
+Because people perceive the world in three dimensions, we create depth on
+screens by separating elements and planes with elevation and by avoiding visual
+collisions.
+
+</Card>
+
+<LottiePlayer src={PrincipleStatus} loop autoplay />
+<Card subdued title="Status" subtitle="Have a color dominance to signify the system status">
+
+We use clear status colors, text, and icons to indicate when things are going
+well, when they require attention, or when there is a major issue.
+
+</Card>
+
+<LottiePlayer src={PrincipleAttract} loop autoplay />
+<Card subdued title="Attract" subtitle="Use bold graphics and movement to draw attention">
+
+Whenever possible, we communicate through visual and textual information. We use
+motion to draw attention to the most urgent situations.
+
+</Card>
+
+<LottiePlayer src={PrincipleAnnounce} loop autoplay />
+<Card subdued title="Announce" subtitle="Use informative sentences and titles">
+
+We use titles to summarize the situation. Title text and status colors can
+change depending on that situation.
+
+</Card>
+
+<LottiePlayer src={PrincipleDynamic} loop autoplay />
+<Card subdued title="Dynamic" subtitle="Bring screens to life through interactions and transitions">
+
+Interfaces are not static frames but dynamic objects. We therefore design them
+in motion, with refined micro-interactions, subtle transitions, and purposeful
+animations.
+
+</Card>
+
+<LottiePlayer src={PrincipleGlobal} loop autoplay />
+<Card subdued title="Global" subtitle="Have a consistent experience throughout all the screen sizes and applications">
+
+We aim for a consistent experience across screen sizes and orientations through
+recurring signature elements and responsive layout grids.
+
+</Card>
+
+</TwoCols>

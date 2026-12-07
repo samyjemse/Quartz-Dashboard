@@ -1,0 +1,167 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: Install
+
+# Writing settings
+intent: Use
+voice: Useful
+tone: Neutral
+density: Concise
+audience: Beginner
+
+# Content overview
+summary:
+  Complete installation guide for Quartz packages including Core components,
+  Prism/Facet libraries, brand assets, and optional Tailwind integration.
+answersTo:
+  - How do I install Quartz packages?
+  - What packages do I need to install for Quartz Core?
+  - How do I install Prism and Facet components?
+  - What brand libraries should I install?
+  - How do I configure npm registry for Quartz?
+  - How do I set up Tailwind with Quartz?
+  - What is the naming convention for brand packages?
+topics:
+  - Package installation
+  - Core components
+  - Prism/Facet components
+  - Brand libraries
+  - Design tokens
+  - Icon libraries
+  - Tailwind integration
+---
+
+import InstallNpmRegistry from './_install-npm-registry.mdx'
+import InstallCore from './_install-core.mdx'
+import InstallPrismFacet from './_install-prism-facet.mdx'
+
+import {
+  Angular,
+  PagePlatformSelector,
+  PlatformFilter,
+  Reactt,
+  Vue,
+  WebComponents,
+} from '@site/src/PlatformFilter'
+
+<InstallNpmRegistry />
+
+### Core components
+
+<PlatformFilter>
+
+<Angular>
+  <InstallCore framework="angular" />
+</Angular>
+
+<Reactt>
+  <InstallCore framework="react" />
+</Reactt>
+
+<Vue>
+  <InstallCore framework="vue" />
+</Vue>
+
+<WebComponents>
+  <InstallCore />
+</WebComponents>
+  
+</PlatformFilter>
+
+### Prism/Facet components
+
+<PlatformFilter>
+
+<Angular>
+  <InstallPrismFacet framework="angular" />
+</Angular>
+
+<Reactt>
+  <InstallPrismFacet framework="react" />
+</Reactt>
+
+<Vue>
+  <InstallPrismFacet framework="vue" />
+</Vue>
+
+<WebComponents>
+  <InstallPrismFacet />
+</WebComponents>
+
+</PlatformFilter>
+
+### Brand libraries
+
+Quartz [supports multiple brands][brands] from the ground up. Each brand
+provides various assets for the whole design system: design tokens, icon
+libraries, fonts, etc.
+
+:::note Naming convention
+
+Brands publish their packages using the `@quartzds/[brand]-*` naming convention.
+In the following examples, we use the the `se` prefix, which stands for the
+Schneider Electric brand.
+
+:::
+
+Every brand provides at least the following two packages that you must install
+(their purpose is explained later on this page):
+
+```bash npm2yarn
+npm install @quartzds/se-tokens @quartzds/se-icons-core
+```
+
+Install additional brand libraries for your specific brand. Example for the
+[Schneider Electric brand][brand-se]:
+
+```bash npm2yarn
+npm install @quartzds/se-assets @quartzds/se-fonts @quartzds/se-icons-general
+```
+
+### Tailwind (optional) {#install-tailwind}
+
+Tailwind is a great companion providing helpful utilities that complement all
+the classes and styles provided by Quartz.
+
+#### Tailwind v3
+
+First, follow [Tailwind v3 installation instructions][tailwind v3 install] to
+set it up in your project.
+
+Then install the `@quartzds/tailwind-preset`, which filters out classes that
+would conflict with Quartz visual styles:
+
+```bash npm2yarn
+npm install @quartzds/tailwind-preset
+```
+
+Finally, apply the Quartz preset to your Tailwind configuration:
+
+```js
+module.exports = {
+  content: [
+    /* ... */
+  ],
+  presets: [require('@quartzds/tailwind-preset')],
+}
+```
+
+#### Tailwind v4 (experimental)
+
+:::experimental
+
+Since [Tailwind v4][] uses a totally different architecture, it no longer
+supports presets like Tailwind v3 did. Just follow Tailwind's [installation
+instructions][tailwind v4 install] to set it up in your project.
+
+:::
+
+[brands]: /build/brands/
+[brand-se]: /build/brands/schneider-electric/
+[tailwind v3 install]: https://v3.tailwindcss.com/docs/installation/
+[tailwind v4]: https://tailwindcss.com/
+[tailwind v4 install]: https://tailwindcss.com/docs/installation/

@@ -1,0 +1,131 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Writing settings
+intent: Use
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+
+# Content overview
+summary:
+  Implementation guide for the Input component, covering importing, API
+  reference for properties, events, and methods, as well as custom width and
+  format configuration.
+answersTo:
+  - How do I import the Input component?
+  - What properties are available for Input components?
+  - What events does the Input component emit?
+  - What methods are available for the Input component?
+  - How do I set a custom width for Input components?
+  - How do I enforce a custom format for Input components?
+  - What are implementation tips for Input components?
+topics:
+  - Input importing
+  - Properties API
+  - Events API
+  - Methods API
+  - Custom width configuration
+  - Custom format validation
+  - Implementation best practices
+---
+
+import stencilDocs from '@quartzds/core/docs.json'
+import StencilApiTable from '@site/src/StencilApiTable'
+import CherryPickComponent from '@site/src/CherryPickComponent'
+
+## Importing
+
+<CherryPickComponent component="QdsInput"></CherryPickComponent>
+
+## API
+
+### Properties
+
+<StencilApiTable componentTag="qds-input" category="props" data={stencilDocs} />
+
+### Events
+
+<StencilApiTable
+  componentTag="qds-input"
+  category="events"
+  data={stencilDocs}
+/>
+
+### Methods
+
+<StencilApiTable
+  componentTag="qds-input"
+  category="methods"
+  data={stencilDocs}
+/>
+
+## Implementation tips
+
+### Custom width
+
+Inputs have a default size, depending on their type. Use the `width` CSS
+property as you usually do to set a custom width.
+
+For example, you can use the `flex-1` utility class from our [Tailwind
+preset][tailwind]:
+
+```jsx live
+<div class="qds-controls flex-row w-full">
+  <label class="qds-controls qds-related flex-row w-full">
+    <qds-label inline text="First name:"></qds-label>
+    <qds-input class="flex-1" autocomplete="cc-given-name">
+      >
+    </qds-input>
+  </label>
+  <label class="qds-controls qds-related flex-row w-full">
+    <qds-label inline text="Last name:"></qds-label>
+    <qds-input class="flex-1" autocomplete="family-name"></qds-input>
+  </label>
+</div>
+```
+
+Or you can use the `w-full` utility class for mobile display:
+
+```jsx live
+<div class="qds-controls qds-related">
+  <qds-label text="First name:"></qds-label>
+  <qds-input
+    text="Full width"
+    class="w-full"
+    autocomplete="cc-given-name"
+  ></qds-input>
+</div>
+```
+
+### Custom format
+
+Use the `pattern` attribute to specify a [regular expression][] that the input
+value must match to be considered valid:
+
+```jsx live
+<label class="qds-controls qds-related">
+  <qds-label text="Username:"></qds-label>
+  <qds-input pattern="[A-Za-z0-9-]{3,20}" autocomplete="username"></qds-input>
+  <small>3 to 20 alphanumeric characters or hyphens</small>
+</label>
+```
+
+Note that the pattern is used only for validating the input. Setting a
+validation pattern **does not show any visual clue** to the user, and it **does
+not restrict the data entry** on the keyboard.
+
+Use the [Form message][form-message] component to inform the user of the
+expected entry format.
+
+See the [`pattern` attribute MDN documentation][mdn-pattern] for an in-depth
+introduction to patterns.
+
+[tailwind]: /build/installation/web-platform-setup#install-tailwind
+[regular expression]:
+  https://developer.mozilla.org/docs/Web/JavaScript/Guide/Regular_expressions
+[form-message]: /build/components/form-message/
+[mdn-pattern]: https://developer.mozilla.org/docs/Web/HTML/Attributes/pattern

@@ -1,0 +1,253 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: Spacing
+sidebar_position: 130
+toc_max_heading_level: 2
+
+# Writing settings
+intent: Learn
+voice: Authoritative
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+
+# Content overview
+summary:
+  Explains how spacing in Quartz uses padding and gap relationships to create
+  visual balance and organize elements based on their relationships.
+answersTo:
+  - What are the two types of spacing in Quartz?
+  - How does the relationship concept define gap amounts?
+  - What is the difference between related and unrelated spacing?
+  - How do I apply related spacing in code?
+  - How is spacing handled in the content hierarchy?
+  - How do I create groups of controls with proper spacing?
+  - What are the utility classes for spacing?
+topics:
+  - Spacing concepts
+  - Padding
+  - Gap relationships
+  - Related spacing
+  - Unrelated spacing
+  - Content hierarchy spacing
+  - Control spacing
+---
+
+import { TwoCols, ThreeCols } from '@site/src/Columns'
+import IconHeader from '@site/src/IconHeader'
+import { Do, Dont } from '@site/src/DoDont'
+
+<IconHeader icon="arrows-horizontal-line-vertical">
+
+# Spacing
+
+Consistent spacing of elements based on their **relationships**.
+
+:::tip Examples are responsive
+
+All examples on this website are responsive. Resize your browser to see how
+Quartz spacing behaves across screen sizes.
+
+:::
+
+</IconHeader>
+
+## About spacing
+
+Spacing is essential to visual balance. Two types of spacing apply throughout
+the system, from [content hierarchy][] sections and subsections down to groups
+of [controls][]:
+
+- _padding_ inside elements
+- _gap_ between elements
+
+<figure>
+
+![Subsection containing a title and two paragraphs. Blue hashed lines highlight the padding on the four edges of the subsection. Pink hashed lines highlight the space between the title and paragraphs.](spacing-concepts.jpg)
+
+  <figcaption>
+    The two types of spacing: padding in blue hashed lines, gap in pink hashed
+    lines.
+  </figcaption>
+</figure>
+
+## Padding
+
+**Padding** is predefined in the [components][] and the [content hierarchy][]
+templates; don't change it.
+
+## Gap relationships
+
+Quartz uses the _relationship_ concept to define the **amount of gap** between
+elements. They can relate in two ways:
+
+- They are **unrelated**: this is the default level, where all items relate
+  equally.
+- They are **related**: they relate to each other more closely than to their
+  siblings.
+
+<figure className="mx-0">
+  <div className="qds-main-section p-0 m-0 xl:flex-row items-stretch">
+    <div className="qds-main-subsection">
+      <qds-title level="subsection">A standalone subsection</qds-title>
+      <p>It has no specific relationship with its siblings.</p>
+    </div>
+    <div className="qds-related flex xl:flex-row">
+      <div className="qds-main-subsection">
+        <qds-title level="subsection">Twin subsections</qds-title>
+        <p>Grouped using the "related" relationship</p>
+      </div>
+      <div className="qds-main-subsection">
+        <qds-title level="subsection">Twin subsections</qds-title>
+        <p>Grouped using the "related" relationship</p>
+      </div>
+    </div>
+  </div>
+  <figcaption>
+    Example of spacing relationships applied to subsections from the main layer.
+  </figcaption>
+</figure>
+
+<figure className="mx-0">
+  <div className="qds-main-subsection qds-controls flex-row flex-wrap items-center justify-center">
+    <div className="qds-controls qds-related flex-row flex-wrap">
+      <qds-button text="Related"></qds-button>
+      <qds-button text="Buttons"></qds-button>
+    </div>
+    <qds-checkbox text="Unrelated checkbox" checked inline></qds-checkbox>
+  </div>
+  <figcaption>
+    Example of spacing relationships to create a group of controls.
+  </figcaption>
+</figure>
+
+## In the content hierarchy
+
+The [content hierarchy][] defines both _padding_ within its elements and _gap_
+between them.
+
+### In Figma
+
+:::soon
+
+We're upgrading our Figma libraries to use the latest features of variables.
+Stay tuned for updates!
+
+:::
+
+### In code
+
+The `qds-<layer>-<level>` utility classes set the proper amount of _padding_ and
+apply the _unrelated_ gap amount **between their children**:
+
+{/* prettier-ignore-start */}
+
+```jsx live
+<div class="qds-main-section grid md:grid-cols-2 xl:grid-cols-3 p-0">
+  <div class="qds-main-subsection">
+    <qds-title layer="main" level="subsection" subtitle="Unrelated to its siblings">
+      A subsection
+    </qds-title>
+    <p>A paragraph unrelated to its siblings.</p>
+    <qds-button text="Button"></qds-button>
+  </div>
+
+  <div class="qds-main-subsection">
+    <qds-title layer="main" level="subsection" subtitle="Unrelated to its siblings">
+      A subsection
+    </qds-title>
+    <p>A paragraph unrelated to its siblings.</p>
+    <qds-button text="Button"></qds-button>
+  </div>
+
+  <div class="qds-main-subsection">
+    <qds-title layer="main" level="subsection" subtitle="Unrelated to its siblings">
+      A subsection
+    </qds-title>
+    <p>A paragraph unrelated to its siblings.</p>
+    <qds-button text="Button"></qds-button>
+  </div>
+</div>
+```
+
+{/* prettier-ignore-end */}
+
+To set a _related_ gap between siblings, wrap them in a `<div>` with a flex
+layout and apply the `qds-related` utility class:
+
+{/* prettier-ignore-start */}
+
+```jsx live
+<div class="qds-main-section xl:flex-row w-full items-stretch p-0">
+  <div class="qds-main-subsection">
+    <qds-title layer="main" level="subsection" subtitle="Unrelated to its siblings">
+      A subsection
+    </qds-title>
+    <p>A paragraph unrelated to its subsection siblings.</p>
+    <qds-button text="Button"></qds-button>
+  </div>
+  <div class="flex flex-col md:flex-row qds-related">
+    <div class="qds-main-subsection flex-auto">
+      <qds-title level="subsection">Related subsections</qds-title>
+      <div class="flex flex-col items-start qds-related">
+        <p>This paragraph is related to the button.</p>
+        <qds-button text="Button"></qds-button>
+      </div>
+    </div>
+    <div class="qds-main-subsection flex-auto">
+      <qds-title level="subsection">Related subsections</qds-title>
+      <div class="flex flex-col items-start qds-related">
+        <p>This paragraph is related to the button.</p>
+        <qds-button text="Button"></qds-button>
+      </div>
+    </div>
+  </div>
+</div>
+```
+
+{/* prettier-ignore-end */}
+
+## With controls
+
+### In Figma
+
+:::soon
+
+We're upgrading our Figma libraries to use the latest features of variables.
+Stay tuned for updates!
+
+:::
+
+### In code
+
+The `qds-controls-<size>` utility classes apply the _unrelated_ gap amount
+**between their children**:
+
+```jsx live
+<div class="qds-controls flex-row">
+  <qds-button text="Three"></qds-button>
+  <qds-button text="Unrelated"></qds-button>
+  <qds-button text="Buttons"></qds-button>
+</div>
+```
+
+To set a _related_ gap between siblings, wrap them in a `<div>` with a flex
+layout and apply the `qds-related` utility class:
+
+```jsx live
+<div class="qds-controls w-full flex-row justify-between">
+  <qds-button importance="subdued" text="Options..."></qds-button>
+  <div class="qds-controls qds-related flex-row">
+    <qds-button importance="emphasized" text="Confirm"></qds-button>
+    <qds-button text="Cancel"></qds-button>
+  </div>
+</div>
+```
+
+[content hierarchy]: ../content-hierarchy
+[controls]: ../controls
+[components]: /build/components/

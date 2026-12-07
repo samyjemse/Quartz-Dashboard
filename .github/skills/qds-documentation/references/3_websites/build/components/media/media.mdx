@@ -1,0 +1,514 @@
+---
+# SPDX-FileCopyrightText: © 2024 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: Media
+
+# Writing settings
+intent: Use
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+
+# Content overview
+summary:
+  Learn how to use the Media component for images and videos, including
+  recommendations for autoplay, accessibility, performance, posters, and
+  media-specific restrictions.
+answersTo:
+  - What is the Media component used for?
+  - When should I use an image versus a video in Media?
+  - What guidance applies to autoplay videos?
+  - How should I handle accessibility for Media content?
+  - Why should I provide a poster image for video?
+  - What restrictions apply to image, autoplay video, and manual video variants?
+  - How does the imageSrc property work in the Media component?
+topics:
+  - Media component
+  - Images
+  - Videos
+  - Autoplay
+  - Accessibility
+  - Performance
+  - Poster images
+---
+
+import stencilDocs from '@quartzds/websites/docs.json'
+import CherryPickComponent from '@site/src/CherryPickComponent'
+import StencilApiTable from '@site/src/StencilApiTable'
+import StorybookComponentPreview from '@site/src/StorybookComponentPreview'
+import ApplyWebsitesStyles from '@site/src/ApplyWebsitesStyles'
+
+<ApplyWebsitesStyles />
+
+> The **Media** component is a flexible visual container for images and videos.
+> It supports static and dynamic content, allowing for both decorative and
+> functional use.
+
+## Overview
+
+<StorybookComponentPreview
+  component="media"
+  prism="websites"
+  story="media"
+></StorybookComponentPreview>
+
+### Recommendations
+
+**Choose the right media type for the context**:
+
+- Use image for static visual content with minimal performance impact.
+- Use a video when user control is required, such as for tutorials or demos.
+- Use an autoplay video to add motion or enhance visual storytelling.
+
+**Match the media behavior to user expectations**:
+
+- Avoid autoplay videos where user attention is focused on content.
+- Only use manual videos when meaningful interaction is expected.
+- Always mute autoplay videos to prevent unexpected audio.
+
+**Keep accessibility and performance in mind**:
+
+- Provide descriptive alt text for images.
+- Include captions or transcripts for videos if they contain spoken content.
+- Use compressed and optimized assets to reduce load time.
+
+**Maintain visual consistency**:
+
+- Respect defined aspect ratios across layouts to avoid layout shift.
+- Align overlays with the visual hierarchy and content structure.
+- Avoid overcrowding the media area with excessive text or UI elements.
+
+**Poster and graceful degradation**:
+
+- Always define a poster image (thumbnail) for videos in the `imageSrc`.
+- Ensure the component degrades gracefully on slow connections or unsupported
+  browsers.
+
+### Restrictions
+
+**Image**:
+
+- No overlays or interactive elements: This variant is for static visuals only.
+  Any interaction or decoration (text, buttons) must be handled outside the
+  media component.
+- No play icons, controls, or modal behavior: The image is purely decorative or
+  illustrative — not interactive.
+
+**Autoplay video (autoplay = true)**:
+
+- Must be muted by default: To comply with browser autoplay policies, sound is
+  off on load.
+- No modal interaction or manual play allowed: This variant plays inline and
+  should not trigger expanded views.
+
+**Manual video (autoplay = false)**:
+
+- Modal window on click with external video: If the video is from an external
+  provider (e.g. YouTube, Bokecc, Sketchfab or Youku), a modal will be launched
+  when clicking the play button.
+- No modal window on click with native video: If the video is native (e.g. MP4,
+  WebM), clicking the play button will not launch a modal, unless the prop
+  `openModal` is set to true.
+- Poster image is required to provide context and avoid showing a blank frame
+  before play, it must be defined in the `imageSrc` property.
+
+## Properties
+
+### imageSrc
+
+The `imageSrc` property is mandatory and specifies the source path or URL for
+the image to be shown.
+
+To specify the source path or URL based on the responsive image [srcSet][]
+attribute add one or more strings separated by commas, indicating possible image
+sources for the user agent to use.
+
+When a `videoSrc` is also defined, the image referenced by `imageSrc` serves as
+the poster displayed prior to playback. If a `videoSrc` is defined and no
+`imageSrc` is provided, no placeholder is rendered until the first frame of the
+video becomes available; that frame is then used as the poster.
+
+```jsx live
+<qds-web-media
+  label-name="Mountain"
+  image-src="https://www.se.com/dam-assets/6eDIsrGX7KLXPzCHbO_uUg/-fXQXg_UK4HWaTkom90pTQ/BUILDER.IO%7CRectangle/GettyImages-1452466172_BUILDER.IORectangle.webp"
+  image-alt="Video image"
+></qds-web-media>
+```
+
+#### Error Use Case: Image Load Failure
+
+If the image fails to load (broken URL, network error, unsupported format), the
+component enters an internal error state and renders a fallback image,
+indicating the failure without breaking layout to let the user know that the
+image could not be loaded.
+
+```jsx live
+<qds-web-media
+  style={{ width: '100%', height: '400px' }}
+  label-name="Mountain"
+  image-src="https://no-existing-url"
+  image-alt="Video image"
+></qds-web-media>
+```
+
+### imageSizes
+
+The `imageSizes` property allows you to specify the layout width of the image
+for each of a list of media conditions. This will be applied to the [sizes][]
+attribute of the image element.
+
+- The value should be a string containing a comma-separated list of source size
+  descriptors followed by an optional fallback size.
+- Combined with a [srcSet][] content in the `imageSrc` property, this provides
+  the ability to automatically select among different images, even images of
+  different orientations or aspect ratios, as the document state changes to
+  match different media conditions.
+
+### imageAlt
+
+The `imageAlt` property specifies the alternative text of the image. By default
+all the images are considered to be decorative and 'imageALT' will be empty. Use
+this property to add a value only when it is really needed and image is
+meaningful for understanding the content.
+
+### labelName
+
+The `labelName` property specifies a descriptive name for the video element.
+This label is used to help identify the video for accessibility purposes, such
+as screen readers. Providing a meaningful label ensures that users with
+assistive technologies can understand the purpose or content of the video.
+
+### loading
+
+The `loading` property can be used to instruct the browser to defer loading of
+[images or iframes][] that are off-screen until the user scrolls near them.
+
+- `lazy`: Used to defer fetching a resource until some conditions are met, such
+  as when the resource is about to enter the viewport.
+- `eager`: Used to fetch a resource immediately, regardless of its position on
+  the page.
+
+### buttonSize
+
+The `buttonSize` property specifies the size of the button displayed within the
+media component.
+
+- `hero`
+- `large`
+
+### videoSrc
+
+The `videoSrc` property specifies the source path or URL for the video to embed
+in the media component. If this property is not set, the image specified by
+`imageSrc` will be shown instead.
+
+You can provide a native video file path or a URL from an external provider such
+as YouTube, Bokecc, Sketchfab or Youku. This flexibility allows you to display
+videos from different sources, adapting to your application's requirements.
+
+```jsx live
+<div
+  style={{
+    '--qds-web-media-button-position-block-end': '16px',
+    '--qds-web-media-button-position-bottom': '16px',
+    width: '100%',
+    borderRadius: 'var(--qds-main-section-hero-border-radius, 16px)',
+  }}
+>
+  <qds-web-media
+    label-name="Windmills in motion"
+    loop="true"
+    muted="true"
+    image-src="https://www.se.com/dam-assets/6eDIsrGX7KLXPzCHbO_uUg/-fXQXg_UK4HWaTkom90pTQ/BUILDER.IO%7CRectangle/GettyImages-1452466172_BUILDER.IORectangle.webp"
+    image-alt="Video image"
+    video-src="https://www.se.com/dam-assets/DXjqreuNwdbcT4JKpXPIdw/xPJ9Ivkgv24xK8T9wpfw0A/Original%20file/998-22870805_CONNECT_GMA.V2_optimized.mp4"
+    button-size="large"
+  ></qds-web-media>
+</div>
+```
+
+### type
+
+The `type` property specifies the media MIME type of the native content being
+displayed. It maps directly to the native HTML `<source>` element `type`
+attribute ([MDN type reference][]).
+
+Accepted values are:
+
+- `video/mp4`: An MPEG-4 file containing AVC (H.264) video, Main Profile, Level
+  4.2.
+- `video/webm`: A WebM file containing VP8 video and/or Vorbis audio.
+
+### srcSubtitles
+
+The `srcSubtitles` property specifies the path of the track file (a `.vtt` file)
+containing subtitles or captions for the video. The value must be a valid URL
+path pointing to the `.vtt` file in the project's assets. The file should have
+the same origin as the document for security reasons.
+
+If a `srcSubtitles` is provided, the video will always display it.
+
+### subtitlesKind
+
+The `subtitlesKind` property defines how the text track is meant to be used for
+the video. It maps directly to the native HTML `<track>` element `kind`
+attribute ([MDN kind reference][]).
+
+Accepted values are:
+
+- `subtitles`: Subtitles provide transcription or translation of the dialog.
+  They are suitable for when the sound is available but not understood, such as
+  speech or text that is not English in an English language film. Subtitles may
+  contain additional content, usually extra background information. For example
+  the text at the beginning of the Star Wars films, or the date, time, and
+  location of a scene. Subtitles' information complements the audio and video.
+  It is often embedded in the video itself, but can also be provided separately,
+  especially for whole-film translations.
+- `captions`: Closed captions provide transcription or translation of the
+  dialog, sound effects, relevant musical cues, and other relevant audio
+  information, such as the cue's source (e.g. character, environment). They are
+  suitable for when sound is unavailable or not clearly audible (e.g. because it
+  is muted, drowned-out by ambient noise, or because the user is deaf).
+- `chapters`: Chapter titles are intended to be used when the user is navigating
+  the media resource.
+- `metadata`: Tracks used by scripts. Not visible to the user.
+
+This property allows you to control the behavior and presentation of text
+tracks, improving accessibility and user experience for different types of media
+content.
+
+### subtitlesLanguage
+
+The `subtitlesLanguage` property specifies the language of the track text. It
+maps directly to the native HTML `<track>` element `scrLang` attribute ([MDN
+srcLang reference][]).
+
+The value must be a valid BCP 47 language tag (e.g. `en`, `es-ES`). If the
+`subtitlesKind` attribute is set to `subtitles`, then `subtitlesLanguage` must
+be defined to ensure proper display and accessibility.
+
+### autoplay
+
+The `autoplay` property, when specified, causes the video to automatically begin
+playback as soon as it is able.
+
+- When a video is set to autoplay, it will be muted by default to comply with
+  [Autoplay policy in Chrome browser][].
+
+- If the media is a native video with `openModal` set to `true`, or it comes
+  from an external provider (e.g. YouTube, Bokecc, Sketchfab or Youku) that
+  always opens in a modal, then once the user interacts with the component (e.g.
+  clicks the play button) playback will start with sound enabled. At that point
+  it is assumed the user intends to hear the audio.
+
+:::important
+
+More information about how the `autoplay` and `muted` properties interact can be
+found in the [Autoplay and Mute][] section.
+
+:::
+
+### loop
+
+The `loop` property, when specified, causes the browser to automatically seek
+back to the start and replay the video upon reaching the end.
+
+This is useful for background videos, animations, or any scenario where
+continuous playback is desired, ensuring the video repeats seamlessly without
+user intervention.
+
+### muted
+
+The `muted` property indicates the default audio mute setting for the video.
+
+- When a video is set to autoplay, it will be muted by default to comply with
+  [Autoplay policy in Chrome browser][] even if the `muted` property is set to
+  `false`.
+
+- Conversely, if the video is configured to play in a modal, it will play with
+  sound even if the `muted` property is set to `true`.
+
+- The `mute/unmute` button is only displayed when the video has an audio track.
+  If the video has no audio, the button will not be rendered.
+
+:::important
+
+More information about how the `autoplay` and `muted` properties interact can be
+found in the [Autoplay and Mute][] section.
+
+:::
+
+### openModal
+
+The `openModal` property determines whether the video will open in a modal
+dialog when played.
+
+- When a video is played in a modal, the sound is enabled by default, regardless
+  of the `muted` property setting.
+
+- If the video source is from an external provider (e.g. YouTube, Bokecc,
+  Sketchfab or Youku), the video will always open in a modal dialog when played,
+  even if the `openModal` property is set to `false`.
+
+```jsx live
+<div
+  style={{
+    '--qds-web-media-button-position-block-end': '16px',
+    '--qds-web-media-button-position-bottom': '16px',
+    width: '100%',
+    borderRadius: 'var(--qds-main-section-hero-border-radius, 16px)',
+  }}
+>
+  <qds-web-media
+    autoplay="true"
+    label-name="Windmills in motion"
+    open-modal="true"
+    image-src="https://www.se.com/dam-assets/6eDIsrGX7KLXPzCHbO_uUg/-fXQXg_UK4HWaTkom90pTQ/BUILDER.IO%7CRectangle/GettyImages-1452466172_BUILDER.IORectangle.webp"
+    image-alt="Video image"
+    video-src="https://www.se.com/dam-assets/DXjqreuNwdbcT4JKpXPIdw/xPJ9Ivkgv24xK8T9wpfw0A/Original%20file/998-22870805_CONNECT_GMA.V2_optimized.mp4"
+    button-size="large"
+  ></qds-web-media>
+</div>
+```
+
+### mediaWidth
+
+The `mediaWidth` property specifies the intrinsic width of the image element, in
+pixels. The value must be provided as an integer without any unit (e.g. `400`
+instead of `400px`). It maps directly to the native HTML `<img>` element `width`
+attribute ([MDN width reference][]).
+
+### mediaHeight
+
+The `mediaHeight` property specifies the intrinsic height of the image element,
+in pixels. The value must be provided as an integer without any unit (e.g. `300`
+instead of `300px`). It maps directly to the native HTML `<img>` element
+`height` attribute ([MDN height reference][]).
+
+## Implementation tips
+
+### Autoplay and Mute
+
+It is important to note that the `autoplay` and `muted` properties interact in a
+specific way to comply with modern browser policies, which can override the
+values explicitly requested by the consumer.
+
+<table>
+  <thead>
+    <tr>
+      <th colSpan={3}> PROPERTY PRIORITY</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Autoplay</th>
+      <th>Muted</th>
+      <th>Result</th>
+      <th>Summary</th>
+    </tr>
+    <tr>
+      <td>true</td>
+      <td>true</td>
+      <td>Video will autoplay muted</td>
+      <td>Autoplay and muted behave as expected</td>
+    </tr>
+    <tr>
+      <td>true</td>
+      <td>false</td>
+      <td>Video will autoplay muted</td>
+      <td>Autoplay overrides muted</td>
+    </tr>
+  </tbody>
+</table>
+
+<table>
+  <thead>
+    <tr>
+      <th colSpan={3}>PROPERTY PRIORITY (openModal = true)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Autoplay</th>
+      <th>Muted</th>
+      <th>Result</th>
+      <th>Summary</th>
+    </tr>
+    <tr>
+      <td>true</td>
+      <td>true</td>
+      <td>After user interaction, video plays with sound</td>
+      <td>Modal overrides muted</td>
+    </tr>
+    <tr>
+      <td>true</td>
+      <td>false</td>
+      <td>After user interaction, video plays with sound</td>
+      <td>Autoplay and muted behave as expected</td>
+    </tr>
+  </tbody>
+</table>
+
+:::important
+
+- When a video is set to autoplay, it will be muted by default to comply with
+  [Autoplay policy in Chrome browser][] even if the `muted` property is set to
+  `false`.
+
+- Conversely, if the video is configured to play in a modal, it will play with
+  sound even if the `muted` property is set to `true`.
+
+:::
+
+### Mute/Unmute Button
+
+The `mute/unmute` button is conditionally displayed based on the presence of an
+audio track in the video:
+
+- **Video with audio track:** The button is visible and allows users to toggle
+  sound on/off.
+- **Video without audio track:** The button is not rendered, as there is no
+  audio to control.
+
+This ensures a cleaner interface and avoids confusion when videos are silent by
+design (e.g., decorative background videos or animations without sound).
+
+### Importing
+
+<CherryPickComponent component="QdsWebMedia" prism="websites" />
+
+## Anatomy
+
+![Media Anatomy](media-anatomy.svg)
+
+## Component reference
+
+### Properties
+
+<StencilApiTable
+  componentTag="qds-web-media"
+  category="props"
+  data={stencilDocs}
+/>
+
+[Autoplay and Mute]: #autoplay-and-mute
+[Autoplay policy in Chrome browser]: https://developer.chrome.com/blog/autoplay
+[images or iframes]:
+  https://developer.mozilla.org/en-US/docs/Web/Performance/Lazy_loading#images_and_iframes
+[MDN height reference]:
+  https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img#height
+[MDN kind reference]:
+  https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/track#kind
+[MDN srcLang reference]:
+  https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/track#srclang
+[MDN type reference]:
+  https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/source#type
+[MDN width reference]:
+  https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img#width
+[sizes]: https://developer.mozilla.org/en-US/docs/Web/API/HTMLImageElement/sizes
+[srcSet]: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/img#srcset

@@ -1,0 +1,66 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Writing settings
+intent: Use
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+
+# Content overview
+summary:
+  This page provides implementation guidelines for the Select component,
+  including importing, API references (properties, events, methods), and
+  integration tips.
+answersTo:
+  - How do I import and use the Select component in my project?
+  - What properties are available for customizing the Select component?
+  - What events does the Select component emit?
+  - What methods can I call on the Select component?
+  - How do I handle dynamic data loading in a Select component?
+  - What are the best practices for implementing Selects?
+topics:
+  - Select component importing
+  - Properties API reference
+  - Events API reference
+  - Methods API reference
+  - Dynamic data handling
+  - Implementation best practices
+---
+
+import stencilDocs from '@quartzds/core/docs.json'
+import CherryPickComponent from '@site/src/CherryPickComponent'
+import StencilApiTable from '@site/src/StencilApiTable'
+
+## Importing
+
+<CherryPickComponent component="QdsSelect"></CherryPickComponent>
+
+## API
+
+### Properties
+
+<StencilApiTable
+  componentTag="qds-select"
+  category="props"
+  data={stencilDocs}
+/>
+
+### Events
+
+<StencilApiTable
+  componentTag="qds-select"
+  category="events"
+  data={stencilDocs}
+/>
+
+### Methods
+
+<StencilApiTable
+  componentTag="qds-select"
+  category="methods"
+  data={stencilDocs}
+/>

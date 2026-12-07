@@ -1,0 +1,539 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: Icon creation styleguide
+
+# Writing settings
+intent: Use
+voice: Authoritative
+tone: Formal
+density: Detailed
+audience: Expert
+
+# Content overview
+summary:
+  Create Quartz icons consistently by following the system’s brand identity,
+  drawing rules, grid alignment, naming conventions, and related asset
+  distinctions.
+answersTo:
+  - What are the identity principles for Quartz icons?
+  - How should I draw icon strokes?
+  - What is the icon naming convention?
+  - How do I use the optical grid for icons?
+  - What are the guidelines for creating negative/absence icons?
+  - How should I handle icon modifiers and accessories?
+  - What is the difference between icons and other graphic elements?
+topics:
+  - Icon identity principles
+  - Open line style
+  - Icon simplicity
+  - Optical grid alignment
+  - Stroke specifications
+  - Icon naming conventions
+  - Icon vs graphic elements
+---
+
+import { TwoCols } from '@site/src/Columns'
+import { Do, Dont } from '@site/src/DoDont'
+import IconHeader from '@site/src/IconHeader'
+
+<IconHeader className="!grid-cols-1">
+
+# Icon creation styleguide
+
+<figure>![](header.svg)</figure>
+
+Icons are part of our unique brand identity and should be in phase with our open
+and straightforward approach.
+
+</IconHeader>
+
+## Identity
+
+- Lines that are open and continuous but still legible
+- Hand-drawn but not sketch-like
+- Consistently designed with curves which helps them look friendly but not
+  cartoonish or childish
+- Although our icons can follow semantic conventions, they should be unique and
+  specific to our brand’s style and they should not infringe on the copyright of
+  other brands.
+
+## Style guidelines
+
+### Open line style
+
+Icons have lines that are open and continuous, but still legible even at small
+sizes.
+
+<TwoCols>
+  <Dont instructions="Have any part of the icon filled in.">
+
+    ![](dont-fill-areas.svg)
+
+  </Dont>
+  <Do
+    instructions="Use open, outline style, except when small areas would become illegible if opened."
+  >
+
+    ![](do-keep-open-lines.svg)
+
+  </Do>
+</TwoCols>
+
+<TwoCols>
+  <Dont instructions="Have any part of the icon with a solid background.">
+
+    ![](dont-use-solid-background.svg)
+
+  </Dont>
+  <Do
+    instructions="Indicate semantic differences with ways other than solid color."
+  >
+
+    ![](do-use-other-ways-to-fill-shape.svg)
+
+  </Do>
+</TwoCols>
+
+### Simplicity
+
+Reduce the amount of graphic details by focusing on the iconic characteristics.
+
+<TwoCols>
+  <Dont instructions="Use unnecessary or intricate  details or create a realistic representation that is hard to distinguish at small sizes..">
+
+    ![](dont-add-too-many-details.svg)
+
+  </Dont>
+  <Do
+    instructions="Make icon easy to recognize and memorize, Keeping the design simple and schematic."
+  >
+
+    ![](do-keep-shapes-simple.svg)
+
+  </Do>
+</TwoCols>
+
+In order to make simplified icons clearly legible for 16X16 raster context, some
+standard icons need to be simplified:
+
+<figure>
+
+![](simplify-16px-details-example.svg)
+
+  <figcaption>Standard icons with more detail become 16px icons with less detail</figcaption>
+</figure>
+
+### Size
+
+Use a 16px x 16px template in Illustrator:
+
+<figure>
+
+![](16px-grid.svg)
+
+  <figcaption>16px grid</figcaption>
+</figure>
+
+### Optical grid
+
+<figure>
+
+![](16px-optical-grid.svg)
+
+  <figcaption>16px optical grid</figcaption>
+</figure>
+
+The optical grid frames are the visual reference for drawing icons, so icons
+should be optically aligned within the grids.
+
+Ensure that the icon is aligned to the shapes in the grid shown below to achieve
+the perceived size.
+
+Important Note : this grid indicates that, for the large key shapes, only a
+large square icon with a border all the way around will have a one pixel padding
+around the lines of the icon. All other rectangle and non-square icons will have
+no padding, in order to maintain a consistent visual weight.
+
+The small keyshapes are used in rare cases when an icon needs to be designed as
+part of a family with multiple elements, such as the star ratings icon.
+
+<figure>
+
+![](shapes-in-optical-grid-examples.svg)
+
+  <figcaption>Examples of optical grid usage</figcaption>
+</figure>
+
+### Stroke style
+
+- Use a 1px stroke to draw the shapes
+- Set the properties of the stroke to “Round Cap” and “ Round Join”
+- Have a 1px rounded stroke
+- Align the center of the stroke to the pixel grid.
+
+<figure>
+
+![](stroke-in-grid-example.svg)
+
+  <figcaption>Stroke style example</figcaption>
+</figure>
+
+Use full black stroke color (#000000) with the settings below to design the
+icons:
+
+<figure>
+
+![](illustrator-settings-stroke.jpg)
+
+  <figcaption>Stroke settings in Illustrator</figcaption>
+</figure>
+
+### Internal space
+
+Keep the spacing between two elements as wide as the space constraint will
+permit. A minimum of 1px space is required between two elements.
+
+<figure>
+
+![](internal-space-example.svg)
+
+  <figcaption>Internal space example</figcaption>
+</figure>
+
+### Corner radii
+
+- For external right angles, use a consistent corner radius of multiples of 2
+  pixels.
+- For concentric shapes, adjust the corner radii to have the interior shapes
+  with smaller radii than the exterior ones.
+
+<figure>
+
+![](corner-radius-example.svg)
+
+  <figcaption>Corner radius example</figcaption>
+</figure>
+
+### Absence or negative meaning
+
+Use a diagonal stroke from the top left corner to the bottom right corner to
+indicate the “absence” or “negative” of something.
+
+<figure>
+
+![](negative-meaning-example.svg)
+
+  <figcaption>Example: icon for “microphone-off” and “microphone-on”</figcaption>
+</figure>
+
+<TwoCols>
+  <Dont instructions="Make a hard line where the shape is cut off. Position gaps for the slash in different places within an icon family.">
+
+    ![](dont-make-hard-lines-through.svg)
+
+  </Dont>
+  <Do
+    instructions="Make the lines that are cut off by the diagonal stroke rounded. Position gaps for the slash consistently above and/or below the icon.">
+
+    ![](do-make-cutoff-lines-rounded.svg)
+
+  </Do>
+</TwoCols>
+
+<TwoCols>
+  <Dont instructions="Have the line touch both sides of the strokes nor have the slash be broken with a gap instead of the main object.">
+
+    ![](dont-make-slash-touch-other-lines.svg)
+
+  </Dont>
+  <Do instructions="Make a gap above and/or below the main object to divide it from the solid slash.">
+
+    ![](do-add-space-around-slash.svg)
+
+  </Do>
+</TwoCols>
+
+### Text
+
+A good icon doesn’t need words. Avoid text whenever possible. Use the font
+Nunito to create any text needed on the icons.
+
+<TwoCols>
+  <Dont instructions="Use letters on an icon">
+
+![](dont-use-letters.svg)
+
+  </Dont>
+  <Do instructions="Create a recognizable icon that has a stand-alone meaning.">
+
+![](do-create-recognizable-icon.svg)
+
+  </Do>
+</TwoCols>
+
+Use **Nunito Extrabold 12px** by default:
+
+<figure>
+
+![](icons-text-nunito-extrabold-12px.svg)
+
+  <figcaption>Nunito Extrabold 12px</figcaption>
+</figure>
+
+Minimum size: **do not use text smaller than 8px** on any icon
+
+<figure>
+
+![](icons-text-nunito-extrabold-8px.svg)
+
+  <figcaption>Nunito Extrabold 8px</figcaption>
+</figure>
+
+### Consistency and grammar within an icon family
+
+To achieve harmony for an icon family, maintain the same meaning throughout. Use
+combinations of shapes to distinguish between the type of information presented
+and to ease recognition.
+
+<figure>
+
+![](consistent-grammar-example.svg)
+
+  <figcaption>Example of a consistent icon family</figcaption>
+</figure>
+
+When creating or editing an icon, make sure to evaluate similar icons across the
+entire icon library to ensure alignment.
+
+<figure>
+
+![](review-icons-in-family-example.svg)
+
+  <figcaption>Example of inconsistencies within an icon family</figcaption>
+</figure>
+
+### Alignment within Grid
+
+If there is a dominant object for a family of icons, the dominant object should
+be aligned vertically or horizontally within the keyshape, and the accessories
+should not displace the dominant object’s position.
+
+<TwoCols>
+  <Dont instructions="Misalign dominant object nor make it smaller to accomodate icons with modifiers/accessories.">
+
+![](dont-misalign-icons-with-grid.svg)
+
+  </Dont>
+  <Do instructions="Align dominant object and allow modifiers to go outside of optical grid. make principal item without modifier larger to correctly fit within optical grid.">
+
+![](do-align-dominant-object-on-grid.svg)
+
+  </Do>
+</TwoCols>
+
+### Simplified shapes for objects used in a smaller context
+
+While a larger version of an icon might have more details, it’s smaller
+secondary usage should be simplified.
+
+<TwoCols>
+  <Dont instructions="Use a detailed version of the principle graphic when its detail would be complex or its lines too tight at a smaller size. ">
+
+![](dont-use-detailed-graphic-as-secondary.svg)
+
+  </Dont>
+  <Do instructions="Use a simpler version of the primary graphic when it is used at a smaller size, keeping the same semantic.">
+
+![](do-use-simplified-graphic-as-secondary.svg)
+
+  </Do>
+</TwoCols>
+
+### Modifiers / Accessories
+
+Use one modifier per icon. A primary icon should be kept simple so as not to
+conflict with its modifier or accessory and no icon should have two modifiers.
+
+<TwoCols>
+  <Dont instructions="Use a detailed version of the principle graphic when its detail would be complex or its lines too tight at a smaller size. ">
+
+![](dont-use-several-modifiers.svg)
+
+  </Dont>
+  <Do instructions="Use a simple icon semantic that does not conflict with its modifier.">
+
+![](do-use-simple-icon-semantics.svg)
+
+  </Do>
+</TwoCols>
+
+## Recommendations
+
+### Flat
+
+No icons should have unnecessary details to make them too complex.
+
+<TwoCols>
+  <Dont instructions="Use orthographic or 3D style icons unless meaning cannot be conveyed otherwise. An example of this would be an open container or a device that wouldn’t be recognized if they were flat.">
+
+![](dont-use-orthographic-3d.svg)
+
+  </Dont>
+  <Do instructions="Favor flat, simple, 2D style while designing icons.">
+
+![](do-use-flat-simple-shapes.svg)
+
+  </Do>
+</TwoCols>
+
+### Iterations
+
+It’s normal to do many iterations to arrive at a final icon design. If you want
+to keep the iterations for future reference, please put them in a separate layer
+called “Explorations” and hide that layer when you save the file so that it is
+clear which icon is the final one.
+
+<figure>
+
+![](design-iterations-examples.svg)
+![](design-iterations-examples-illustrator-panel.svg)
+
+  <figcaption>Example of iterations</figcaption>
+</figure>
+
+## Icon names and tagging
+
+### Naming convention
+
+When the icon is a recognizable object, the name should describe the object in
+the icon and not that which it represents. For example, an "envelope" icon
+should be named **envelope**, not _send_ or _mail_.
+
+The icon name should be separated by hyphens, with the variable part listed
+second. For example: **folder-open** not _open-folder_.
+
+### Icon tags
+
+Use all possible synonyms that best describes the icon. Try to keep it to a
+maximum of 10 tags. This will help in easier search results.
+
+For example, the "plus" icon can have the following tags: _add, sum, join,
+unite, append, attach, affix, count_up, increase, positive_.
+
+## Related to icons
+
+### Icon contexts with specific styles
+
+Our icons have certain contexts and usage with design system rules to maintain
+consistency. Graphic elements which are not icons.
+
+<TwoCols level="subsection" ratio="1-5" className="items-center">
+
+![](../../../2_learn/design-essentials/iconography/location-example-signs.svg)
+
+<div>
+
+#### Signs
+
+Signs have defined icons set on a series of background shapes (circle, triangle,
+rounded square or hexagon) and use specific brand colors used to convey
+information, warnings or status.
+
+</div>
+
+</TwoCols>
+
+<TwoCols level="subsection" ratio="1-5" className="items-center">
+
+![](../../../2_learn/design-essentials/iconography/location-example-app-icons.svg)
+
+<div>
+
+#### App Icons
+
+Signature app icons are icons with specific styles and backgrounds that are used
+to represent SE digital applications. They are trademarked and have unique
+identities from all other icon use.
+
+</div>
+
+</TwoCols>
+
+### Graphic elements that **are not** icons
+
+<TwoCols level="subsection" ratio="1-5" className="items-center">
+
+![](../../../2_learn/design-essentials/iconography/logotypes-examples.svg)
+
+<div>
+
+#### Logotypes and glyphs
+
+A logotype is a wordmark or a combined symbol that is usually a registered
+identifier for a brand, while icons are simple functional graphics representing
+one idea or object.
+
+</div>
+
+</TwoCols>
+
+<TwoCols level="subsection" ratio="1-5" className="items-center">
+
+![](../../../2_learn/design-essentials/iconography/technical-symbols-examples.svg)
+
+<div>
+
+#### Technical symbols
+
+Some technical and legal symbols follow standard conventions that can not be
+altered to fit a specific style (electrical, electronic, safety, sustainability,
+packaging, and pneumatic). Thus there are not included in the icon library.
+
+</div>
+
+</TwoCols>
+
+<TwoCols level="subsection" ratio="1-5" className="items-center">
+
+![](../../../2_learn/design-essentials/iconography/illustration-example.webp)
+
+<div>
+
+#### Illustrations
+
+Illustrations are more complex and intricate representations that can depict
+entire scenes. Contrary to icons which are functional, illustrations are mainly
+used for decorative purposes.
+
+</div>
+
+</TwoCols>
+
+## Resources
+
+- Use the [SE General icons website][icons-website] to search for icons and
+  download them
+- Browse the [Figma library][icons-figma-lib]
+- Browse the [Github repository][icons-github-repo]
+- [Request a new icon][request-icon]
+
+Additional resources:
+
+- [General brand guidelines for icons][brand-guidelines]
+- [Guidelines for the digital use of icons][digital-guidelines]
+- Developer usage guide (not yet available)
+- Icon guidelines for physical products and packaging (not yet available)
+
+[icons-website]:
+  https://pages.github.schneider-electric.com/quartzds/brand-se/?path=/docs/icon-libraries-global-icons--docs
+[icons-figma-lib]:
+  https://www.figma.com/design/h4FnpYFGrbXuUNHmafYlUQ/%F0%9F%9A%A7-SE-%7C-Pictograms-%7C-1.0-beta.14?node-id=290-107&node-type=frame&t=Ulr5iI56Xf3uDyCx-11
+[icons-github-repo]: https://github.com/quartzds/brand-se
+[request-icon]:
+  https://schneiderelec.my.workfront.com/requests/new?activeTab=tab-new-helpRequest&projectID=6508c04a0013f0d78fb935a9bbf23896&path=
+[brand-guidelines]: https://brand.se.com/content/iconography
+[digital-guidelines]: /learn/design-essentials/iconography/

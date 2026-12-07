@@ -1,0 +1,195 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: Split navigation layout
+
+# Writing settings
+intent: Use
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+
+# Content overview
+summary:
+  Learn how to design split navigation layouts with tab bars or anchor bars,
+  choose the right navigation pattern, and handle responsive behavior across
+  breakpoints.
+answersTo:
+  - What is the split navigation layout pattern?
+  - When should I use a tabbar versus an anchorbar in split navigation?
+  - What layout variants are available in split navigation?
+  - How does the decision tree help choose the right navigation type?
+  - What width constraints apply to the navigation area?
+  - How should split navigation behave on mobile and tablet?
+  - Which examples demonstrate split navigation layout implementations?
+topics:
+  - Split navigation layout
+  - Tabbar
+  - Anchorbar
+  - Responsive navigation
+  - Decision tree
+  - Layout variants
+  - Breakpoint behavior
+---
+
+import ApplyWebsitesStyles from '@site/src/ApplyWebsitesStyles'
+
+<ApplyWebsitesStyles />
+
+# Overview
+
+> The `split navigation layout` is a flexible layout pattern that ensures
+> consistent spacing across blocks while allowing adaptable content placement.
+> It is designed for structured layouts, particularly on landing pages, where
+> maintaining visual hierarchy and alignment with the spacing system is crucial.
+
+## Anatomy
+
+![Split navigation layout's Anatomy](split-navigation-layout-anatomy.svg)
+
+## Types
+
+`Split View navigation layout` are highly flexible. The component supports both
+`left` and `right` side layout, and it is very flexible when it comes to the
+width and height sizes.
+
+When creating designs, ensure you select the appropriate navigation type: use
+`anchors` for highly scrollable content and `tabbar` for short, quick-to-build
+templates.
+
+If you're unsure which option to choose, refer to
+[the decision tree](#decision-tree) for guidance.
+
+For additional examples, see
+[split navigation layout pattern implementations](https://storybook.se.com/index.html?path=/docs/qds-websites_templates-split-navigation-layout--document).
+
+- Navigation tabbar(left side)
+- Navigation tabbar(right side)
+- Navigation anchorbar(left side)
+- Navigation anchorbar(right side)
+- Without title
+
+## Decision Tree
+
+Decision tree within split navigation layout could help you identify the proper
+use for the either `tabbar` or `anchorbar`. Please follow the graph to make an
+easier decision.
+
+```mermaid
+flowchart TB
+    Q1{"Do the content organized in</br> different tabs, represent</br> groups of the same data?"} -- No --> ALT(["Think about other ways of</br> organizing content"])
+    ALT --> Q2{"Is there a need to redirect</br> users to another page</br> via the tab?"}
+    Q2 -- Yes --> ANCHOREND(["Use Anchorbar"])
+    Q2 -- No --> Q3{"Does clicking the tab scroll</br> to a section?"}
+    Q3 -- Yes --> ANCHOREND
+    Q3 -- No --> ALT
+    Q1 -- Yes --> Q4{"Does clicking a tab change</br> content on the same page?"}
+    Q4 -- No --> Q2
+    Q4 -- Yes --> Q5{"Is each tab a step in a</br> process showing progress?"}
+    Q5 -- No --> Q6{"Are tab options mutually</br> exclusive?"}
+    Q6 -- No --> TABEND(["Use Tabbar"])
+
+     Q1:::decision
+     ALT:::actionNode
+     Q2:::decision
+     ANCHOREND:::endNode
+     Q3:::decision
+     Q4:::decision
+     Q5:::decision
+     Q6:::decision
+     TABEND:::endNode
+    classDef decision fill:#14AE5C,stroke:#2a7a36,color:#FFFFFF,stroke-width:4px
+    classDef actionNode fill:#9747FF,stroke:#7939CC,color:#FFFFFF,stroke-width:4px
+    classDef endNode fill:#757575,stroke:#5E5E5E,color:#FFFFFF,stroke-width:4px
+
+```
+
+## Responsive behavior
+
+Depending on the presence of a `navigation panel` and screen width, follow these
+**recommendations**:
+
+### Maximum width
+
+A navigation should not extend the `50%` mark although it is strongly
+recommended that you keep it within `300px`.
+
+- **Tabbar**: `min width 300px`
+- **Anchorbar**: `min width 300px`
+
+:::important Important
+
+Maximum width of a navigation section should not be more than 50% of the entire
+area.
+
+:::
+
+---
+
+### Breakpoint-Specific Recommendations
+
+- **Mobile**: navigation horizontal view
+- **Tablet breakpoint**: navigation horizontal view
+
+:::important Important
+
+It is important to know that anchorbar in mobile and tablet view also supports
+more traditional view as tabs
+
+:::
+
+---
+
+- For the mobile and tablet view, the anchorbar
+  `should be switched to dropdown version`.
+- For the tabbar, it `switches to the horizontal view`.
+
+**Desktop view**
+
+---
+
+![Split navigation layout's Anatomy](split-navigation-desktop-view.svg)
+
+---
+
+**Desktop 50% view**
+
+---
+
+![Split navigation layout's Anatomy](split-navigation-desktop-50-view.svg)
+
+---
+
+**Tablet view(tabbar)**
+
+---
+
+![Split navigation layout's Anatomy](split-navigation-tablet-tabbar.svg)
+
+---
+
+**Tablet view(anchorbar)**
+
+---
+
+![Split navigation layout's Anatomy](split-navigation-tablet-anchorbar.svg)
+
+---
+
+**Mobile view(tabbar)**
+
+---
+
+![Split navigation layout's Anatomy](split-navigation-mobile-tabbar.svg)
+
+---
+
+**Mobile view(anchorbar)**
+
+---
+
+![Split navigation layout's Anatomy](split-navigation-mobile-anchorbar.svg)

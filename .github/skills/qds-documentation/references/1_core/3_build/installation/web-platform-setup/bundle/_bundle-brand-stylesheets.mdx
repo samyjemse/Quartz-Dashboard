@@ -1,0 +1,54 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: Bundle brand stylesheets
+
+# Writing settings
+intent: Use
+voice: Useful
+tone: Neutral
+density: Concise
+audience: Beginner
+
+# Content overview
+summary:
+  Guide to bundling brand stylesheet files from Quartz tokens packages, covering
+  platform styles and theme styles organized by prism and purpose.
+answersTo:
+  - How do I bundle brand stylesheets in Quartz?
+  - What platform stylesheets are available?
+  - What theme stylesheets are available?
+  - How are brand stylesheets organized?
+  - What is the file structure for Quartz tokens?
+  - Can I import both Core and Prism stylesheets?
+topics:
+  - Brand stylesheets
+  - Platform styles
+  - Theme styles
+  - CSS file organization
+  - Prism vs Core styles
+  - Token packages
+  - Stylesheet bundling
+---
+
+Within brand tokens packages, CSS stylesheets are organized by prism, purpose
+and variant. For example, the `@quartzds/se-tokens` package provides the
+following stylesheets:
+
+|                     | Prism             | File                                                    |
+| ------------------- | ----------------- | ------------------------------------------------------- |
+| **Platform styles** | Apps + Core       | `/dist/apps/platform/[desktop\|mobile\|tablet].css`     |
+|                     | Core (standalone) | `/dist/core/platform/[desktop\|mobile\|tablet].css`     |
+|                     | Websites + Core   | `/dist/websites/platform/[desktop\|mobile\|tablet].css` |
+| **Theme styles**    | Apps + Core       | `/dist/apps/theme/[dark\|light].css`                    |
+|                     | Core (standalone) | `/dist/core/theme/[dark\|light].css`                    |
+|                     | Websites + Core   | `/dist/websites/theme/[dark\|light].css`                |
+
+:::important Prism stylesheets supersede Core tokens
+
+Don't import both Core and Prism stylesheets at the same time.
+
+:::

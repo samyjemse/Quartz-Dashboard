@@ -1,0 +1,328 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+intent: Use
+
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+---
+
+import { TwoCols } from '@site/src/Columns'
+import { Careful, Do, Dont, Example } from '@site/src/DoDont'
+import StencilApiTable from '@site/src/StencilApiTable'
+import stencilDocs from '@quartzds/core/docs.json'
+
+## Available component properties
+
+<StencilApiTable
+  componentTag="qds-list-item"
+  category="props"
+  data={stencilDocs}
+/>
+
+## Property details
+
+### Text
+
+The `text` property defines the main text value of the list item.
+
+### Subtitle
+
+The `subtitle` property specifies the subtitle displayed below the main text.
+
+### Kicker
+
+The `kicker` property specifies the kicker displayed above the main text.
+
+```tsx live
+<qds-list-item
+  text="Main text"
+  subtitle="Subtitle"
+  kicker="Kicker"
+></qds-qds-list-item>
+```
+
+### Disabled
+
+Use this property to disable a list item.
+
+```tsx live
+<qds-list-item
+  text="Main text"
+  subtitle="Subtitle"
+  kicker="Kicker"
+></qds-qds-list-item>
+```
+
+### ListAction
+
+The `list-action` property provide various list actions to adapt different use
+cases. There are 4 available values: `select`, `multiselect`, `radio` and
+`none`.
+
+```tsx live
+<div class="qds-main-subsection qds-subdued qds-related grid grid-cols-4 justify-items-center">
+  <div class="flex flex-col items-center">
+    <qds-list-item
+      text="Item 1"
+      list-action="select"
+    ></qds-qds-list-item>
+    <qds-list-item
+      text="Item 2"
+      list-action="select"
+    ></qds-qds-list-item>
+    <qds-list-item
+      text="Item 3"
+      list-action="select"
+    ></qds-qds-list-item>
+    <qds-list-item
+      text="Item 4"
+      list-action="select"
+    ></qds-qds-list-item>
+  </div>
+
+  <div class="flex flex-col items-center">
+    <qds-list-item
+      text="Item 1"
+      list-action="multiselect"
+    ></qds-qds-list-item>
+    <qds-list-item
+      text="Item 2"
+      list-action="multiselect"
+    ></qds-qds-list-item>
+    <qds-list-item
+      text="Item 3"
+      list-action="multiselect"
+    ></qds-qds-list-item>
+    <qds-list-item
+      text="Item 4"
+      list-action="multiselect"
+    ></qds-qds-list-item>
+  </div>
+
+  <div class="flex flex-col items-center">
+    <qds-list-item
+      text="Item 1"
+      list-action="radio"
+    ></qds-qds-list-item>
+    <qds-list-item
+      text="Item 2"
+      list-action="radio"
+    ></qds-qds-list-item>
+    <qds-list-item
+      text="Item 3"
+      list-action="radio"
+    ></qds-qds-list-item>
+    <qds-list-item
+      text="Item 4"
+      list-action="radio"
+    ></qds-qds-list-item>
+  </div>
+
+  <div class="flex flex-col items-center">
+    <qds-list-item
+      text="Item 1"
+      list-action="none"
+    ></qds-qds-list-item>
+    <qds-list-item
+      text="Item 2"
+      list-action="none"
+    ></qds-qds-list-item>
+    <qds-list-item
+      text="Item 3"
+      list-action="none"
+    ></qds-qds-list-item>
+    <qds-list-item
+      text="Item 4"
+      list-action="none"
+    ></qds-qds-list-item>
+  </div>
+</div>
+```
+
+### IconName
+
+The `icon-name` property defines the visual icon that will go with the
+component.
+
+**Note**: Quartz pulls from the default icon library. To use a different one,
+specify another library using the `icon-library` property.
+
+```tsx live
+<qds-list-item
+  text="Main text"
+  subtitle="Subtitle"
+  kicker="Kicker"
+  icon-name="pencil"
+></qds-qds-list-item>
+```
+
+### Size
+
+The `size` property adjusts the visual prominence of the component. It should be
+based on the component’s place in the hierarchy of information on the page, and
+on available space.
+
+```jsx live
+<div class="qds-main-subsection qds-subdued qds-related grid grid-cols-3 justify-items-center">
+  <qds-label text="Standard"></qds-label>
+  <qds-label text="Large"></qds-label>
+  <qds-label text="Small"></qds-label>
+  <div class="flex flex-col items-center">
+    <qds-list-item text="List item 1"></qds-list-item>
+    <qds-list-item text="List item 2"></qds-list-item>
+    <qds-list-item text="List item 3"></qds-list-item>
+  </div>
+  <div class="flex flex-col items-center">
+    <qds-list-item text="List item 1" size="large"></qds-list-item>
+    <qds-list-item text="List item 2" size="large"></qds-list-item>
+    <qds-list-item text="List item 3" size="large"></qds-list-item>
+  </div>
+  <div class="flex flex-col items-center">
+    <qds-list-item text="List item 1" size="small"></qds-list-item>
+    <qds-list-item text="List item 2" size="small"></qds-list-item>
+    <qds-list-item text="List item 3" size="small"></qds-list-item>
+  </div>
+</div>
+```
+
+### Badge
+
+The `badge` property displays an indicator when set to true, or an empty string.
+If the value is a number or a numeric string, a counter badge is displayed
+instead.
+
+**Note**: Always use the `badge` property together with the `badge-description`
+property. The `badge-description` provides the accessible text for the indicator
+or counter badge and is announced by screen readers.
+
+```tsx live
+<qds-list-item
+  text="List item"
+  badge="99"
+  badge-description="available stock"
+></qds-qds-list-item>
+```
+
+### AvatarSrc
+
+Use the `avatar-src` property to render an avatar image preceding the text
+content of a list item.
+
+```tsx live
+<qds-list-item
+  text="Main text"
+  subtitle="Subtitle"
+  kicker="Kicker"
+  avatar-src="https://picsum.photos/200/300"
+></qds-qds-list-item>
+```
+
+### ImageSrc
+
+Use the `image-src` property to render an image preceding the text content of a
+list item.
+
+```tsx live
+<qds-list-item
+  text="Main text"
+  subtitle="Subtitle"
+  kicker="Kicker"
+  image-src="https://picsum.photos/200/300"
+></qds-qds-list-item>
+```
+
+### ShowDivider
+
+Use the `show-divider` property to display a visual divider at the bottom of the
+component.
+
+```tsx live
+<qds-list-item
+  text="Main text"
+  subtitle="Subtitle"
+  kicker="Kicker"
+  show-divider
+></qds-qds-list-item>
+```
+
+### Selected
+
+The `selected` property specifies the selected state for multiselect or radio
+use cases.
+
+**Note**: This property must be used when `list-action` property is set to
+`multiselect` or `radio`.
+
+```tsx live
+<qds-list-item
+  text="Main text"
+  subtitle="Subtitle"
+  kicker="Kicker"
+  list-action="multiselect"
+  selected
+></qds-qds-list-item>
+```
+
+## Themes and responsiveness
+
+Quartz offers different modes to customize the component’s appearance:
+
+- two collections with four modes for different **platforms**
+- two modes for **themes**.
+
+:::tip Figma tip
+
+In Figma, the mode change is done via the Apply variable mode icon button within
+the Appearance section in the right-hand panel:
+
+![](figma-tip-variable-mode.webp)
+
+:::
+
+### Platforms
+
+Quartz offers distinct desktop and mobile versions of its components for
+improved accessibility and usability. The differences include: spacing, gaps,
+padding, font sizes, trigger sizes, etc.
+
+<TwoCols>
+  
+<Example chipText='Smartphone • 320–767px' chipIcon='mobile-phone' contentClassName="qds-platform-mobile" theme="light">
+
+![](https://placehold.co/322x200/webp?text=Smartphone%0Acode%20example)
+
+</Example>
+
+<Example chipText='Desktop • > 1280px' chipIcon='laptop-front' theme="light">
+
+![](https://placehold.co/322x200/webp?text=Desktop%0Acode%20example)
+
+</Example>
+
+</TwoCols>
+
+### Themes
+
+Quartz components are available in both Light and Dark mode for all their
+variants.
+
+<TwoCols>
+
+<Example chipText='Light'  chipIcon='sun' theme="light">
+
+![](https://placehold.co/322x200/webp?text=Light%20theme%0Acode%20example)
+
+</Example>
+
+<Example chipText='Dark'  chipIcon='moon' theme="dark">
+
+![](https://placehold.co/322x200/black/gray/webp?text=Dark%20theme%0Acode%20example)
+
+</Example>
+
+</TwoCols>

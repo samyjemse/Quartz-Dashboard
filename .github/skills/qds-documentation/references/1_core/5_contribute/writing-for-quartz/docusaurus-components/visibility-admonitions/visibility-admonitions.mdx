@@ -1,0 +1,217 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: Visibility admonitions
+
+# Writing settings
+intent: Use
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Expert
+
+# Content overview
+summary:
+  Control whether documentation content is shown to internal or external
+  audiences by wrapping blocks in special internal and external visibility
+  admonitions.
+answersTo:
+  - How do I hide content from external visitors in Quartz docs?
+  - How do I show content only to external visitors?
+  - How do the internal and external visibility admonitions work?
+  - Why should I use four-colon syntax for visibility admonitions?
+  - What do internal visitors see for external-only content?
+  - What do external visitors see for internal-only content?
+  - When should I use visibility admonitions in Quartz documentation?
+topics:
+  - Visibility admonitions
+  - Internal content
+  - External content
+  - Audience targeting
+  - Nested admonitions
+  - Documentation publishing
+  - Private content handling
+---
+
+import IconHeader from '@site/src/IconHeader'
+
+import { TwoCols } from '@site/src/Columns'
+
+<IconHeader icon="eye-slash">
+
+# Visibility admonitions
+
+Special [admonitions][] to control the scope of publishing of a given block of
+content.
+
+:::careful Internal component
+
+This internal component is only available in this documentation website.
+
+:::
+
+</IconHeader>
+
+## Context
+
+The Quartz documentation is intended for two different audiences:
+
+- _internal_ visitors: employees and qualified contractors of Schneider Electric
+- _external_ visitors: anyone on the Internet
+
+Some content in our docs should not be disclosed publicly. The special
+`::::internal` and `::::external` admonitions control which audience a given
+block of content is intended for.
+
+:::tip Use **four-columns** syntax: `::::internal`
+
+Docusaurus allows [nesting admonitions][] by increasing the number of columns in
+the outer admonition. Because you may wrap large amounts of content as
+internal-only, you may end-up nesting admonitions without noticing it.
+
+Pro-actively using four columns (`::::internal`) instead of three
+(`:::internal`) lowers the odds of facing syntax issues due to involuntary
+nesting.
+
+:::
+
+## Internal-only content
+
+Wrap a block of content into an `::::internal` admonition to present it **only
+to internal visitors**:
+
+```md
+Content before is visible to everyone.
+
+::::internal
+
+This is visible only to **internal visitors**.
+
+::::
+
+Content after is visible to everyone.
+```
+
+**Internal visitors** will just see the content without noticing anything
+special:
+
+> Content before is visible to everyone.
+>
+> This is visible only to **internal visitors**.
+>
+> Content after is visible to everyone.
+
+**External visitors**, on the contrary, will see a special block telling them
+that the content is private:
+
+> Content before is visible to everyone.
+>
+> ![](protected-content-block-example.png)
+>
+> Content after is visible to everyone.
+
+Internal visitors are also given a hint if they landed on the public website
+accidentaly.
+
+## External-only content
+
+Wrap a block of content into an `::::external` admonition to present it **only
+to external visitors**:
+
+```md
+Content before is visible to everyone.
+
+::::external
+
+This is visible only to **external visitors**.
+
+::::
+
+Content after is visible to everyone.
+```
+
+**External visitors** will just see the content without noticing anything
+special:
+
+> Content before is visible to everyone.
+>
+> This is visible only to **external visitors**.
+>
+> Content after is visible to everyone.
+
+**Internal visitors** will **see nothing** instead:
+
+> Content before is visible to everyone.
+>
+> Content after is visible to everyone.
+
+Internal visitors are also given a hint if they landed on the public website
+accidentaly.
+
+## Example
+
+<TwoCols>
+
+{/* prettier-ignore-start */}
+
+```md
+This introductory content is visible to everyone. 
+If you're an external visitor, you will see a 
+bullet point just below:
+
+::::external
+
+- This content displays only to external visitors.
+
+::::
+
+This intermediate content is visible to everyone. 
+If you're an internal visitor, you will see a 
+bullet point just below:
+
+::::internal
+
+- This content displays only to internal visitors.
+
+::::
+
+If you're an external visitor, you will instead 
+see a special block about private content. 
+By the way, this paragraph is visible to everyone.
+```
+
+{/* prettier-ignore-end */}
+
+<div>
+
+This introductory content is visible to everyone. If you're an external visitor,
+you will see a bullet point just below:
+
+::::external
+
+- This content displays only to external visitors.
+
+::::
+
+This intermediate content is visible to everyone. If you're an internal visitor,
+you will see a bullet point just below:
+
+::::internal
+
+- This content displays only to internal visitors.
+
+::::
+
+If you're an external visitor, you will instead see a special block about
+private content. By the way, this paragraph is visible to everyone.
+
+</div>
+
+</TwoCols>
+
+[admonitions]: /contribute/writing-for-quartz/docusaurus-components/admonition/
+[nesting admonitions]:
+  https://docusaurus.io/docs/markdown-features/admonitions#nested-admonitions

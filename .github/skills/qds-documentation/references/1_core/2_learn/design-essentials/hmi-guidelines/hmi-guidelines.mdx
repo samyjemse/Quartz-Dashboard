@@ -1,0 +1,263 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: HMI guidelines
+
+# Writing settings
+intent: Discover
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+
+# Content overview
+summary:
+  Introduces HMI (Human-Machine Interface) guidelines for embedded systems,
+  explaining their purpose, target audience, foundations, goals, and how they
+  address usability across different screen technologies and constraints.
+answersTo:
+  - What are HMI guidelines?
+  - Why were HMI guidelines created instead of a design system?
+  - Who is the target audience for HMI guidelines?
+  - What are the foundations of design guidelines?
+  - What are the goals of digital guidelines?
+  - What level of user experience do guidelines address?
+  - What are the four levels of user experience?
+topics:
+  - HMI guidelines
+  - Human-Machine Interface
+  - Design guidelines
+  - Target audience
+  - Design foundations
+  - User experience levels
+  - Usability
+---
+
+import Card from '@site/src/Card'
+import { FourCols, ThreeCols } from '@site/src/Columns'
+import IconHeader from '@site/src/IconHeader'
+
+import BannerBestPractices from './banner-best-practices.svg'
+import BannerHands from './banner-hands.svg'
+import BannerHumanFactors from './banner-human-factors.svg'
+import BannerNavigation from './banner-navigation.svg'
+import BannerTechnologies from './banner-technologies.svg'
+import BannerVisualIdentity from './banner-visual-identity.svg'
+import TargetAudience from './target-audience-illustration.svg'
+
+<IconHeader icon="embedded-screen-with-buttons">
+
+# HMI guidelines
+
+An embedded HMI (Human-Machine Interface) combines a screen, buttons, and
+firmware in a product mounted on industrial machinery or consumer devices.
+
+</IconHeader>
+
+<ThreeCols>
+  <Card
+    heroImage={BannerHumanFactors}
+    title="Human factor engineering"
+    href="human-factor-engineering/"
+  >
+    The application of psychological and physiological principles to engineering
+    and design.
+  </Card>
+  <Card
+    heroImage={BannerHands}
+    title="Hands position and screen display"
+    href="hands-position-and-screen-display/"
+  >
+    Guidance for hand position, reach, and screen distance.
+  </Card>
+  <Card
+    heroImage={BannerBestPractices}
+    title="Best practices"
+    href="best-practices/"
+  >
+    A few tips to keep in mind.
+  </Card>
+  <Card
+    heroImage={BannerTechnologies}
+    title="Technologies"
+    href="technologies/"
+  >
+    Principles and recommendations for improving end-user productivity and
+    safety.
+  </Card>
+  <Card heroImage={BannerNavigation} title="Navigation" href="navigation/">
+    Actions and techniques for guiding users throughout the app.
+  </Card>
+  <Card
+    heroImage={BannerVisualIdentity}
+    title="Visual identity"
+    href="visual-identity/"
+  >
+    The foundational design elements that ensure a cohesive and intuitive user
+    interface, enhancing both usability and brand identity.
+  </Card>
+</ThreeCols>
+
+## Purpose and limitations
+
+### What are guidelines?
+
+Due to the vast array of screen technologies, sizes, and other constraints
+inherent to embedded Human-Machine Interfaces (HMIs), developing a
+one-size-fits-all design system proved impractical. In response, we created the
+HMI Guidelines.
+
+Design guidelines are a set of rules, principles, and recommendations that help
+Schneider Electric build high-quality digital experiences. They support a more
+consistent user experience across embedded HMIs.
+
+<ThreeCols level="section">
+
+<Card subdued center icon="list-check-marks">
+
+Digital guidelines establish a **set of rules** and standards for product
+design, ensuring a consistent and cohesive user experience across different
+platforms and devices.
+
+</Card>
+
+<Card subdued center icon="squares-right-angles">
+
+They provide a **framework** that streamlines the design and development
+process.
+
+</Card>
+
+<Card subdued center icon="chat-bubbles-square-ellipsis">
+  
+They serve as a **common language for Schneider Electric**. They provide a
+shared understanding of design principles, fostering effective collaboration and
+communication around projects.
+
+</Card>
+
+</ThreeCols>
+
+### Target audience
+
+These guidelines are useful to many stakeholders because they provide relevant
+information on design, goals, and standards.
+
+<ThreeCols center className="qds-main-subsection qds-related">
+<div>
+
+#### Decision makers
+
+Product managers \
+Project managers \
+&nbsp;
+
+#### Business
+
+Stakeholders \
+Marketing \
+Business analysts \
+Buyers \
+Branding professionals
+
+</div>
+
+<TargetAudience className="hidden xl:block justify-self-center self-center" />
+
+<div dir="rtl">
+
+#### Design prod
+
+Design researcher \
+UI Designers \
+UX Designers
+
+#### Software prod
+
+Software architect \
+Front-end developers \
+Engineers \
+Software developers \
+QA testers
+
+</div>
+</ThreeCols>
+
+<IconHeader level="section" icon="ai-brain">
+
+### Foundations
+
+Design guidelines gather data from different fields of study:
+
+- Computer Sciences
+- Cognitive psychology
+- Anthropometrics
+- Physiology
+- Empirical evidence
+
+</IconHeader>
+
+<IconHeader level="section" icon="arrow-outline-up-right">
+
+### Goals
+
+Digital guidelines serve as a valuable resource to:
+
+- Maintain consistency
+- Enhance user experience
+- Promote brand identity
+- Streamline the design and development process
+- Share a common framework for developers, marketers, designers from different
+  teams and projects
+
+</IconHeader>
+
+### Utility, usability, desirability, and brand experience
+
+There are four levels of user experience in a product, and guidelines address
+only one of them:
+
+<figure>
+
+![](4-levels-of-user-experience.svg)
+
+<figcaption>Iceberg metaphor of the 4 levels of user experience: utility, usability,
+  desirability, and brand experience.</figcaption>
+</figure>
+
+<FourCols>
+<div>
+
+#### Utility
+
+Utility is about whether a product or service provides value and solves a
+problem.
+
+</div>
+<div>
+
+#### Usability
+
+Usability is about how well the product or service can be used to achieve that
+value (guidelines address this topic).
+
+</div>
+<div>
+
+#### Desirability
+
+Desirability gives users what they want as well as what they need.
+
+</div>
+<div>
+
+#### Brand experience
+
+Brand experience refers to the perception of a brand's quality that users
+project onto a product.
+
+</div>
+</FourCols>

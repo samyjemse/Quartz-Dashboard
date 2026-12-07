@@ -1,0 +1,168 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: Storybook component preview
+hide_table_of_contents: true
+
+# Writing settings
+intent: Use
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Expert
+
+# Content overview
+summary:
+  Embed live Storybook previews in MDX pages by selecting the correct prism,
+  component, and optional story name.
+answersTo:
+  - How do I use the StorybookComponentPreview component?
+  - How do I embed a Storybook preview for a component?
+  - How do I choose the correct prism for a Storybook preview?
+  - How do I set the component property on StorybookComponentPreview?
+  - How do I embed a specific Storybook story when a component has multiple
+    stories?
+  - How do I find the story name from a Storybook URL?
+  - How do I preview a Websites prism component in docs?
+topics:
+  - StorybookComponentPreview
+  - Storybook embeds
+  - Prism selection
+  - Component stories
+  - Story names
+  - MDX previews
+  - Developer documentation
+---
+
+import IconHeader from '@site/src/IconHeader'
+import StorybookComponentPreview from '@site/src/StorybookComponentPreview'
+
+<IconHeader icon="magnifying-glass-square-dotted-line">
+
+# Storybook component preview
+
+Embed the Storybook preview of a component
+
+</IconHeader>
+
+## Setup
+
+First, import the component at the top of your Markdown content:
+
+```md title="myPage.mdx"
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+title: My markdown page
+---
+
+import StorybookComponentPreview from '@site/src/StorybookComponentPreview'
+```
+
+Then, add the `<StorybookComponentPreview>` component in your content:
+
+{/* prettier-ignore-start */}
+```jsx
+<StorybookComponentPreview...options... />
+```
+{/* prettier-ignore-end */}
+
+## Prism
+
+Set the `prism` property to indicate which Storybook should be imported:
+
+- `core` (default): Core prism Storybook
+- `websites`: Websites prism Storybook
+
+{/* prettier-ignore-start */}
+```jsx
+<StorybookComponentPreview prism="websites"/>
+```
+{/* prettier-ignore-end */}
+
+## Component
+
+Set the `component` property to the technical name of the component without its
+prefix:
+
+{/* prettier-ignore-start */}
+```jsx
+<StorybookComponentPreview component="button"/>
+```
+{/* prettier-ignore-end */}
+
+## Story name
+
+When a component has more than one story (depicted as a _folder_ in Storybook
+UI), use the `story` property to indicate which story to display:
+
+{/* prettier-ignore-start */}
+```jsx
+<StorybookComponentPreview component="radio" story="radio-group" />
+```
+{/* prettier-ignore-end */}
+
+To locate the name of the story:
+
+1. Open the Storybook website
+2. Navigate to the story you want to embed in your page
+3. In the URL, the name of the story stands between the double-dash `--` and the
+   ampersand `&` or the end of the URL
+
+Example: the Radio component has two stories. When we first navigate to it, the
+browser displays this URL:
+
+```txt
+https://............./?path=/story/components-radio--radio-group
+```
+
+The name of the story stands at the end of the URL, just after the `--`:
+`radio-group`
+
+If you have previously played with the component options, then the URL will be
+extended with `&......` at its end. For example:
+
+```txt
+https://............./?path=/story/components-radio--radio-group&args=required:!true;text:Hello;size:large
+```
+
+In that case, the name of the story stands between `--` and `&`.
+
+## Examples
+
+### Button (Core)
+
+```jsx
+<StorybookComponentPreview component="button" />
+```
+
+<StorybookComponentPreview component="button" />
+
+### Radio button group (Core)
+
+```jsx
+<StorybookComponentPreview component="radio" story="radio-group" />
+```
+
+<StorybookComponentPreview component="radio" story="radio-group" />
+
+### Carousel / Cards (websites)
+
+```jsx
+<StorybookComponentPreview
+  prism="websites"
+  component="carousel"
+  story="carousel-cards"
+/>
+```
+
+<StorybookComponentPreview
+  prism="websites"
+  component="carousel"
+  story="carousel-cards"
+/>

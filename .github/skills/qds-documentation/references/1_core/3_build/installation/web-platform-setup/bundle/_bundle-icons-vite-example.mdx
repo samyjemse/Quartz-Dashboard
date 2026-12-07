@@ -1,0 +1,75 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: Bundle icons with Vite example
+
+# Writing settings
+intent: Use
+voice: Useful
+tone: Neutral
+density: Concise
+audience: Beginner
+
+# Content overview
+summary:
+  Example showing how to bundle Quartz icon SVG files using Vite and
+  vite-plugin-static-copy, including configuration for core and general icon
+  libraries.
+answersTo:
+  - How do I bundle Quartz icons with Vite?
+  - How do I copy icon SVG files to the public directory?
+  - What is the vite-plugin-static-copy configuration?
+  - How do I use strokeIconsInternalFolder constant?
+  - How do I avoid breaking changes with icon libraries?
+  - What is the asset structure for Quartz icons?
+topics:
+  - Icon bundling
+  - Vite configuration
+  - vite-plugin-static-copy
+  - SVG file copying
+  - Asset management
+  - strokeIconsInternalFolder
+  - Static asset deployment
+---
+
+:::tip
+
+The `@quartzds/se-icons-core` and `@quartzds/se-icons-general` libraries both
+expose the `strokeIconsInternalFolder` constant providing the internal path to
+the SVG files. Use them to configure your deployment to avoid breaking changes
+if the libraries change their internal organization in the future.
+
+:::
+
+For example with Vite, you can use the
+[`vite-plugin-static-copy`][vite-static-copy] to copy the icons SVG files to the
+`public` directory used by default to serve static assets. Add the following
+setup to your `vite.config.js` file:
+
+```ts title="vite.config.js"
+import { strokeIconsInternalFolder as coreIconsInternalFolder } from '@quartzds/se-icons-core'
+import { strokeIconsInternalFolder as generalIconsInternalFolder } from '@quartzds/se-icons-general'
+import { viteStaticCopy } from 'vite-plugin-static-copy'
+
+export default {
+  plugins: [
+    viteStaticCopy({
+      targets: [
+        {
+          src: `./node_modules/@quartzds/se-icons-core/${coreIconsInternalFolder}/*.svg`,
+          dest: './assets/qds/icons/core',
+        },
+        {
+          src: `./node_modules/@quartzds/se-icons-general/${generalIconsInternalFolder}/*.svg`,
+          dest: './assets/qds/icons/default',
+        },
+      ],
+    }),
+  ],
+}
+```
+
+[vite-static-copy]: https://github.com/sapphi-red/vite-plugin-static-copy

@@ -1,0 +1,382 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+intent: Discover
+
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+---
+
+import { TwoCols } from '@site/src/Columns'
+import { Careful, Do, Dont, Example } from '@site/src/DoDont'
+import StorybookComponentPreview from '@site/src/StorybookComponentPreview'
+
+> A form message component displays contextual feedback such as errors,
+> warnings, or success messages. It helps guide users through interactions with
+> form fields.
+
+<StorybookComponentPreview
+  component="formmessage"
+  story="form-message"
+></StorybookComponentPreview>
+
+## General usage
+
+### When to use
+
+- To display feedback for form elements
+- Contextually, beside the field requiring feedback (input, select, text area,
+  etc.)
+
+### Common mistakes
+
+<TwoCols>
+
+<div>
+
+#### Form message vs. inline alert
+
+Don’t use form messages as standalone statuses. Form messages should be directly
+related to specific form elements, such as inputs, checkboxes, radios, etc.
+
+</div>
+
+<div>
+
+#### Form message vs. label
+
+Form messages shouldn’t replace field labels. Rather, they should complement
+them by providing additional context or validation.
+
+</div>
+
+</TwoCols>
+
+## Anatomy
+
+Each Quartz component is built on the atomic design approach. Elements
+highlighted refer to nested components that come from Quartz Open.
+
+<figure className="qds-main-subsection qds-theme-light">
+
+![](anatomy.webp)
+
+<figcaption>Anatomy of the `qds-form-message` component</figcaption>
+</figure>
+
+1. Status icon (optional)
+2. Message
+
+## Guidelines
+
+:::info Images may not match actual Quartz components
+
+The guidelines demonstrate recommended and discouraged practices concerning the
+use of a component. They shouldn’t be viewed as templates.
+
+:::
+
+### Design guidelines
+
+#### Keep it in context
+
+Form messages should always be used with other form elements (like form inputs,
+selects, text areas, checkboxes, radios, etc.). They should appear beside a
+specific field that requires input, and speak to that field alone. They can’t be
+used as standalone components.
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-keep-it-in-context.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-keep-it-in-context.webp)
+
+</Do>
+
+</TwoCols>
+
+#### Keep messaging consistent
+
+Make sure the form component and the form message have the same status level.
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-keep-messaging-consistent.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-keep-messaging-consistent.webp)
+
+</Do>
+
+</TwoCols>
+
+<TwoCols>
+
+<div>
+
+#### Use an icon
+
+When the form message is related to a form element, always keep the icon
+activated. The icon conveys the meaning of the field.
+
+</div>
+
+<Do theme="light">
+
+![](do-use-an-icon.webp)
+
+</Do>
+
+</TwoCols>
+
+<TwoCols>
+
+<div>
+
+#### Use appropriate icons
+
+Clear, familiar iconography is important to help represent the purpose and
+result of the action. Avoid abstract, gimmicky icons to minimize the risk of
+confusion.
+
+</div>
+
+<Dont theme="light">
+
+![](dont-use-appropriate-icons.webp)
+
+</Dont>
+
+</TwoCols>
+
+<TwoCols>
+
+<div>
+
+#### Put messages above form fields
+
+Avoid placing your messages at the bottom of the field. Putting them above
+improves accessibility and clarity.
+
+</div>
+
+<Dont theme="light">
+
+![](dont-put-messages-above-form-fields.webp)
+
+</Dont>
+
+</TwoCols>
+<TwoCols>
+
+<div>
+
+#### Use single messages where appropriate
+
+In some cases, a single form message can be enough for an entire form, and will
+help you avoid visual clutter. It all depends on the kind of feedback you want
+to give.
+
+</div>
+
+<Example theme="light">
+
+![](neutral-use-single-messages-where-appropriate.webp)
+
+</Example>
+
+</TwoCols>
+
+### Writing guidelines
+
+Make sure to review the general guidelines for **Writing for User Interface**.
+
+#### Keep it short
+
+Avoid long, complex sentences. Try to keep your message between one sentence and
+three sentences max, whenever possible.
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-keep-it-short-1x.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-keep-it-short-1x.webp)
+
+</Do>
+
+</TwoCols>
+
+#### Keep it simple
+
+Your messages should be clear, concise and easy to understand. Go for plain
+language (like “get” instead of “obtain”). Avoid jargon, acronyms, idioms or
+phrasal verbs.
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-keep-it-simple-1x.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-keep-it-simple-1x.webp)
+
+</Do>
+
+</TwoCols>
+
+#### Stick to the point
+
+Your message should be focused, without unnecessary details.
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-stick-to-the-point.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-stick-to-the-point.webp)
+
+</Do>
+
+</TwoCols>
+
+#### Offer solutions
+
+Your error messages should, first and foremost, focus on fixing the issue. Use
+active, encouraging language. Avoid stating the obvious to save the user’s time
+and spare them the cognitive load.
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-offer-solutions.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-offer-solutions.webp)
+
+</Do>
+
+</TwoCols>
+
+#### Provide messages for different scenarios
+
+Remember to differentiate between types of errors. A required field the user
+didn’t fill will need a different message than a telephone number in the wrong
+format, or an internal error. Don’t make the user guess with vague, confusing,
+one-fits-all feedback.
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-provide-messages-for-different-scenarios.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-provide-messages-for-different-scenarios.webp)
+
+</Do>
+
+</TwoCols>
+
+<TwoCols>
+
+<div>
+
+#### Keep it consistent
+
+Make sure the user always knows what sort of input is required of them. Your
+labels need to communicate the expected response clearly and plainly.
+
+</div>
+
+<Dont theme="light">
+
+![](dont-keep-it-consistent.webp)
+
+</Dont>
+
+</TwoCols>
+
+#### Use consistent punctuation
+
+Form messages are sentences. As such, you should decide whether or not to put a
+period at the end. The decision will depend on the voice and tone you adopt for
+your product; periods will make your message sound more formal and
+authoritative, no-period will look friendlier and casual.
+
+Whichever you choose, make sure to apply it to every message to maintain
+consistency.
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-use-consistent-punctuation.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-use-consistent-punctuation.webp)
+
+</Do>
+
+</TwoCols>
+
+#### Use sentence case
+
+To maintain consistency, accessibility, and readability, we recommend writing
+all form messages in sentence case (“Buy now”) rather than title case (“Buy
+Now”).
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-use-sentence-case.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-use-sentence-case.webp)
+
+</Do>
+
+</TwoCols>

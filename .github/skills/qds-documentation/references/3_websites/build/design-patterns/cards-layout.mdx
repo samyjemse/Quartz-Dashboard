@@ -1,0 +1,127 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: Cards layout
+
+# Writing settings
+intent: Use
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+
+# Content overview
+summary:
+  Explore recommended cards layout patterns for websites, including grids,
+  carousels, pagination, toolbar combinations, filtering panels, and responsive
+  limits.
+answersTo:
+  - What card layout patterns are available for Websites pages?
+  - When should I use a card grid versus a card carousel?
+  - How can card layouts combine with tab bars, toolbars, pagination, or
+    filters?
+  - What responsive limits apply to cards per row?
+  - When are filter chips mandatory in a cards layout?
+  - How many rows can a card carousel support?
+  - Where can I see card layout examples?
+topics:
+  - Cards layout
+  - Card grids
+  - Card carousel
+  - Pagination
+  - Toolbar patterns
+  - Filtering panels
+  - Responsive behavior
+---
+
+import ApplyWebsitesStyles from '@site/src/ApplyWebsitesStyles'
+
+<ApplyWebsitesStyles />
+
+# Overview
+
+> This page demonstrates how to build the UI for different cards layout.
+
+## Anatomy
+
+![Cards Layout's Anatomy](cards-layout-anatomy.svg)
+
+## Types
+
+Cards layout patterns are highly flexible. The number of cards, their content,
+and the combination of UI elements (tab-bar, toolbar, filters, etc.) should be
+defined based on specific use cases. In most cases, components are composable.
+For example, pagination can be combined with a toolbar or tab-bar if needed. For
+more details, refer to the
+[cards layout pattern examples](https://storybook.se.com/index.html?path=/docs/qds-websites_templates-cards-layout--document).
+
+### Card grid
+
+- A standard grid layout for displaying multiple cards in a balanced, visually
+  clean structure. Suitable for high-density visual content or object overviews.
+  **The layout supports switching between standard and emphasized importance
+  level** to reflect different content importance.
+- Amount of cards are flexible and should be defined on consumers side.
+- **In figma component:** `Max amount of cards - 16.`
+  `Max amount of cards in line - 4` `Max amount of lines - 4`
+
+### Card grid with tabbar
+
+- Cards are grouped and displayed based on tab categories (e.g., "All",
+  "Active", "Archived").
+- Tabs provide a lightweight filtering or categorization experience for users
+  navigating between datasets.
+
+### Card carousel
+
+- A `horizontally scrollable layout` for displaying a **single row of cards**.
+- Ideal for highlighting featured content or suggesting related items in limited
+  space.
+
+:::important Important
+
+Only one row of cards is supported per carousel. For multiple rows, use the grid
+layout.
+
+:::
+
+### Card list with pagination
+
+Cards are split into multiple pages to manage large datasets and improve
+performance.
+
+### Card list with toolbar
+
+Adds a toolbar above the card list for global actions, such as sorting, creating
+a new item, exporting data, or triggering modals. Toolbar configuration depends
+on the actions relevant to the context.
+
+### Card list with filtering panel
+
+Includes a filtering sidebar (usually on the left) for narrowing down visible
+cards based on multiple criteria like category, tags, or ranges..
+
+:::important Important
+
+In this layout, at least one filter chip is mandatory to provide visual feedback
+on applied filters. Chips are not used in other layouts.
+
+:::
+
+## Responsive behavior
+
+Depending on the presence of a `filtering panel` and screen width, follow these
+recommendations:
+
+- `< 1024px` (with filtering panel) → max 2 cards
+- `> 1024px` (with filtering panel) → max 3 cards
+- `< 1024px` (no filtering panel) → max 3 cards
+- `> 1024px` (no filtering panel) → max 4 cards
+
+**Breakpoint-Specific Recommendations**
+
+- Mobile → max 2 cards in a row
+- Tablet breakpoint → max 2 cards in a row

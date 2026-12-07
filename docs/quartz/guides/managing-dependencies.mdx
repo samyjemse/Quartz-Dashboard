@@ -1,0 +1,219 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Writing settings
+intent: Use
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+
+# Content overview
+summary:
+  This section details the customizable properties of the icon button component,
+  including text, icon, importance, size, and badge options. It also covers
+  platform-specific and theme-specific variations.
+answersTo:
+  - What properties can be customized for an icon button?
+  - How do I set the text or tooltip for an icon button?
+  - How do I add an icon to an icon button?
+  - What importance levels are available for icon buttons, and when should I use
+    them?
+  - How do I adjust the size of an icon button?
+  - How do I add a badge or indicator to an icon button?
+  - How do icon buttons adapt to different platforms and themes?
+topics:
+  - Icon button properties and customization
+  - Text and tooltip configuration
+  - Icon selection and libraries
+  - Importance levels and usage
+  - Size variations and best practices
+  - Badge and indicator options
+  - Platform and theme responsiveness
+---
+
+import { TwoCols } from '@site/src/Columns'
+import { Careful, Do, Dont, Example } from '@site/src/DoDont'
+import stencilDocs from '@quartzds/core/docs.json'
+import StencilApiTable from '@site/src/StencilApiTable'
+
+## Available component properties
+
+<StencilApiTable
+  componentTag="qds-icon-button"
+  category="props"
+  data={stencilDocs}
+/>
+
+### Text
+
+The text property defines the textual tooltip which goes with the icon button.
+It contains the default `aria-label` value. Check the "Accessibility" section
+for tips on alternatives.
+
+### Icon
+
+Use the `icon-name` property to display an icon for the button. Quartz will look
+into the `default` icon library, unless you specify another library using the
+`icon-library` property.
+
+In Figma, enable the `🅵 icon` toggle to see the `icon-name` property. See the
+[Usage > Icons][] instructions for more details.
+
+```jsx live
+<qds-icon-button
+  text="Icon button"
+  icon-name="star-on"
+  icon-library="core"
+></qds-icon-button>
+```
+
+### Importance
+
+Icon buttons follow the transversal [Importance][] principle through the
+`importance` property. Use the standard importance for the majority of icon
+buttons.
+
+```jsx live
+<div class="qds-controls qds-related flex-row">
+  <qds-icon-button text="Standard" icon-name="chevron-right"></qds-icon-button>
+  <qds-icon-button
+    importance="emphasized"
+    text="Emphasized"
+    icon-name="chevron-right"
+  ></qds-icon-button>
+  <qds-icon-button
+    importance="subdued"
+    text="Subdued"
+    icon-name="chevron-right"
+  ></qds-icon-button>
+  <qds-icon-button
+    importance="destructive"
+    text="Destructive"
+    icon-name="chevron-right"
+  ></qds-icon-button>
+  <qds-icon-button
+    importance="subdued-destructive"
+    text="Subdued destructive"
+    icon-name="chevron-right"
+  ></qds-icon-button>
+</div>
+```
+
+### Size
+
+Icon buttons follow the transversal [control size][size-principle] principles.
+Use the `standard` size, unless you're in one of the specific contexts described
+on that page.
+
+```jsx live
+<div class="qds-controls qds-related flex-row">
+  <qds-icon-button
+    text="Large"
+    size="large"
+    icon-name="alarm-clock"
+  ></qds-icon-button>
+  <qds-icon-button text="Standard" icon-name="alarm-clock"></qds-icon-button>
+  <qds-icon-button
+    text="small"
+    size="small"
+    icon-name="alarm-clock"
+  ></qds-icon-button>
+</div>
+```
+
+### Badge
+
+Quartz offers two types of badges:
+
+- **badge counter**
+
+```jsx live
+<qds-icon-button
+  icon-name="alarm-clock"
+  text="alarm icon"
+  badge="100"
+  badge-description="items"
+></qds-icon-button>
+```
+
+- **badge indicator**, with five different statuses (success, warning, neutral,
+  info, error)
+
+```jsx live
+<qds-icon-button
+  icon-name="alarm-clock"
+  text="alarm icon"
+  badge={true}
+  badge-description="success"
+  badge-indicator-status="success"
+></qds-icon-button>
+```
+
+**Note:** Make sure to always add a `badge-description` to keep your badge
+readable by screen readers.
+
+## Themes and responsiveness
+
+Quartz offers different modes to customize the component’s appearance:
+
+- two collections with four modes for different **platforms**
+- two modes for **themes**.
+
+:::tip Figma tip
+
+In Figma, the mode change is done via the "Apply variable mode" icon button
+within the "Appearance" section in the right-hand panel:
+
+![](figma-tip-variable-mode.webp)
+
+:::
+
+### Platforms
+
+Quartz offers distinct desktop and mobile versions of its components for
+improved accessibility and usability. The differences include: spacing, gaps,
+padding, font sizes, trigger sizes, etc.
+
+<TwoCols>
+  
+<Example chipText='Smartphone • 320–767px' chipIcon='mobile-phone' contentClassName="qds-platform-mobile" theme="light">
+
+![](https://placehold.co/322x200/webp?text=Smartphone%0Acode%20example)
+
+</Example>
+
+<Example chipText='Desktop • > 1280px' chipIcon='laptop-front' theme="light">
+
+![](https://placehold.co/322x200/webp?text=Desktop%0Acode%20example)
+
+</Example>
+
+</TwoCols>
+
+### Themes
+
+Quartz components are available in both Light and Dark mode for all their
+variants.
+
+<TwoCols>
+
+<Example chipText='Light'  chipIcon='sun' theme="light">
+
+![](https://placehold.co/322x200/webp?text=Light%20theme%0Acode%20example)
+
+</Example>
+
+<Example chipText='Dark'  chipIcon='moon' theme="dark">
+
+![](https://placehold.co/322x200/black/gray/webp?text=Dark%20theme%0Acode%20example)
+
+</Example>
+
+</TwoCols>
+
+[importance]: /learn/design-essentials/importance/
+[size-principle]: /learn/design-essentials/controls#size/
+[Usage > Icons]: /build/usage/icons/#icon-properties-in-components/

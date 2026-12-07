@@ -1,0 +1,100 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Writing settings
+intent: Use
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+
+# Content overview
+summary:
+  Implementation guide for the Text Area component, covering importing, API
+  reference for properties, events, and methods, as well as custom width
+  configuration and form association.
+answersTo:
+  - How do I import the Text Area component?
+  - What properties are available for Text Area components?
+  - What events does the Text Area component emit?
+  - What methods are available for the Text Area component?
+  - How do I set a custom width for Text Areas?
+  - How do I associate Text Areas with forms?
+  - What are implementation tips for Text Areas?
+topics:
+  - Text Area importing
+  - Properties API
+  - Events API
+  - Methods API
+  - Custom width configuration
+  - Form association
+  - Implementation best practices
+---
+
+import CherryPickComponent from '@site/src/CherryPickComponent'
+import stencilDocs from '@quartzds/core/docs.json'
+import StencilApiTable from '@site/src/StencilApiTable'
+
+## Importing
+
+<CherryPickComponent component="QdsTextArea"></CherryPickComponent>
+
+## API
+
+### Properties
+
+<StencilApiTable
+  componentTag="qds-textarea"
+  category="props"
+  data={stencilDocs}
+/>
+
+### Events
+
+<StencilApiTable
+  componentTag="qds-textarea"
+  category="events"
+  data={stencilDocs}
+/>
+
+### Methods
+
+<StencilApiTable
+  componentTag="qds-textarea"
+  category="methods"
+  data={stencilDocs}
+/>
+
+## Implementation tips
+
+:::tip
+
+This component works with standard HTML `<form>` elements. To enable form
+association, provide the ID of the target `<form>` element using the form
+property. For more details on the `<form>` element, refer to the
+[MDN documentation](https://developer.mozilla.org/docs/Web/HTML/Element/form)
+
+:::
+
+### Custom width
+
+By default, text areas size themselves to fit their content. Use the `width` CSS
+property as you usually do to set a custom width.
+
+For example, you can use the `w-full` or `flex-1` utility classes from our
+[Tailwind preset](/build/installation/web-platform-setup#install-tailwind):
+
+```jsx live
+<div class="qds-controls flex-row w-full">
+  <label class="qds-controls qds-related flex-row w-full">
+    <qds-label inline text="Title:"></qds-label>
+    <qds-input class="flex-1"></qds-input>
+  </label>
+  <label class="qds-controls qds-related flex-row w-full">
+    <qds-label inline text="Description:"></qds-label>
+    <qds-textarea class="flex-1"></qds-textarea>
+  </label>
+</div>
+```

@@ -1,0 +1,75 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: What's new
+
+# Writing settings
+intent: Grow
+voice: Inspiring
+tone: Casual
+density: Concise
+audience: Mixed audience
+
+# Content overview
+summary:
+  Follow the latest Websites prism releases and roadmap updates, with context
+  about the team's ownership and links to related Core and Applications updates.
+answersTo:
+  - What is new in the Websites prism?
+  - Who maintains the Websites prism?
+  - Where can I find the latest Websites releases?
+  - Is there a roadmap for the Websites prism?
+  - What kinds of websites influence the Websites prism?
+  - Where can I find related Core and Applications updates?
+  - When will more Websites roadmap details be published?
+topics:
+  - Websites prism
+  - Release notes
+  - Roadmap
+  - Prism ownership
+  - Latest versions
+  - se.com
+  - mySchneider
+---
+
+import packageJson from '@quartzds/websites/package.json'
+import IconHeader from '@site/src/IconHeader'
+import LatestVersions from '@site/src/LatestVersions'
+
+import releaseNotes from '!!raw-loader!@quartzds/websites/CHANGELOG.md'
+
+<IconHeader icon="light-bulb-on">
+
+# What's new
+
+Since August 2023, the DCR team has owned and maintained the Websites prism.
+
+Our focus is on translating specific website needs, guided by insights from key
+consumer-facing websites, _se.com_ and _myschneider_.
+
+</IconHeader>
+
+## Latest releases
+
+This section lists updates from the _Websites_ prism. Check the [Core][] and
+[Applications][] pages for their respective updates.
+
+<LatestVersions packageJson={packageJson} releaseNotes={releaseNotes} />
+
+## Roadmap
+
+This roadmap gives an overview of what is coming in the _Websites_ prism. Check
+the [Core][] and [Applications][] pages for their respective announcements.
+
+:::soon
+
+Roadmap details for the _Websites_ prism will be published here when they are
+available.
+
+:::
+
+[Core]: /discover/whats-new/
+[Applications]: /applications/

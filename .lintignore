@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: © 2024 Schneider Electric
+#
+# SPDX-License-Identifier: Apache-2.0
+
+dist/
+lib/
+
+/.turbo
+node_modules/
+docs/
+coverage/
+playwright-report/
+test-results/
+
+*.mdx

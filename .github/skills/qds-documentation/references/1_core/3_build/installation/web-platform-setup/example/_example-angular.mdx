@@ -1,0 +1,197 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: Angular example
+
+# Writing settings
+intent: Use
+voice: Useful
+tone: Neutral
+density: Concise
+audience: Beginner
+
+# Content overview
+summary:
+  Complete Angular + Tailwind v4 example showing how to configure Quartz with
+  icon libraries, theme detection, and platform detection using Angular's
+  provideAppInitializer.
+answersTo:
+  - How do I set up Quartz with Angular?
+  - How do I configure icon libraries in Angular?
+  - How do I auto-detect theme in Angular?
+  - How do I auto-detect platform in Angular?
+  - What is the angular.json configuration for Quartz?
+  - How do I import Quartz styles in Angular?
+  - How do I use Quartz components in Angular templates?
+topics:
+  - Angular setup
+  - Icon library registration
+  - Theme auto-detection
+  - Platform auto-detection
+  - Angular configuration
+  - CSS imports
+  - Component usage
+---
+
+Here's a consolidated Angular + Tailwind v4 example:
+
+```json title="angular.json"
+{
+  "projects": {
+    "my-project": {
+      "architect": {
+        "build": {
+          "options": {
+            // ...
+            "browser": "src/main.ts",
+            "index": "src/index.html",
+            "styles": ["src/styles.css"],
+            "assets": [
+              {
+                "glob": "*.svg",
+                "input": "node_modules/@quartzds/se-icons-core/dist/stroke",
+                "output": "assets/qds/icons/core"
+              },
+              {
+                "glob": "*.svg",
+                "input": "node_modules/@quartzds/se-icons-general/dist/stroke",
+                "output": "assets/qds/icons/default"
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+```css title="styles.css"
+@theme default {
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+  --breakpoint-2xl: 96rem;
+}
+
+@layer theme {
+  @import '@quartzds/se-tokens/websites/platform/desktop.css';
+  @import '@quartzds/se-tokens/websites/platform/mobile.css';
+  @import '@quartzds/se-tokens/websites/platform/tablet.css';
+  @import '@quartzds/se-tokens/websites/theme/dark.css';
+  @import '@quartzds/se-tokens/websites/theme/light.css';
+}
+
+@layer base {
+  @import 'tailwindcss/preflight.css';
+  @import '@quartzds/core-angular/styles/core.css';
+  @import '@quartzds/se-fonts/index.css';
+}
+
+@layer utilities {
+  @import 'tailwindcss/utilities.css';
+}
+```
+
+```ts title="main.ts"
+import { provideAppInitializer } from '@angular/core'
+import { bootstrapApplication } from '@angular/platform-browser'
+import {
+  registerIconLibrary,
+  setPlatform,
+  setTheme,
+} from '@quartzds/core-angular'
+
+import { App } from './app'
+
+/**
+ * Helper watching a media query: fires the callback on change and immediately with the current value.
+ */
+function watchMediaQuery(query: string, callback: (matches: boolean) => void) {
+  const mql = window.matchMedia(query)
+  mql.addEventListener('change', (event) => callback(event.matches))
+  callback(mql.matches)
+}
+
+bootstrapApplication(App, {
+  providers: [
+    provideAppInitializer(() => {
+      // Register icon libraries
+      registerIconLibrary('core', {
+        resolver: (name) => `/assets/qds/icons/core/${name}.svg`,
+      })
+      registerIconLibrary('default', {
+        resolver: (name) => `/assets/qds/icons/default/${name}.svg`,
+      })
+
+      // Auto-detect and monitor theme preference
+      watchMediaQuery('(prefers-color-scheme: dark)', (isDark) => {
+        setTheme(isDark ? 'dark' : 'light')
+      })
+
+      // Auto-detect and monitor platform based on viewport width
+      watchMediaQuery('screen and (min-width: 1025px)', (isDesktop) => {
+        if (isDesktop) setPlatform('desktop')
+      })
+      watchMediaQuery(
+        'screen and (min-width: 601px) and (max-width: 1024px)',
+        (isTablet) => {
+          if (isTablet) setPlatform('tablet')
+        },
+      )
+      watchMediaQuery('screen and (max-width: 600px)', (isMobile) => {
+        if (isMobile) setPlatform('mobile')
+      })
+    }),
+  ],
+})
+```
+
+```html title="index.html"
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>My App</title>
+  </head>
+  <body class="qds-main">
+    <app-root></app-root>
+  </body>
+</html>
+```
+
+```ts title="app.ts"
+import { Component } from '@angular/core'
+import { QdsButton, QdsTitle } from '@quartzds/core-angular'
+
+@Component({
+  selector: 'app-root',
+  template: `
+    <div class="qds-main-section">
+      <qds-title icon-name="rocket">
+        Get started with <strong>Quartz Open</strong>!
+      </qds-title>
+      <div class="qds-main-subsection qds-related">
+        <qds-title level="subsection" icon-name="clock">
+          5-minute tour
+        </qds-title>
+        <p>
+          Discover the components, styles, and foundations behind Quartz Open in
+          this 5-minute tour.
+        </p>
+        <qds-button
+          importance="emphasized"
+          text="Take the tour"
+          icon-name="rocket"
+        ></qds-button>
+      </div>
+    </div>
+  `,
+  imports: [QdsButton, QdsTitle],
+})
+export class App {}
+```

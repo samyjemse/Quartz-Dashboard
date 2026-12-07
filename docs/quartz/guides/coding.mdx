@@ -1,0 +1,235 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Writing settings
+intent: Discover
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+
+# Content overview
+summary:
+  The Icon Button component is a clickable icon used to perform actions without
+  text labels. This overview covers its anatomy, usage guidelines, design and
+  writing best practices, and common mistakes to avoid.
+answersTo:
+  - What is the purpose of the Icon Button component?
+  - When should I use an Icon Button instead of a standard Button or Logo Link?
+  - What are the key elements of the Icon Button component anatomy?
+  - What are the design guidelines for using Icon Buttons effectively?
+  - How should I write tooltips for Icon Buttons to ensure clarity?
+  - What are common mistakes to avoid when using Icon Buttons?
+  - How do I ensure Icon Buttons are accessible and user-friendly?
+topics:
+  - Icon Button component purpose and usage
+  - Icon Button vs. Button vs. Logo Link
+  - Anatomy of the Icon Button component
+  - Design guidelines for consistency and hierarchy
+  - Writing guidelines for tooltips
+  - Common mistakes and best practices
+  - Accessibility and user experience
+---
+
+import { TwoCols } from '@site/src/Columns'
+import { Careful, Do, Dont, Example } from '@site/src/DoDont'
+import StorybookComponentPreview from '@site/src/StorybookComponentPreview'
+
+> The icon button is an interactive element activated by a user with a mouse,
+> keyboard, finger, voice command, or other assistive technology. Once
+> activated, it then performs a programmable action, such as submitting a form
+> or opening a dialog.
+
+<StorybookComponentPreview
+  component="iconbutton"
+  story="icon-button"
+></StorybookComponentPreview>
+
+## General usage
+
+### When to use
+
+- To trigger an action with a recognizable visual symbol (e.g. "Close,"
+  "Search," "Edit")
+- When space is limited and a text label would clutter the interface
+- For secondary or tertiary actions where the meaning is clear from context
+
+### Common mistakes
+
+<TwoCols>
+
+<div>
+
+#### Icon button vs. button
+
+Use icon buttons for simple, recognizable actions where a text label isn't
+necessary. Use standard buttons for actions that need clear labeling.
+
+</div>
+
+<div>
+
+#### Icon button vs. logo link
+
+The icon button maintains a square ratio of 1:1, while the logo link adapts to
+the vector it carries. Use the logo link to incorporate non-square vectors
+(mainly third-party icons).
+
+</div>
+
+</TwoCols>
+
+## Anatomy
+
+Each Quartz component is built on the atomic design approach. Elements
+highlighted refer to nested components that come from Quartz Open.
+
+<figure className="qds-main-subsection qds-theme-light">
+
+![](anatomy.webp)
+
+<figcaption>Anatomy of the `qds-icon-button` component</figcaption>
+</figure>
+
+1. Icon
+2. Focus ring
+3. qds-badge-counter (optional)
+4. qds-badge-indicator (optional)
+5. qds-loader
+
+## Guidelines
+
+:::info Images may not match actual Quartz components
+
+The guidelines demonstrate recommended and discouraged practices concerning the
+use of a component. They shouldn’t be viewed as templates.
+
+:::
+
+### Design guidelines
+
+#### Maintain visual hierarchy
+
+Make sure to visually distinguish between the different levels of actions on a
+page. Highlight important actions in a way that makes them stand out.
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-hierarchy-and-emphasis.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-hierarchy-and-emphasis.webp)
+
+</Do>
+
+</TwoCols>
+
+#### Maintain consistent sizing
+
+Keep your icon buttons the same size. This ensures visual harmony and provides a
+consistent reading experience.
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-size-consistency.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-size-consistency.webp)
+
+</Do>
+
+</TwoCols>
+
+#### Group similar items together
+
+As icon buttons are actions without labels, grouping them will add to user
+understanding. Use proximity relationships, such as related/unrelated, to create
+a meaningful series of actions. Dividers might help with visual cues.
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-gaps-and-groups.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-gaps-and-groups.webp)
+
+</Do>
+
+</TwoCols>
+
+<TwoCols>
+
+<div>
+
+#### Add tooltips
+
+As the icon-button component has no text, it's necessary to display the
+aria-label with its action name in a tooltip. Don't assume that a visual icon
+will be universally understood by everyone; make sure to always add a textual
+explanation as well.
+
+:::info
+
+The tooltip has set default behavior. It should be placed according to the
+qds-icon-button's position.
+
+:::
+
+</div>
+
+<Example theme="light">
+
+![](neutral-tooltip-to-provide-context.webp)
+
+</Example>
+
+</TwoCols>
+
+<TwoCols>
+
+<div>
+
+#### Use appropriate icons
+
+Clear, familiar iconography is important to help represent the purpose and
+result of the action. Avoid abstract, gimmicky icons to minimize the risk of
+confusion.
+
+</div>
+
+<Example theme="light">
+
+![](neutral-use-the-right-icons.webp)
+
+</Example>
+
+</TwoCols>
+
+### Writing guidelines
+
+Make sure to review the general guidelines for **Writing for User Interface**.
+
+The icon button doesn’t come with text. However, you need to always add a
+tooltip to your icons, since users may not always recognize what the graphic is
+supposed to represent. The icon button tooltip is unique: instead of explanatory
+text, it should only contain a text label for the navigation element.
+
+For more information on how to write effective labels for icon buttons, review
+the writing guidelines for the qds-button component.

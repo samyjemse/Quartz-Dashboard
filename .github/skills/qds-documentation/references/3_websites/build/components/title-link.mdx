@@ -1,0 +1,115 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: Title Link
+
+# Writing settings
+intent: Use
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+
+# Content overview
+summary:
+  Learn how to use the Title link component as a low-visual-weight navigational
+  link and how to handle wrapping issues between text and icons.
+answersTo:
+  - What is the Title link component?
+  - When should I use a Title link?
+  - Why should Title link only be used inside navigational components?
+  - How do I fix spacing issues between wrapped text and the external-link icon?
+  - How do I import the Title link component?
+  - Which properties does qds-web-title-link support?
+  - What makes Title link visually quieter than other links?
+topics:
+  - Title link
+  - Ghost links
+  - Navigational components
+  - Link wrapping
+  - External link icons
+  - Importing components
+  - Quiet navigation patterns
+---
+
+import stencilDocs from '@quartzds/websites/docs.json'
+import CherryPickComponent from '@site/src/CherryPickComponent'
+import StencilApiTable from '@site/src/StencilApiTable'
+import StorybookComponentPreview from '@site/src/StorybookComponentPreview'
+import ApplyWebsitesStyles from '@site/src/ApplyWebsitesStyles'
+
+<ApplyWebsitesStyles />
+
+> The **Title link** is a ghost link used only within navigational components to
+> reduce visual clutter.
+
+## Overview
+
+<StorybookComponentPreview
+  component="title-link"
+  story="title-link"
+  prism="websites"
+></StorybookComponentPreview>
+
+## Definition
+
+A ghost link is a hyperlink styled to remain visually quiet until the user
+interacts with it, reducing visual clutter while still providing access to
+additional content or actions.
+
+:::note
+
+Do not use it separately. It is only part of navigational components.
+
+:::
+
+### General guidance
+
+#### Spacing Issue Between Text and Icon
+
+There can be excessive space between the text and the external-link icon when
+the `qds-web-title-link` component wraps long text onto multiple lines. This
+happens when the first word of the second line is too long to fit on the first
+line.
+
+```jsx live
+<qds-web-title-link
+  href="https://www.example.com"
+  icon-name="external-link"
+  icon-library="core"
+  text="Lorem ipsum dolor sit amet. Et harum ratione cum libero aliquid est earum iure vel ipsum asperiores eum doloremque"
+></qds-web-title-link>
+```
+
+- To solve this, add a fixed width to the host.
+
+```jsx live
+<qds-web-title-link
+  style={{ width: '500px' }}
+  href="https://www.example.com"
+  icon-name="external-link"
+  icon-library="core"
+  text="Lorem ipsum dolor sit amet. Et harum ratione cum libero aliquid est earum iure vel ipsum asperiores eum doloremque"
+></qds-web-title-link>
+```
+
+### Importing
+
+<CherryPickComponent
+  component="QdsWebTitleLink"
+  coreLibrary="@quartzds/websites"
+  isWebsites={true}
+/>
+
+## Component reference
+
+### Properties
+
+<StencilApiTable
+  componentTag="qds-web-title-link"
+  category="props"
+  data={stencilDocs}
+/>

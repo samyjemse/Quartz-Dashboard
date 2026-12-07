@@ -1,0 +1,515 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: Filtering panel
+
+# Writing settings
+intent: Use
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+
+# Content overview
+summary:
+  Learn how to use filtering panels to narrow large data sets, choose between
+  vertical and horizontal variants, and apply consistent interaction and
+  accessibility rules.
+answersTo:
+  - What is a filtering panel used for?
+  - When should I use a filtering panel?
+  - When should I avoid using a filtering panel?
+  - What is the difference between vertical and horizontal filtering panels?
+  - How many filter options should be visible at once?
+  - What guidance applies to filter labels, grouping, and real-time updates?
+  - What accessibility considerations apply to filtering panels?
+topics:
+  - Filtering panel
+  - Large data sets
+  - Vertical filters
+  - Horizontal filters
+  - Filter usability
+  - Accessibility
+  - Search and refinement
+---
+
+import ApplyWebsitesStyles from '@site/src/ApplyWebsitesStyles'
+
+<ApplyWebsitesStyles />
+
+## Overview
+
+The filtering panel allows users to add or remove items from a displayed list by
+turning predefined attributes on or off.
+
+## Common usage
+
+### When to use
+
+1. Use it to narrow visible items when working with large amounts of products,
+   documents, or other content.
+2. Use with large data sets
+3. Use with complex data structures to filter data visualisations, reports, or
+   content
+
+### When not to use
+
+- Do not use it with small data sets when filtering can be omitted.
+
+### Use cases
+
+Vertical panel:
+
+- filtering search results
+- filtering products, software, firmware and document list
+- filtering data tables
+
+Horizontal panel:
+
+- filtering data tables
+
+## General guidance
+
+### Main rules
+
+- Use clear, visible labels to help users understand which options are in the
+  filter
+- Group related filters together
+- Do not show more than 7 options at a time. For more options, use a View more
+  button
+- Make sure the filter panel behaves the same way on all devices
+- If users often add multiple filters quickly, consider adding an Apply button.
+  This prevents the page from loading every time a user selects a new option.
+- Allow users to see the effects of their filters in real time to avoid
+  confusion.
+- Allow users to easily add, remove, and combine filters.
+- Allow users to narrow down the options list by search
+- For vertical filters, maintain accordion state and keep sections open even if
+  the user sets a new filter or refreshes the page
+- For vertical filters, if filters are no longer available, disable them and
+  explain why instead of hiding them automatically (with a hint)
+
+### Accessibility guidance
+
+- Allow the user to navigate with a keyboard
+- Follow the accessibility guidance for radio buttons, checkboxes, inputs,
+  accordions and buttons
+
+## Variants
+
+The filtering panel is designed for 2 variants:
+
+### Vertical filtering
+
+Vertical filtering
+
+Vertical filtering uses accordions that expand to show filtering options. The
+accordions contain additional components that determine the filter selection
+method, such as radio buttons, checkboxes, or inputs.
+
+The layout choice depends on the filtering hierarchical level. All layout should
+have a visual logic. There are two layouts:
+
+_Panel_ is a layout type where filter accordions are placed inside a vertical
+frame. This type is more prominent and can be used when filters need to stand
+out or when filter groups are related.
+
+_Filter groups_ is a layout type where filter accordions are stacked vertically
+inside filter groups, and each group is visually separated from the others.
+
+```jsx live
+<div class="qds-controls qds-related" style={{ width: '314px' }}>
+  <div class="qds-controls flex-row justify-between" style={{ width: '100%' }}>
+    <qds-title layer="panel" level="subsection">
+      Filter by:
+    </qds-title>
+    <qds-button
+      text="Reset all"
+      importance="subdued"
+      icon-name="arrow-circular-clockwise"
+    ></qds-button>
+  </div>
+
+  <div
+    class="qds-controls"
+    style={{ gap: 'var(--qds-panel-gap-children-unrelated)' }}
+  >
+    <qds-web-accordion layer="panel" level="subsection">
+      <qds-web-accordion-item text="Product type">
+        <div
+          class="qds-controls"
+          style={{ gap: 'var(--qds-panel-gap-children-unrelated)' }}
+        >
+          <div style={{ width: '100%' }}>
+            <qds-input type="search" style={{ width: '100%' }}></qds-input>
+          </div>
+          <div
+            class="qds-controls"
+            role="radiogroup"
+            aria-label="Product type"
+            style={{ gap: 'var(--qds-panel-gap-children-related)' }}
+          >
+            <qds-radio
+              name="example-group1"
+              text="8-12mm and 16mm Pushbuttons, Switches, Pilots Lights"
+              size="standard"
+              value="example-value-1"
+            ></qds-radio>
+            <qds-radio
+              name="example-group1"
+              text="22 mm Pushbuttons, Switches, Pilots Lights"
+              size="standard"
+              value="example-value-1"
+            ></qds-radio>
+            <qds-radio
+              name="example-group1"
+              text="20 mm Pushbuttons, Switches, Pilots Lights"
+              size="standard"
+              value="example-value-1"
+            ></qds-radio>
+          </div>
+        </div>
+      </qds-web-accordion-item>
+
+      <qds-web-accordion-item text="Category">
+        <div
+          class="qds-controls"
+          style={{ gap: 'var(--qds-panel-gap-children-unrelated)' }}
+        >
+          <div style={{ width: '100%' }}>
+            <qds-input type="search" style={{ width: '100%' }}></qds-input>
+          </div>
+          <div
+            class="qds-controls"
+            role="group"
+            aria-label="Category"
+            style={{ gap: 'var(--qds-panel-gap-children-related)' }}
+          >
+            <qds-checkbox
+              name="example-group2"
+              text="Pushbuttons"
+              size="standard"
+              value="example-value-1"
+            ></qds-checkbox>
+            <qds-checkbox
+              name="example-group2"
+              text="Selector switches"
+              size="standard"
+              value="example-value-1"
+            ></qds-checkbox>
+            <qds-checkbox
+              name="example-group2"
+              text="Pilot lights"
+              size="standard"
+              value="example-value-1"
+            ></qds-checkbox>
+            <qds-checkbox
+              name="example-group2"
+              text="Specific"
+              size="standard"
+              value="example-value-1"
+            ></qds-checkbox>
+            <qds-checkbox
+              name="example-group2"
+              text="Legends"
+              size="standard"
+              value="example-value-1"
+            ></qds-checkbox>
+            <qds-checkbox
+              name="example-group2"
+              text="Boots"
+              size="standard"
+              value="example-value-1"
+            ></qds-checkbox>
+            <qds-checkbox
+              name="example-group2"
+              text="Emergency switching off"
+              size="standard"
+              value="example-value-1"
+            ></qds-checkbox>
+          </div>
+          <div
+            class="qds-controls justify-between flex-row"
+            style={{ width: '100%' }}
+          >
+            <qds-button
+              text="View more"
+              importance="subdued"
+              icon-name="dropdown"
+              library-name="core"
+            ></qds-button>
+            <qds-button text="Select all" importance="subdued"></qds-button>
+          </div>
+        </div>
+      </qds-web-accordion-item>
+
+      <qds-web-accordion-item is-open="true" text="Created date">
+        <div
+          class="qds-controls"
+          role="group"
+          aria-label="Created date"
+          style={{ gap: 'var(--qds-panel-gap-children-unrelated)' }}
+        >
+          <div class="qds-controls qds-related" style={{ width: '100%' }}>
+            <qds-label text="Start date"></qds-label>
+            <qds-input type="date" style={{ width: '100%' }}></qds-input>
+          </div>
+          <div class="qds-controls qds-related" style={{ width: '100%' }}>
+            <qds-label text="End date"></qds-label>
+            <qds-input type="date" style={{ width: '100%' }}></qds-input>
+          </div>
+          <div>
+            <qds-button text="Apply"></qds-button>
+          </div>
+        </div>
+      </qds-web-accordion-item>
+    </qds-web-accordion>
+    <div class="qds-controls" style={{ width: '100%' }}>
+      <qds-button
+        text="View more filters"
+        style={{ width: '100%' }}
+      ></qds-button>
+    </div>
+  </div>
+</div>
+```
+
+### Horizontal filtering
+
+Horizontal filtering uses dropdowns or inputs that open to show filtering
+options. The dropdown contains additional components that determine the filter
+selection method, such as radio buttons, checkboxes, or nested dropdowns.
+
+_Panel_ can be expanded if filters do not fit into one row.
+
+The layout choice depends on the filtering hierarchical level. All layouts
+should have a visual logic.
+
+```jsx live
+<div
+  class="flex justify-between"
+  style={{ background: 'var(--qds-theme-main-background)' }}
+>
+  <div style={{ maxWidth: '270px' }}>
+    <qds-web-accordion
+      layer="panel"
+      level="subsection"
+      style={{ padding: 'var(--qds-panel-padding)' }}
+    >
+      <qds-web-accordion-item text="Product type" divider="false">
+        <div
+          class="qds-controls"
+          style={{ gap: 'var(--qds-panel-gap-children-unrelated)' }}
+        >
+          <div style={{ width: '100%' }}>
+            <qds-input type="search" style={{ width: '100%' }}></qds-input>
+          </div>
+          <div
+            class="qds-controls"
+            role="radiogroup"
+            aria-label="Product type"
+            style={{ gap: 'var(--qds-panel-gap-children-related)' }}
+          >
+            <qds-radio
+              name="example-group5"
+              text="8-12mm and 16mm Pushbuttons, Switches, Pilots Lights"
+              size="standard"
+              value="example-value-1"
+            ></qds-radio>
+            <qds-radio
+              name="example-group5"
+              text="22 mm Pushbuttons, Switches, Pilots Lights"
+              size="standard"
+              value="example-value-1"
+            ></qds-radio>
+            <qds-radio
+              name="example-group5"
+              text="20 mm Pushbuttons, Switches, Pilots Lights"
+              size="standard"
+              value="example-value-1"
+            ></qds-radio>
+            <qds-radio
+              name="example-group5"
+              text="Control Stations, Pendant Stations, and Enclosures"
+              size="standard"
+              value="example-value-1"
+            ></qds-radio>
+            <qds-radio
+              name="example-group5"
+              text="Foot Switches, Access Control, and Safety Components"
+              size="standard"
+              value="example-value-1"
+            ></qds-radio>
+            <qds-radio
+              name="example-group5"
+              text="Industrial Wireless Remote Control"
+              size="standard"
+              value="example-value-1"
+            ></qds-radio>
+            <qds-radio
+              name="example-group5"
+              text="Joystick Controllers and Rotary Cam Switches"
+              size="standard"
+              value="example-value-1"
+            ></qds-radio>
+          </div>
+          <div class="qds-controls">
+            <qds-button
+              text="View more"
+              importance="subdued"
+              icon-name="dropdown"
+              library-name="core"
+            ></qds-button>
+          </div>
+        </div>
+      </qds-web-accordion-item>
+    </qds-web-accordion>
+  </div>
+
+  <div style={{ maxWidth: '255px' }}>
+    <qds-web-accordion
+      layer="panel"
+      level="subsection"
+      style={{ padding: 'var(--qds-panel-padding)' }}
+    >
+      <qds-web-accordion-item text="Subcategory" divider="false">
+        <div
+          class="qds-controls"
+          style={{ gap: 'var(--qds-panel-gap-children-unrelated)' }}
+        >
+          <div style={{ width: '100%' }}>
+            <qds-input type="search" style={{ width: '100%' }}></qds-input>
+          </div>
+
+          <div
+            class="qds-controls"
+            role="group"
+            aria-label="Subcategory"
+            style={{ gap: 'var(--qds-panel-gap-children-related)' }}
+          >
+            <qds-checkbox
+              name="example-group6"
+              text="Pushbuttons"
+              size="standard"
+              value="example-value-1"
+            ></qds-checkbox>
+            <qds-checkbox
+              name="example-group6"
+              text="Selector switches"
+              size="standard"
+              value="example-value-1"
+            ></qds-checkbox>
+            <qds-checkbox
+              name="example-group6"
+              text="Pilot lights"
+              size="standard"
+              value="example-value-1"
+            ></qds-checkbox>
+            <qds-checkbox
+              name="example-group6"
+              text="Specific"
+              size="standard"
+              value="example-value-1"
+            ></qds-checkbox>
+            <qds-checkbox
+              name="example-group6"
+              text="Legends"
+              size="standard"
+              value="example-value-1"
+            ></qds-checkbox>
+            <qds-checkbox
+              name="example-group6"
+              text="Boots"
+              size="standard"
+              value="example-value-1"
+            ></qds-checkbox>
+            <qds-checkbox
+              name="example-group6"
+              text="Emergency switching off"
+              size="standard"
+              value="example-value-1"
+            ></qds-checkbox>
+          </div>
+
+          <div
+            class="qds-controls justify-between flex-row"
+            style={{ width: '100%' }}
+          >
+            <qds-button
+              text="View more"
+              importance="subdued"
+              icon-name="dropdown"
+              library-name="core"
+            ></qds-button>
+            <qds-button text="Select all" importance="subdued"></qds-button>
+          </div>
+        </div>
+      </qds-web-accordion-item>
+    </qds-web-accordion>
+  </div>
+
+  <div style={{ maxWidth: '255px' }}>
+    <qds-web-accordion
+      layer="panel"
+      level="subsection"
+      style={{ padding: 'var(--qds-panel-padding)' }}
+    >
+      <qds-web-accordion-item text="Range" divider="false">
+        <div
+          class="qds-controls"
+          role="group"
+          aria-label="Created date"
+          style={{ gap: 'var(--qds-panel-gap-children-unrelated)' }}
+        >
+          <div class="qds-controls qds-related" style={{ width: '100%' }}>
+            <qds-label text="Start date"></qds-label>
+            <qds-input type="date" style={{ width: '100%' }}></qds-input>
+          </div>
+          <div class="qds-controls qds-related" style={{ width: '100%' }}>
+            <qds-label text="End date"></qds-label>
+            <qds-input type="date" style={{ width: '100%' }}></qds-input>
+          </div>
+          <div>
+            <qds-button text="Apply"></qds-button>
+          </div>
+        </div>
+      </qds-web-accordion-item>
+    </qds-web-accordion>
+  </div>
+</div>
+```
+
+## Anatomy
+
+![Vertical Filtering panel](vertical-filtering-panel-anatomy.svg)
+
+![Vertical Filtering groups](groups-filtering-panel-anatomy.svg)
+
+## Selection methods
+
+Filtering panel can include the following selection methods
+
+1. single select
+2. multi select
+3. search
+4. date input
+
+## Responsive
+
+Accordion component is designed for 2 platforms:
+
+- desktop – 1280 px and higher
+- mobile (includes tablet) – 360 px to 767 px
+
+On Tablet filtering panel is triggered by button and appears as a onscreen
+filtering panel.
+
+On Mobile filtering panel is triggered by button and appears as full screen
+onscreen filtering. "Show results(x)" button appear. Filters can be applied only
+by clicking on "Show results" button
+
+Selected options appear below the filter title and should be visible when panel
+is collapsed.

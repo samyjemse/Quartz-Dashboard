@@ -1,0 +1,125 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Writing settings
+intent: Use
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+
+# Content overview
+summary:
+  This template provides guidelines for implementing Quartz components,
+  including importing, API references (properties, events, methods),
+  customization tips, and integration with third-party libraries.
+answersTo:
+  - How do I import and use a Quartz component in my project?
+  - What properties are available for customizing this component?
+  - What events does this component emit, and how can I handle them?
+  - What methods can I call on this component?
+  - How do I set a custom width for this component?
+  - How does this component interact with other Quartz components?
+  - How can I integrate this component with third-party libraries?
+topics:
+  - Component importing and setup
+  - Properties API reference
+  - Events API reference
+  - Methods API reference
+  - Custom width and styling
+  - Component interactions and dependencies
+  - Third-party library integrations
+---
+
+import CherryPickComponent from '@site/src/CherryPickComponent'
+import stencilDocs from '@quartzds/core/docs.json'
+import StencilApiTable from '@site/src/StencilApiTable'
+
+## Importing
+
+<CherryPickComponent
+  importScriptName="qds-component$"
+  bundlerFunctionName="defineCustomElementQdsComponent$"
+  frameworksComponentName="QdsComponent$"
+></CherryPickComponent>
+
+## API
+
+### Properties
+
+<StencilApiTable
+  componentTag="qds-component$"
+  category="props"
+  data={stencilDocs}
+/>
+
+### Events
+
+<StencilApiTable
+  componentTag="qds-component$"
+  category="events"
+  data={stencilDocs}
+/>
+
+### Methods
+
+<StencilApiTable
+  componentTag="qds-component$"
+  category="methods"
+  data={stencilDocs}
+/>
+
+## Implementation tips
+
+:::tip
+
+List any tip that will help developers consuming the component. Make sure these
+tips are **irrelevant to designers**, otherwise put them in the _Advanced
+topics_ section.
+
+:::
+
+:::todo
+
+Collect other recurring topics from existing component pages.
+
+:::
+
+### Truncation
+
+:::todo
+
+Create a template for truncation instructions. There should probably be a page
+in "System foundations" that describes the transversal truncation principles.
+
+:::
+
+### Custom width
+
+By default, component$s size themselves to fit their content. Use the `width`
+CSS property as you usually do to set a custom width.
+
+For example, you can use the `w-full` or `flex-1` utility classes from our
+[Tailwind preset](/build/installation/web-platform-setup#install-tailwind):
+
+```jsx live
+<div class="qds-controls qds-unrelated">
+  <qds-button text="Default fitting behavior"></qds-button>
+  <qds-button text="Full width" class="w-full"></qds-button>
+  <div class="qds-controls qds-related flex-row w-full">
+    <qds-button class="flex-1" text="Flex"></qds-button>
+    <qds-button class="flex-1" text="Layout"></qds-button>
+    <qds-button class="flex-1" text="Buttons"></qds-button>
+  </div>
+</div>
+```
+
+## Dependencies and interactions
+
+Explain interactions with other components, with code examples.
+
+## Integrations
+
+Explain how to integrate with 3rd-party libraries when applicable.

@@ -1,0 +1,532 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: Accessibility
+sidebar_position: 230
+toc_max_heading_level: 2
+
+# Writing settings
+intent: Learn
+voice: Authoritative
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+
+# Content overview
+summary:
+  Quartz is committed to accessibility through WCAG compliance, inclusive design
+  practices, and accessible components that accommodate users with diverse
+  abilities and disabilities.
+answersTo:
+  - What is accessibility in digital products?
+  - Why is accessibility important for businesses and users?
+  - How does Quartz support accessibility?
+  - What are the legal requirements for accessibility?
+  - How do you test for accessibility?
+  - What are the essential foundations for accessible design?
+  - What are the general considerations for accessible content?
+topics:
+  - WCAG compliance
+  - Inclusive design principles
+  - Accessibility testing
+  - Legal requirements and legislation
+  - Page structure and navigation
+  - Color contrast and readability
+  - Alt text and media accessibility
+---
+
+import IconHeader from '@site/src/IconHeader'
+import GuidingPrinciple from '@site/src/GuidingPrinciple'
+
+<IconHeader icon="person-inside-circle">
+
+# Accessibility
+
+At Schneider&nbsp;Electric, we are committed to inclusion.
+
+We create products that understand and enable people of all backgrounds and
+abilities. This includes designing accessible interfaces that accommodate people
+with disabilities.
+
+</IconHeader>
+
+## What is accessibility?
+
+Accessibility in web and software means making digital content easy to access,
+interact with, and use for a wide range of people with disabilities.
+
+This includes accommodations for visual, hearing, cognitive and learning,
+psychological, mobility and physical, spinal cord, head injury, and invisible
+disabilities.
+
+The international standard for accessible digital content is the [Web Content
+Accessibility Guidelines (WCAG)][wcag] published by the Web Accessibility
+Initiative of the World Wide Web Consortium (W3C). Digital product teams that
+comply with these guidelines can ensure their web content is more accessible to
+people with disabilities.
+
+The following recommendations are created and updated based on the latest WCAG
+version.
+
+## Why is accessibility important?
+
+### It increases the perceived quality of the product
+
+Building accessible digital products strengthens and protects business value:
+
+- Helps your brand to be positively perceived as ethical by customers
+- Allows your product to reach a wider audience
+- Improves your website SEO on search engines
+
+### It benefits all
+
+Anyone can experience temporary disability, for example because of a sports
+injury, forgotten glasses, harsh weather conditions, or bright sunlight.
+
+"…in countries with life expectancies over 70 years, individuals spend on
+average about 8 years, or 11.5% of their life span, living with disabilities."
+
+As Hector Minto, technology evangelist at Microsoft said: "Disability isn't a
+diagnosis, it's a mismatch between the person and their environment that can
+happen to any of us, at any time."
+
+Keeping accessibility in mind often leads to innovation and makes digital
+content easier for everyone to use.
+
+### It is legally required
+
+Accessibility is not optional and is legally required in many countries.
+
+Non-compliance with web accessibility laws and regulations may lead to fines,
+lost business, monetary settlements, cost remediation, and loss of goodwill or
+damage to reputation.
+
+## How Quartz supports accessibility
+
+Quartz components and code are designed to support the best practices in terms
+of accessibility. Here is a list of the topics that we have already
+incorporated:
+
+- Supports a clear page hierarchy with sections and subsections
+- Allows consistency of UI components
+- Hover and Focus states are consistent across components
+- Meets WCAG AA color-contrast ratios
+- Enables Tab navigation
+- Paragraph font size of 16 px
+- Labels on inputs
+- Code is compliant to standards and optimized for assistive software (ARIA),
+  and SEO
+- Enable easy addition of Alt text for visuals
+- Dark and light themes
+
+## Which actions should you take?
+
+Although some actions are carried out by designers or developers, accessibility
+is a shared team responsibility and should be improved collaboratively.
+
+## General strategy
+
+<GuidingPrinciple
+  title="Check your country's legislation"
+  subtitle="Government standards and legal requirements on accessibility"
+  icon="check-square"
+  highImpact
+>
+
+{/* <!-- lint disable --> */}
+
+#### Europe
+
+{/* <!-- lint enable --> */}
+
+- [European Accessibility Act][eu-accessibility-act]
+- [EN 301 549 for Web Content][en-301-549]
+
+{/* <!-- lint disable --> */}
+
+#### US
+
+{/* <!-- lint enable --> */}
+
+- [Checklist of Requirements for Federal Websites and Digital
+  Services][us-fed-checklist]
+- [Americans with Disabilities Act (ADA)][ada]
+- [Section 508][us-section-508]
+
+{/* <!-- lint disable --> */}
+
+#### UK
+
+{/* <!-- lint enable --> */}
+
+- [Requirements for public websites and apps][uk-reqs]
+
+{/* <!-- lint disable --> */}
+
+#### India
+
+{/* <!-- lint enable --> */}
+
+- [Digital Accessibility Laws][india-laws]
+
+</GuidingPrinciple>
+
+<GuidingPrinciple
+  title="Make sure you answer the needs of all users"
+  subtitle="Design and test with differences in mind"
+  icon="persons"
+  highImpact
+>
+
+{/* <!-- lint disable --> */}
+
+#### Empathize and be inclusive
+
+{/* <!-- lint enable --> */}
+
+Consider people first. Sites, software, and applications are designed with the
+needs of everyone in the audience in mind. Visit the [User-centric approach
+page][] for more information.
+
+{/* <!-- lint disable --> */}
+
+#### Run accessibility tests
+
+{/* <!-- lint enable --> */}
+
+Following accessibility requirements is not a substitute for user research and
+testing, because guidelines do not address every user need.
+
+Running accessibility QA with Accessibility Testing Tools like [WAVE][wave-tool]
+and [Quality Logic][quality-logic-tool] helps identify errors.
+
+Conducting **accessibility testing with users** can help identify issues early.
+For example, usability testing with screen reader users helps to catch 80% of
+accessibility issues during remediation.
+
+{/* <!-- lint disable --> */}
+
+#### Maintain the quality of the experience
+
+{/* <!-- lint enable --> */}
+
+Accessibility does not mean an inferior experience. Designing with accessibility
+in mind can require rethinking a feature or layout, but it leads to stronger
+outcomes.
+
+</GuidingPrinciple>
+
+<GuidingPrinciple
+  title="Ask an accessibility expert"
+  subtitle="Rely on the accessibility community"
+  icon="chat-bubbles"
+  quickWin highImpact
+>
+
+At Schneider Electric, we have an Accessibility community of experts. Visit the
+[Accessibility Inclusive SE Teams channel][a11y-teams-channel]
+
+On social media sites (Facebook, Twitter, Mastodon, Spoutible, Instagram,
+LinkedIn, and so on), search for the tags `#a11y` and `#accessibility`. Include
+both tags in your question to get answers.
+
+</GuidingPrinciple>
+
+## Essential foundations
+
+<GuidingPrinciple
+  title="Have a solid structure"
+  subtitle="Built to standards"
+  icon="window-cascade"
+  highImpact inQuartz
+>
+
+Placing the needs of all users at the center of the design process, rather than
+designing for a narrow segment of the population helps to create products that
+are more effective, efficient, and satisfying for all users, regardless of their
+individual abilities and needs.
+
+Make sure that the underlying framework is accessible (and test it with people
+with disabilities). If the framework isn't accessible, the project won't be
+accessible.
+
+- People should feel confident using the product because it is stable, robust,
+  and secure.
+- Identify the main elements on the page–header, navigation, main content,
+  footer, and so on, so that screen reader users and those who do not use the
+  mouse can navigate more quickly with the keyboard. For more information, see
+  [WCAG Bypass Blocks][wcag-bypass-blocks].
+- Maintain a clear heading hierarchy and sections. For more information, see
+  [WCAG Headings and Labels][wcag-headings].
+- Provide page titles that describe topic or purpose. Do not start titles with
+  the company name; instead, put it at the end. For more information, see [WCAG
+  Page Titled][wcag-page-titled].
+- Avoid redundancy and repetition of information on a page to prevent audio
+  clutter for screen reader users and confusion for those with cognitive issues.
+- Group content. Create natural groupings (such as sections and subsections) to
+  simplify complex content and avoid long scroll in a list of items.
+- Mark state of collapsible and expandable regions.
+
+</GuidingPrinciple>
+
+<GuidingPrinciple
+  title="Simplify the navigation"
+  subtitle="Support easy wayfinding"
+  icon="compass"
+  highImpact inQuartz
+>
+
+Ensure that people can navigate a site, feature, or page following
+self-explanatory signposts. Be concise, brief, and sensible, and follow
+navigation best practices:
+
+- Ensure that the main navigation occurs in the same order on each page. For
+  more information, see [WCAG Consistent Navigation][wcag-navig].
+- Avoid hidden navigation content (for example, click on isolated profile
+  picture to access profile menu).
+- Place secondary actions inside menus (or non-modal dialog boxes) and don't use
+  hover state to access navigation elements.
+- Add labels to all navigation icons and links to indicate when a new window or
+  tab will open.
+- Indicate when a new window or tab will open by adding an icon with alt text.
+- Provide multiple ways to navigate (keyboard, gesture, voice).
+- Highlight the current location by verifying there is a focus state.
+- Design a logical content order for keyboard navigation. Users who do not use a
+  mouse, including screen reader users, navigate with the TAB and arrow keys.
+- Before publishing a PDF, verify that the source document (Word, PowerPoint, or
+  something else) is accessible to minimize issues in the PDF.
+- Design accessible popup windows so users can get into the popup or non-modal
+  dialog box and are able to remove it.
+
+</GuidingPrinciple>
+
+<GuidingPrinciple
+  title="Use components consistently"
+  subtitle="Use the same meaning across similar components"
+  icon="puzzle-pieces"
+  quickWin inQuartz
+>
+
+To help people perceive and understand the different elements in the interface:
+
+- Use components consistently for the same functionality. For more information,
+  see [WCAG Consistent Identification][wcag-ids].
+- If icons or other non-text content have the same functionality, then their alt
+  text should be consistent as well.
+
+</GuidingPrinciple>
+
+<GuidingPrinciple
+  title="Make your app responsive"
+  subtitle="Provide the same experience in a mobile phone, tablet, or browser"
+  icon="connected-rectangles-arrow-left"
+  quickWin highImpact inQuartz
+>
+
+People can use the product across all modes of interaction while using a broad
+range of devices.
+
+- Leave enough inactive space around controls so that they don't overlap with
+  other touch targets.
+- Make sure the zoom function is activated. Disabling zoom on mobile makes it
+  inaccessible and unusable.
+- Use a fluid layout to allow multiple device orientations and usage. For more
+  information, see [WCAG Orientation][wcag-orientation].
+- Touch targets (clickable area) should be equal to or larger than 44 x 44 px
+  and do not overlap. [WCAG Target Size][wcag-target-size]
+- On devices with a large pixel density (for example, retina displays), set the
+  width to at least 88 px relative to the true screen dimensions.
+- Functionalities activated by alternative device motions ([WCAG Motion
+  Actuation][wcag-motion]) and complex gestures should also be available to
+  operate by a single pointer UI component ([WCAG Pointer
+  Gestures][wcag-pointer]).
+
+</GuidingPrinciple>
+
+## General considerations for creating accessible content
+
+<GuidingPrinciple
+  title="Use plain language"
+  subtitle="Write in clear and simple terms."
+  icon="megaphone"
+  highImpact
+>
+
+Clear writing allows people to read, understand, and use the information
+displayed.
+
+- Use plain language and avoid figures of speech, idioms, lengthy and complex
+  sentences, and complicated metaphors. For more information, see [WCAG Reading
+  Level][wcag-reading].
+- Make sure buttons, labels, and links have understandable and semantic
+  descriptions and use verbs rather than nouns. (Avoid vague link destinations,
+  such as "click here" or "more". Screen reader users can open a list of links,
+  and a list with "click here" for all links is useless because there's no
+  context.) For more information, see [WCAG Info and
+  Relationships][wcag-reading].
+- Whenever possible, use multiple indicators, visual and verbal, to make sure
+  the information is identified and understood.
+- Use a lang tag on all pages. Add a lang attribute on the html element in the
+  header area of each page code. [W3C Language of Page][wcag-language-of-page]
+
+</GuidingPrinciple>
+
+<GuidingPrinciple
+  title="Use inclusive color-combinations "
+  subtitle="Ensure contrast and differentiation"
+  icon="palette"
+  quickWin inQuartz
+>
+
+Be mindful of certain color combinations that are difficult to differentiate by
+people with certain vision deficiencies.
+
+- If using a background color, choose a single solid color rather than a
+  gradient, a texture or a pattern.
+- Ensure a strong contrast between adjacent colors. Refer to the Build section
+  for contrast ratio per component.
+- Use a color contrast checker if introducing a new color scheme
+  [contrastchecker.com][contrastchecker]
+- Don't specify important information by color alone and always use color in
+  addition with a symbol and/or text [WCAG Use of Colors][wcag-colors]
+- Avoid red and green shown together as it is not differentiated by some users
+  who live with vision deficiency like color blindness.
+- Ensure your color scheme settings can be over-ridden by the browser settings
+  (e.g some people can only read with black on white or yellow on black)
+
+</GuidingPrinciple>
+
+<GuidingPrinciple
+  title="Make sure your text is readable"
+  subtitle="Adjust size, style, and alignment"
+  icon="square-arrows-diagonal"
+  quickWin inQuartz
+>
+
+- Avoid italic text as it can be difficult to read for some people.
+- Do not write titles or sentences in capitals as capital sentences are harder
+  to read.
+- Avoid wide text differences: ensure the text is not too large or too small,
+  and keep it to a standard size to let users adjust the text size through their
+  browser settings.
+- Don't underline text that is not a linked text as it can confuse the user and
+  be difficult to read if too long.
+- Consider using dynamic font sizing ([WCAG Resize Text][wcag-resize-text]) and
+  spacing ([WCAG Text Spacing][wcag-text-spacing]) instead of fixed.
+- Use left-aligned text for left-to-right languages, and right-aligned text for
+  right-to-left languages. [W3C Visual Presentation][wcag-meaning-sup]
+
+</GuidingPrinciple>
+
+<GuidingPrinciple
+  title="Add alt-text to graphics and images"
+  subtitle="for graphics and images"
+  icon="scenery-multiple"
+  quickWin highImpact inQuartz
+>
+
+**All images** need `alt` text.
+
+If the image is **decorative**:
+
+- Tag with "" (null)
+- Specify an empty alt attribute so non-visual browsers know to ignore them (for
+  example, `alt=""`)
+
+If the image is **active**:
+
+- Describe the action or task
+- Keep `alt` text length to 50 characters max
+
+If the image is **static**:
+
+- Provide context in `alt` text and tell the story
+- avoid subjective or ambiguous words
+- do not use jargon or branded words
+
+Optimize for compactness by grouping alt text for icon and related text to avoid
+repetition.
+
+</GuidingPrinciple>
+
+<GuidingPrinciple
+  title="Support multi-sensory access to medias"
+  subtitle="Support understanding a media in different ways"
+  icon="multimedia"
+  highImpact
+>
+
+People can understand and use information contained in media, such as images,
+audio, video, animation, infographics, carousels, CAPTCHA, live events, and
+presentations.
+
+- If dynamic content lasts longer than 5 seconds, include controls such as pause
+  and play.
+- Provide close captioning for all video content.
+- iFrames are not recommended because they can trap users within the frame and
+  must be labeled properly.
+- Avoid carousels unless they include visible controls and accessible
+  alternatives.
+- Avoid parallax scrolling. It can reduce contrast, create confusion, and limit
+  keyboard access.
+
+</GuidingPrinciple>
+
+## Component-specific guidelines
+
+Accessibility requirements relative to each component can be found on their
+respective page under [Build > Components][components]
+
+## Further resources and references
+
+- The [A11Y Project Accessibility Checklist][a11y-project-checklist]
+- "Design Meets Disability" by Graham Pullin, available from Amazon, Google
+  Books, [MIT Press][mit-press-article], and more.
+- Interaction Design Org course on Accessibility: [How to Design for
+  All][design-for-all]
+
+More references to come.
+
+[User-centric Approach page]: /learn/guiding-principles/user-centric/
+[wcag]: https://www.w3.org/WAI/standards-guidelines/wcag/
+[eu-accessibility-act]: https://ec.europa.eu/social/main.jsp?catId=1202
+[en-301-549]:
+  https://www.etsi.org/deliver/etsi_en/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf
+[ada]: https://www.ada.gov/
+[us-section-508]: https://www.section508.gov/
+[uk-reqs]:
+  https://www.gov.uk/guidance/accessibility-requirements-for-public-sector-websites-and-apps
+[wave-tool]: https://wave.webaim.org/extension/
+[a11y-teams-channel]:
+  https://teams.microsoft.com/l/team/19%3a29i3lHLVdNzX03GtjzJjdxlfQdeLQZccATegbRvDzVA1%40thread.tacv2/conversations?groupId=2140e53b-7da8-4237-815b-2b2948fff8eb&tenantId=6e51e1ad-c54b-4b39-b598-0ffe9ae68fef
+[wcag-bypass-blocks]: https://www.w3.org/TR/WCAG21/#bypass-blocks
+[wcag-headings]: https://www.w3.org/TR/WCAG21/#headings-and-labels
+[wcag-page-titled]: https://www.w3.org/TR/WCAG21/#page-titled
+[wcag-navig]: https://www.w3.org/TR/WCAG21/#consistent-navigation
+[wcag-ids]: https://www.w3.org/TR/WCAG21/#consistent-identification
+[wcag-orientation]: https://www.w3.org/TR/WCAG21/#orientation
+[wcag-target-size]: https://www.w3.org/TR/WCAG21/#target-size?subject=WCAG
+[wcag-motion]: https://www.w3.org/TR/WCAG/#motion-actuation
+[wcag-pointer]: https://www.w3.org/TR/WCAG/#pointer-gestures
+[wcag-reading]: https://www.w3.org/TR/WCAG/#reading-level
+[wcag-language-of-page]:
+  https://www.w3.org/TR/UNDERSTANDING-WCAG20/meaning-doc-lang-id.html?subject=W3C%20Language%20of%20Page
+[contrastchecker]: http://www.contrastchecker.com
+[wcag-colors]: https://www.w3.org/TR/WCAG21/#use-of-color
+[wcag-resize-text]: https://www.w3.org/TR/WCAG21/#resize-text
+[wcag-text-spacing]: https://www.w3.org/TR/WCAG21/#text-spacing
+[wcag-meaning-sup]:
+  https://www.w3.org/TR/UNDERSTANDING-WCAG20/meaning-supplements.html
+[components]: /build/components/
+[a11y-project-checklist]: https://www.a11yproject.com/checklist/
+[mit-press-article]:
+  https://mitpress.mit.edu/9780262516747/design-meets-disability/
+[design-for-all]:
+  https://www.interaction-design.org/courses/accessibility-how-to-design-for-all
+[us-fed-checklist]:
+  https://digital.gov/resources/checklist-of-requirements-for-federal-digital-services/
+[india-laws]: https://deoc.in/the-rights-of-persons-with-disabilitiesrpwd-act/
+[quality-logic-tool]: https://www.qualitylogic.com/digital-accessibility/

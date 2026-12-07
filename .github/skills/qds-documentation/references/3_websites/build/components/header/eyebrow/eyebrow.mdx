@@ -1,0 +1,123 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: Eyebrow
+
+# Writing settings
+intent: Use
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+
+# Content overview
+summary:
+  Learn how the Header Eyebrow component presents important utility actions and
+  information across desktop and mobile layouts.
+answersTo:
+  - What is the Header Eyebrow component?
+  - What kinds of actions can an eyebrow button perform?
+  - How does the eyebrow behave on scroll?
+  - What does always-visible do on the eyebrow?
+  - How is the eyebrow organized on desktop?
+  - How does the eyebrow appear on tablet and mobile?
+  - What text-length guidance applies to eyebrow buttons?
+topics:
+  - Header Eyebrow
+  - Utility navigation
+  - Scroll behavior
+  - Responsive layouts
+  - Button behaviors
+  - Desktop header
+  - Mobile menu
+---
+
+import stencilDocs from '@quartzds/websites/docs.json'
+import StencilApiTable from '@site/src/StencilApiTable'
+import StorybookComponentPreview from '@site/src/StorybookComponentPreview'
+import ApplyWebsitesStyles from '@site/src/ApplyWebsitesStyles'
+
+<ApplyWebsitesStyles />
+
+> The **Header Eyebrow** is visible in default state and hidden in scroll,
+> optional part of the header that contains important user information and
+> actions.
+
+## Overview
+
+<StorybookComponentPreview
+  component="header-header-eyebrow"
+  story="header-eyebrow"
+  prism="websites"
+></StorybookComponentPreview>
+
+## Eyebrow button
+
+The eyebrow button can play three behavior roles:
+
+### Button
+
+Opens a corresponding popover or popup
+
+![Exebrow Button](eyebrow-button.svg)
+
+### Internal Link
+
+Navigates to another place in the same tab
+
+![Internal Link](internal-link.svg)
+
+### External Link
+
+Navigates to another place in the other tab
+
+![External Link](external-link.svg)
+
+:::note
+
+The maximum recommended text length for each is 11 characters. In cases where
+the required content exceeds this, truncate the text in the button.
+
+:::
+
+## Properties
+
+### always-visible
+
+The `always-visible` property makes the eyebrow always visible even on scroll
+and prevent it from getting the `is-scroll` class.
+
+## Platforms
+
+The eyebrow component is designed for two platforms
+
+### Desktop
+
+The eyebrow can contain:
+
+- A **start side** with 5 items max - actions that changes website content in
+  the existing tab (country, language, brands)
+- An **end side** with 5 items max - actions that navigates to external page in
+  the next tab (marketplace, Schneider Home)
+
+![Platform Desktop](platform-desktop.svg)
+
+### Tablet / Mobile
+
+Eyebrow displays in a Menu view only, at the bottom vertically, start side items
+go first, then go end side items
+
+![Platform Mobile](platform-mobile.svg)
+
+## Component reference
+
+### Properties
+
+<StencilApiTable
+  componentTag="qds-web-header-eyebrow"
+  category="props"
+  data={stencilDocs}
+/>

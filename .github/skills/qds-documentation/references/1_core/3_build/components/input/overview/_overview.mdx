@@ -1,0 +1,355 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+intent: Discover
+
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+---
+
+import { TwoCols } from '@site/src/Columns'
+import { Careful, Do, Dont, Example } from '@site/src/DoDont'
+import StorybookComponentPreview from '@site/src/StorybookComponentPreview'
+
+> A form input component is used to capture short, single-line user data (like
+> names, emails, or addresses). It requires clear labeling, accessibility, and
+> validation to ensure accurate information entry.
+
+<StorybookComponentPreview
+  component="input"
+  story="input"
+></StorybookComponentPreview>
+
+## General usage
+
+### When to use
+
+- To collect a user’s name, email, phone number, or other data
+- To let the user enter a username and/or a password
+- To prompt the user to write a short title or subject line
+- To allow the user to type in a search query
+
+### Common mistakes
+
+<TwoCols>
+
+<div>
+
+#### Form input vs. text area
+
+Use form inputs only for short, single-line entries, like names or emails. The
+text area is meant for longer, multi-line responses such as comments or support
+ticket descriptions.
+
+</div>
+
+<div>
+
+#### Form input vs. select
+
+Use a form input when you need your users to provide unique, free-form answers.
+Select components offer a predefined list of options, like choosing a country or
+category.
+
+</div>
+
+</TwoCols>
+
+## Anatomy
+
+Each Quartz component is built on the atomic design approach. Elements
+highlighted refer to nested components that come from Quartz Open.
+
+<figure className="qds-main-subsection qds-theme-light">
+
+![](anatomy.webp)
+
+<figcaption>Anatomy of the `qds-input` component</figcaption>
+</figure>
+
+1. container
+2. text
+3. qds-mini-button (optional)
+4. qds-mini-button (optional)
+5. focus ring
+
+## Guidelines
+
+:::info Images may not match actual Quartz components
+
+The guidelines demonstrate recommended and discouraged practices concerning the
+use of a component. They shouldn’t be viewed as templates.
+
+:::
+
+### Design guidelines
+
+#### Avoid unnecessary changes
+
+Don’t change nested component properties. They’re connected to the status of the
+main component. The nested components will be changing accordingly, along with
+the main one.
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-avoid-unnecessary-changes.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-avoid-unnecessary-changes.webp)
+
+</Do>
+
+</TwoCols>
+
+<TwoCols>
+
+<div>
+
+#### Preserve context
+
+Don’t remove the label and appropriate form messages. A form field shouldn’t
+appear on its own, without context.
+
+If you’re using a horizontal layout, use the qds-label and qds-form-message
+components.
+
+</div>
+
+<Dont theme="light">
+
+![](dont-preserve-context.webp)
+
+</Dont>
+
+</TwoCols>
+
+<TwoCols>
+
+<div>
+
+#### Native action
+
+Form inputs leverage the native inputs by default, with one action. For a date
+input the default is the calendar icon button, and it changes based on the type
+of the input when native (eye icon for password, calendar icon for date, et.).
+
+</div>
+
+<Example theme="light">
+
+![](neutral-native-action.webp)
+
+</Example>
+
+</TwoCols>
+
+<TwoCols>
+
+<div>
+
+#### Text input actions
+
+There are no default actions for a text input. You can use custom actions on the
+primary action: for example, a "clear" or a "copy" action button.
+
+</div>
+
+<Example theme="light">
+
+![](neutral-text-input-actions.webp)
+
+</Example>
+
+</TwoCols>
+
+<TwoCols>
+
+<div>
+
+#### Add actions
+
+You can add a second action to the native action. In such cases, the primary
+action reflects the native type. Any other secondary actions (e.g. clear action)
+become the secondary.
+
+</div>
+
+<Example theme="light">
+
+![](neutral-add-actions.webp)
+
+</Example>
+
+</TwoCols>
+
+#### Don't use the secondary action as native
+
+The secondary action is always an added option.
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-do-not-use-the-secondary-action-as-native.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-do-not-use-the-secondary-action-as-native.webp)
+
+</Do>
+
+</TwoCols>
+
+<TwoCols>
+
+<div>
+
+#### Avoid disabling a form field
+
+We recommend setting the fields you don’t want your users to fill as read-only
+instead. This way, screen readers will be able to see it. It also makes the
+fields more visible.
+
+:::info
+
+You can activate the read-only state through the `state` property.
+
+:::
+
+</div>
+
+<Example theme="light">
+
+![](neutral-avoid-disabling-a-form-field.webp)
+
+</Example>
+
+</TwoCols>
+
+### Writing guidelines
+
+Make sure to review the general guidelines for **Writing for User Interface**.
+
+The guidelines on this page refer to writing form **labels** specifically. For
+guidelines on accompanying text, such as success or error messages, go to the
+**Form message** page.
+
+#### Keep it short
+
+Single words or simple phrases should be enough for most form labels. Whenever
+possible, avoid full sentences or long, compound phrases.
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-keep-it-short.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-keep-it-short.webp)
+
+</Do>
+
+</TwoCols>
+
+#### Keep it simple
+
+Your labels should be clear, concise and easy to understand. Go for plain
+language (like “get” instead of “obtain”). Avoid jargon, acronyms, idioms or
+phrasal verbs.
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-keep-it-simple.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-keep-it-simple.webp)
+
+</Do>
+
+</TwoCols>
+
+#### Keep it clear
+
+Make sure the user always knows what sort of input is required of them. Your
+labels need to communicate the expected response clearly and plainly. Use a
+kicker to save space by replacing or supplementing text with icons.
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-keep-it-clear.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-keep-it-clear.webp)
+
+</Do>
+
+</TwoCols>
+
+<TwoCols>
+
+<div>
+
+#### Keep it consistent
+
+Make sure that you write labels that are consistent grammatically. If you use a
+noun for one single-word label, use nouns for all of them.
+
+</div>
+
+<Dont theme="light">
+
+![](dont-keep-it-consistent.webp)
+
+</Dont>
+
+</TwoCols>
+
+<div>
+
+#### Use sentence case
+
+To maintain consistency, accessibility, and readability, we recommend writing
+all form labels in sentence case (“Buy now”) rather than title case (“Buy Now”).
+
+</div>
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-use-sentence-case-1x.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-use-sentence-case-1x.webp)
+
+</Do>
+
+</TwoCols>

@@ -1,0 +1,123 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: Web Components example
+
+# Writing settings
+intent: Use
+voice: Useful
+tone: Neutral
+density: Concise
+audience: Beginner
+
+# Content overview
+summary:
+  Complete Web Components example showing how to configure Quartz with custom
+  element registration, icon libraries, theme detection, and platform detection
+  using link tags.
+answersTo:
+  - How do I set up Quartz with Web Components?
+  - How do I register custom elements in Quartz?
+  - How do I configure icon libraries in Web Components?
+  - How do I auto-detect theme in Web Components?
+  - How do I auto-detect platform in Web Components?
+  - How do I import Quartz styles in Web Components?
+  - How do I use Quartz components in Web Components?
+topics:
+  - Web Components setup
+  - Custom element registration
+  - Icon library registration
+  - Theme auto-detection
+  - Platform auto-detection
+  - Link tag configuration
+  - Component usage
+---
+
+Here's a consolidated web components example:
+
+```html
+<html>
+  <head>
+    <script type="module">
+      import {
+        defineCustomElementQdsButton,
+        defineCustomElementQdsTitle,
+        registerIconLibrary,
+        setPlatform,
+        setTheme,
+      } from '@quartzds/core'
+
+      defineCustomElementQdsTitle()
+      defineCustomElementQdsButton()
+
+      registerIconLibrary('core', {
+        resolver: (name) => `<ASSETS>/icons/core/${name}.svg`,
+      })
+      registerIconLibrary('default', {
+        resolver: (name) => `<ASSETS>/icons/default/${name}.svg`,
+      })
+
+      // Expose to global scope for <link onload> handlers
+      // See https://developer.mozilla.org/en-US/docs/Glossary/Global_object
+      globalThis.setTheme = setTheme
+      globalThis.setPlatform = setPlatform
+    </script>
+
+    <link rel="stylesheet" href="<ASSETS>/lib/core/styles/core.css" />
+    <link
+      rel="stylesheet"
+      media="(prefers-color-scheme:light)"
+      href="<ASSETS>/css/theme/light.css"
+      onload="setTheme('light')"
+    />
+    <link
+      rel="stylesheet"
+      media="(prefers-color-scheme:dark)"
+      href="<ASSETS>/css/theme/dark.css"
+      onload="setTheme('dark')"
+    />
+    <link
+      rel="stylesheet"
+      media="screen and (min-width: 1025px)"
+      href="<ASSETS>/css/platform/desktop.css"
+      onload="setPlatform('desktop')"
+    />
+    <link
+      rel="stylesheet"
+      media="screen and (min-width: 601px) and (max-width: 1024px)"
+      href="<ASSETS>/css/platform/tablet.css"
+      onload="setPlatform('tablet')"
+    />
+    <link
+      rel="stylesheet"
+      media="screen and (max-width: 600px)"
+      href="<ASSETS>/css/platform/mobile.css"
+      onload="setPlatform('mobile')"
+    />
+  </head>
+  <body class="qds-main">
+    <div class="qds-main-section">
+      <qds-title icon-name="rocket">
+        Get started with <strong>Quartz Open</strong>!
+      </qds-title>
+      <div class="qds-main-subsection qds-related">
+        <qds-title level="subsection" icon-name="clock">
+          5-minute tour
+        </qds-title>
+        <p>
+          Discover the components, styles, and foundations behind Quartz Open in
+          this 5-minute tour.
+        </p>
+        <qds-button
+          importance="emphasized"
+          text="Take the tour"
+          icon-name="rocket"
+        ></qds-button>
+      </div>
+    </div>
+  </body>
+</html>
+```

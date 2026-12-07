@@ -1,0 +1,339 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+intent: Discover
+
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+
+# Content overview
+summary:
+  Overview of the checkbox component, covering usage guidelines, anatomy, design
+  and writing guidelines with examples and best practices.
+answersTo:
+  - What is a checkbox component?
+  - When should I use a checkbox?
+  - What is the difference between checkbox and radio?
+  - What is the difference between checkbox and switch?
+  - What is the difference between checkbox and chip?
+  - What is the anatomy of a checkbox?
+  - What are the writing guidelines for checkbox labels?
+topics:
+  - Checkbox definition
+  - When to use checkboxes
+  - Checkbox vs radio
+  - Checkbox vs switch
+  - Checkbox vs chip
+  - Component anatomy
+  - Writing guidelines
+---
+
+import { TwoCols } from '@site/src/Columns'
+import { Careful, Do, Dont, Example } from '@site/src/DoDont'
+import StorybookComponentPreview from '@site/src/StorybookComponentPreview'
+
+> The checkbox is a control that is checked, or ticked, when activated. It lets
+> users select or clear options in a form. You will see checkboxes used in
+> forms, polls, questionnaires, and similar interfaces.
+
+<StorybookComponentPreview
+  component="checkbox"
+  story="checkbox"
+></StorybookComponentPreview>
+
+## General usage
+
+### When to use
+
+- When users need to select one or multiple options from a list
+- To indicate agreement (terms and conditions, subscribing to a newsletter,
+  etc.)
+- To filter or batch actions in tables or lists
+
+### Common mistakes
+
+<TwoCols>
+
+<div>
+
+#### Checkbox vs. radio
+
+Use radio buttons when **only one option** can be selected. Checkboxes let you
+select multiple options.
+
+</div>
+
+<div>
+
+#### Checkbox vs. switch
+
+Use a switch for immediate, binary actions (like “on/off”). Don’t use it for
+multi-selection or confirmation scenarios.
+
+</div>
+
+<div>
+
+#### Checkbox vs. chip
+
+Chips can represent selected states, like a checkbox could. But they are more
+visual, and often used for filtering or tagging. Chips are never used for form
+input.
+
+</div>
+
+</TwoCols>
+
+## Anatomy
+
+Each Quartz component is built on the atomic design approach. Elements
+highlighted refer to nested components that come from Quartz Open.
+
+<figure className="qds-main-subsection qds-theme-light">
+
+![](anatomy.webp)
+
+<figcaption>Anatomy of the `qds-checkbox` component</figcaption>
+</figure>
+
+1. Box
+2. Focus ring
+3. Check icon
+4. Required asterisk
+5. Label text
+
+## Guidelines
+
+:::info Images may not match actual Quartz components
+
+The guidelines demonstrate recommended and discouraged practices concerning the
+use of a component. They shouldn’t be viewed as templates.
+
+:::
+
+### Design guidelines
+
+#### Maintain consistent sizing
+
+Keep the components within the same UI section **the same size**. This ensures
+visual harmony and provides a consistent trigger area.
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-maintain-consistent-sizing.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-maintain-consistent-sizing.webp)
+
+</Do>
+
+</TwoCols>
+
+#### Align checkboxes
+
+Checkboxes should be aligned to the right for LTR languages, and to the left for
+RTL. This improves usability and aesthetics. It also ensures a consistent
+trigger area.
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-align-checkboxes.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-align-checkboxes.webp)
+
+</Do>
+
+</TwoCols>
+
+<TwoCols>
+
+<div>
+
+#### Avoid extra icons
+
+The check icon in the checkbox is a universal, recognizable pattern. If you
+replace it with something else, you risk causing confusion.
+
+</div>
+
+<Dont theme="light">
+
+![](dont-avoid-extra-icons.webp)
+
+</Dont>
+
+</TwoCols>
+
+#### Use only for multiple choice
+
+For single-choice selections, use the qds-radio component.
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-use-only-for-multiple-choice.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-use-only-for-multiple-choice.webp)
+
+</Do>
+
+</TwoCols>
+
+#### Align longer copy
+
+When the text attached to the checkbox goes over one line, the trigger box
+should always be aligned with the top of the first line.
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-align-longer-copy.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-align-longer-copy.webp)
+
+</Do>
+
+</TwoCols>
+
+### Writing guidelines
+
+Make sure to review the general guidelines for **Writing for User Interface**.
+
+#### Keep it short
+
+Avoid long, compound phrases wherever possible. Stick to short sentences. If you
+find yourself using “;” or other connecting punctuation, split it into two
+separate sentences.
+
+**Note**: Some uses of a checkbox require copying long, complex paragraphs
+(like, for example, listing the terms and conditions required by the Legal
+Department). That’s okay. But try to observe plain language principles in the
+copy you do have control over.
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-keep-it-short.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-keep-it-short.webp)
+
+</Do>
+
+</TwoCols>
+
+#### Keep it simple
+
+Your labels should be clear, concise and easy to understand. Go for plain
+language (like “get” instead of “obtain”). Avoid jargon, acronyms, idioms or
+phrasal verbs.
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-keep-it-simple.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-keep-it-simple.webp)
+
+</Do>
+
+</TwoCols>
+
+#### Keep it clear
+
+Make sure the user always knows what sort of input is required of them. Your
+labels need to communicate the expected response clearly and plainly.
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-keep-it-clear.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-keep-it-clear.webp)
+
+</Do>
+
+</TwoCols>
+
+#### Inspire confidence
+
+Avoid ambiguous language like “could,” “may” etc. The user should be able to
+trust that the company speaks with confidence. Your text shouldn’t leave them
+with any doubts as to what they’re clicking.
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-inspire-confidence.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-inspire-confidence.webp)
+
+</Do>
+
+</TwoCols>
+
+#### Use sentence case
+
+To maintain consistency, accessibility, and readability, we recommend writing
+all form labels and helper text in sentence case (“Buy now”) rather than title
+case (“Buy Now”).
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-use-sentence-case.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-use-sentence-case.webp)
+
+</Do>
+
+</TwoCols>

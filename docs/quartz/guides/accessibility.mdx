@@ -1,0 +1,80 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: What's new
+hide_table_of_contents: true
+
+# Writing settings
+intent: Discover
+voice: Useful
+tone: Neutral
+density: Concise
+audience: Beginner
+
+# Content overview
+summary:
+  Overview of the latest releases and roadmap for Quartz Core, the fourth
+  generation of the Schneider Electric design system.
+answersTo:
+  - What is Quartz Open?
+  - What are the latest releases in Quartz Core?
+  - Where can I find the release notes?
+  - What is the roadmap for Quartz Core?
+  - How does Quartz Open differ from previous generations?
+  - Where can I see the latest updates for Core foundations?
+  - What are the upcoming features in Quartz Core?
+topics:
+  - Quartz Open
+  - Latest releases
+  - Release notes
+  - Core foundations
+  - Roadmap
+  - Figma roadmap
+  - Schneider Electric design system
+---
+
+{/* eslint-disable import/no-extraneous-dependencies */}
+
+import packageJson from '@quartzds/core/package.json'
+import IconHeader from '@site/src/IconHeader'
+import LatestVersions from '@site/src/LatestVersions'
+
+import releaseNotes from '!!raw-loader!@quartzds/core/CHANGELOG.md'
+
+{/* eslint-enable import/no-extraneous-dependencies */}
+
+<IconHeader icon="light-bulb-on">
+
+# What's new
+
+Quartz Open is the fourth generation of the Schneider Electric design system.
+
+It builds on experience from the third generation and introduces updated
+foundations for greater consistency, flexibility, and scale.
+
+</IconHeader>
+
+## Latest releases
+
+This section shows the latest updates for the _Core_ foundations. See the
+[Applications][] and [Websites][] pages for their respective releases.
+
+<LatestVersions packageJson={packageJson} releaseNotes={releaseNotes} />
+
+## Roadmap
+
+This roadmap outlines upcoming work in the _Core_ prism. See the
+[Applications][] and [Websites][] pages for their respective roadmaps.
+
+<iframe
+  className="qds-main-subsection figma-roadmap"
+  src="https://embed.figma.com/design/AioKrFFHD7hsEpLlT1t7gu/Core---Roadmap?node-id=0-1&t=fvqefLkfN4hU80Y0-1&embed-host=docs&page-selector=false"
+  allowfullscreen
+  title="Quartz Core roadmap"
+/>
+
+[Applications]: /applications/
+[Websites]: /websites/

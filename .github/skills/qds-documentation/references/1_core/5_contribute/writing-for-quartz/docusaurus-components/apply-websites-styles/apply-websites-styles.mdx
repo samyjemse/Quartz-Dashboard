@@ -1,0 +1,76 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: Apply Websites prism styles
+hide_table_of_contents: true
+
+# Writing settings
+intent: Use
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Expert
+
+# Content overview
+summary:
+  Learn how to apply Websites prism styles to a documentation page so it uses
+  the proper Websites tokens and fonts.
+answersTo:
+  - How do I apply Websites prism styles to a page?
+  - When is ApplyWebsitesStyles required?
+  - How do I import the ApplyWebsitesStyles component?
+  - Where should I place the ApplyWebsitesStyles tag in an MDX page?
+  - What does ApplyWebsitesStyles change on the page?
+  - How do I document Websites-scope components with the correct styling?
+  - What is the setup for using ApplyWebsitesStyles in Quartz docs?
+topics:
+  - ApplyWebsitesStyles
+  - Websites prism
+  - MDX setup
+  - Documentation styling
+  - Design tokens
+  - Fonts
+  - Websites component docs
+---
+
+import IconHeader from '@site/src/IconHeader'
+import ApplyWebsitesStyles from '@site/src/ApplyWebsitesStyles'
+
+<ApplyWebsitesStyles />
+
+<IconHeader icon="globe-lines">
+
+# Apply _Websites_ prism styles
+
+Apply styles from the _Websites_ prism to a specific page.
+
+This is mandatory for documenting components in the _Websites_ scope.
+
+</IconHeader>
+
+## Setup
+
+Import the ApplyWebsitesStyles component and add its tag at the top of your
+Markdown content:
+
+```md title="myPage.mdx"
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+title: My markdown page
+---
+
+import ApplyWebsitesStyles from '@site/src/ApplyWebsitesStyles'
+
+<ApplyWebsitesStyles />
+
+... your content starts here...
+```
+
+This will setup the page using the _Websites_ design tokens and fonts, as
+demonstrated on this page.

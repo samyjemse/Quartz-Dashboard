@@ -1,0 +1,66 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Writing settings
+intent: Use
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+
+# Content overview
+summary:
+  This page provides implementation guidelines for the Icon Button component,
+  including importing, API references (properties, events, methods), and
+  integration tips.
+answersTo:
+  - How do I import and use the Icon Button component in my project?
+  - What properties are available for customizing the Icon Button component?
+  - What events does the Icon Button component emit?
+  - What methods can I call on the Icon Button component?
+  - How do I handle events and interactions with Icon Buttons?
+  - What are the best practices for implementing Icon Buttons?
+topics:
+  - Icon Button component importing
+  - Properties API reference
+  - Events API reference
+  - Methods API reference
+  - Event handling and interactions
+  - Implementation best practices
+---
+
+import stencilDocs from '@quartzds/core/docs.json'
+import CherryPickComponent from '@site/src/CherryPickComponent'
+import StencilApiTable from '@site/src/StencilApiTable'
+
+## Importing
+
+<CherryPickComponent component="QdsIconButton"></CherryPickComponent>
+
+## API
+
+### Properties
+
+<StencilApiTable
+  componentTag="qds-icon-button"
+  category="props"
+  data={stencilDocs}
+/>
+
+### Events
+
+<StencilApiTable
+  componentTag="qds-icon-button"
+  category="events"
+  data={stencilDocs}
+/>
+
+### Methods
+
+<StencilApiTable
+  componentTag="qds-icon-button"
+  category="methods"
+  data={stencilDocs}
+/>

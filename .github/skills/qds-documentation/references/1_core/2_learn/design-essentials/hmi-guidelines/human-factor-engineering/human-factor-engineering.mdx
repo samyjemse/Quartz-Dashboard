@@ -1,0 +1,238 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: Human factor engineering
+sidebar_position: 100
+
+# Writing settings
+intent: Learn
+voice: Authoritative
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+
+# Content overview
+summary:
+  Explains human factor engineering as the application of psychological and
+  physiological principles to design, covering neurosciences, safety
+  considerations, ISO standards, and how HMIs serve as digital tools for
+  industrial settings.
+answersTo:
+  - What is human factor engineering?
+  - How does stress affect cognitive performance?
+  - What safety considerations apply to HMI design?
+  - How are HMIs positioned as digital tools?
+  - What are the ISO 9241 standards for HFE?
+  - What are the requirements for character size and contrast?
+  - What are the key touch physical constraints?
+topics:
+  - Human factor engineering
+  - Neurosciences
+  - Stress and cognitive performance
+  - Safety considerations
+  - Digital tools
+  - ISO 9241 standards
+  - Key touch constraints
+---
+
+import Card from '@site/src/Card'
+import { ThreeCols, TwoCols } from '@site/src/Columns'
+import IconHeader from '@site/src/IconHeader'
+
+import HeaderImage from './header.svg'
+
+<IconHeader image={HeaderImage}>
+
+# Human factor engineering
+
+Human factors engineering is the application of psychological and physiological
+principles to the engineering and design of products, processes, and systems.
+
+</IconHeader>
+
+> Primary goals of human factors engineering are to **reduce human error**,
+> **increase productivity** and **system availability**, and **enhance safety,
+> health and comfort** with a specific focus on the interaction between the
+> human and equipment.
+>
+> — <cite>Definition from
+> [Wikipedia](https://en.wikipedia.org/wiki/Ergonomics#Human_Factors_Engineering)</cite>
+
+## Neurosciences
+
+Emotional and decision-making processes are closely linked: stress affects
+cognitive performance.
+
+<ThreeCols center className="qds-main-subsection qds-related md:grid-cols-1">
+
+<div className='self-start'>
+
+{/* <!-- lint disable --> */}
+
+**Stress...**
+
+{/* <!-- lint enable --> */}
+
+caused by heat, loud sound environment, sensory alteration, electrical hazards
+perception...
+
+</div>
+
+![](stress-affects-brain.svg)
+
+<div className="text-end self-end">
+
+{/* <!-- lint disable --> */}
+
+**...affects cognitive performance**
+
+{/* <!-- lint enable --> */}
+
+attention, memory, cognitive reasoning, response time...
+
+</div>
+
+</ThreeCols>
+
+> The emotional and decision-making process are intimately linked: **stress
+> affects cognitive performance.**
+>
+> — <cite>Source: “Emotion and Decision Making" Jennifer S. Lerner, Ye Li,
+> Pier-carlo Valdesolo, and Karim S. Kassam</cite>
+
+## Safety
+
+### Operators need to work safely and efficiently
+
+Gloves, helmets, and tinted protective screens can limit the operator's ability
+to perform tasks.
+
+This can be improved through attention to:
+
+- Character contrast and size
+- Anti-glare display screens
+- Button size
+
+<figure>
+  
+![](electrical-safety-equipments.jpg)
+
+  <figcaption>Operator and their personal protective equipment</figcaption>
+</figure>
+
+## A digital tool
+
+A tool is an object that can extend an individual's ability to modify features
+of the surrounding environment or help them accomplish a particular task.
+
+![](illustration-divider.svg)
+
+This definition positions Human-Machine Interfaces (HMIs) as digital tools
+specifically designed for industrial settings.
+
+By providing operators with real-time data and functions, HMIs help improve
+efficiency, support better decisions, and strengthen overall performance. This
+can contribute to smoother production, less downtime, and stronger attention to
+safety and compliance.
+
+Human factors engineering (HFE) aims to create human-machine systems that
+prioritize both efficiency and safety.
+
+<IconHeader level="section" icon="dots-9-grid">
+
+## Standards for Human Factors Engineering
+
+Drawing on principles from cognitive psychology and anthropometric or
+physiological data, human factors engineering (HFE) uses standardized practices.
+These standards promote consistency, encourage best practices, and support a
+systematic approach to designing products and systems that account for human
+strengths and limitations.
+
+Applying HFE principles supports the development of efficient, safe, and
+high-quality products.
+
+</IconHeader>
+
+### ISO
+
+To align digital design services with the quality standards associated with
+Schneider Electric products, teams can use the ISO 9241 guidelines.
+
+![Logo of the International Organization for Standardization](iso-logo.png#center)
+
+### Examples of ISO 9241 standards
+
+<TwoCols>
+
+<Card kicker="ISO 9241-303" title="Character size">
+
+Latin characters must have a minimum height of **alpha = 16′ of arc**. The
+farther away you are, the larger the characters should be.
+
+<figure>
+
+![](iso-character-size-diagram.png)
+
+  <figcaption>To determine the optimal character size, we employ a trigonometric
+    calculation based on the projection angle of a letter onto the fovea, a
+    minute region of the retina responsible for the most precise visual acuity.</figcaption>
+</figure>
+
+</Card>
+
+<Card kicker="ISO 9241-300" title="Contrast">
+
+A 3:1 color contrast ratio is the minimum for good legibility, and the smaller
+the font size, the more important this ratio becomes.
+
+<figure>
+
+![](iso-color-contrast-chart.png)
+
+  <figcaption>Pelli Robson contrast sensitivity chart</figcaption>
+</figure>
+
+</Card>
+
+<Card kicker="ISO 9241-410" title="Keytouches physical constraint">
+
+Ergonomics of human-system interaction - Part 410: Design criteria for physical
+input devices
+
+A minimum center-to-center key separation of 11 mm is considered necessary for
+acceptable user interaction.
+
+This distance can be reduced if a stylus is used for input, or if the key design
+incorporates specific shapes and the software can correct inadvertent multi-key
+presses, for example on BlackBerry keyboards.
+
+<figure>
+
+![](iso-touch-distance-diagram.svg)
+
+  <figcaption>The minimum distance between two keys for acceptable use must be 11mm.</figcaption>
+</figure>
+
+</Card>
+
+<Card kicker="ISO 9241-410" title="Physical touch">
+
+Kinesthetic feedback upon key actuation
+
+This ensures that button presses are physically perceptible to the user,
+providing an important element of UI intuitiveness. This requirement can still
+present challenges for users wearing gloves.
+
+<figure>
+
+![](iso-key-press-diagram.jpg)
+
+  <figcaption>Graphic representation of key press.</figcaption>
+</figure>
+
+</Card>
+
+</TwoCols>

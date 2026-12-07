@@ -1,0 +1,32 @@
+# SPDX-FileCopyrightText: © 2024 Schneider Electric
+#
+# SPDX-License-Identifier: Apache-2.0
+
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+/.yarn/install-state.gz
+node_modules/
+yarn-error.log
+.env.yarn
+.env
+.env.*
+!.env.example
+
+dist/
+lib/
+tsconfig.tsbuildinfo
+
+*.tgz
+
+playwright-report/
+test-results/
+coverage/
+
+# Local analysis data and Python artifacts
+/workspace/
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/

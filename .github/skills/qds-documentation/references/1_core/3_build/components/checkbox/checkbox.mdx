@@ -1,0 +1,61 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+title: Checkbox
+hide_title: true
+hide_table_of_contents: true
+
+intent: Use
+
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+
+# Content overview
+summary:
+  Main page for checkbox component documentation, linking to overview,
+  properties, implementation, and accessibility sections.
+answersTo:
+  - What is the checkbox component?
+  - Where can I find checkbox documentation?
+  - What sections are available for checkboxes?
+  - How is checkbox documentation organized?
+topics:
+  - Checkbox component
+  - Component documentation structure
+  - Overview section
+  - Properties section
+  - Implementation section
+  - Accessibility section
+---
+
+import { QdsTab, QdsTabbar, QdsTitle } from '@quartzds/core-react'
+
+import Accessibility from './accessibility/_accessibility.mdx'
+import Implementation from './implementation/_implementation.mdx'
+import Overview from './overview/_overview.mdx'
+import Properties from './properties/_properties.mdx'
+
+<div className="page-nav">
+  <QdsTitle>Checkbox</QdsTitle>
+  <QdsTabbar>
+    <QdsTab text="Overview" panel="#tab-overview" />
+    <QdsTab text="Properties" panel="#tab-properties" />
+    <QdsTab text="Implementation" panel="#tab-implementation" />
+  </QdsTabbar>
+</div>
+
+<div id="tab-overview">
+  <Overview />
+</div>
+
+<div id="tab-properties">
+  <Properties />
+</div>
+
+<div id="tab-implementation">
+  <Implementation />
+</div>

@@ -1,0 +1,97 @@
+<!--
+SPDX-FileCopyrightText: © 2024 Schneider Electric
+
+SPDX-License-Identifier: Apache-2.0
+-->
+
+# Quartz Dashboard
+
+## Quartz Intelligence
+
+The repository also contains an experimental, offline Python analysis engine and
+the `quartz-intelligence` Copilot skill. It currently computes aggregate NPS and
+satisfaction from explicitly mapped local CSV or JSON survey data. Local source
+inspection does not test remote API connections; cross-source analyses are not
+implemented. See [usage and limitations](.github/skills/quartz-intelligence/references/usage.md)
+and [implementation status](IMPLEMENTATION_STATUS.md) before use.
+
+Standalone dashboard for releases, delivery, adoption, support and user feedback.
+It uses published Quartz Web Components, Schneider Electric tokens and icons.
+No Core Foundations checkout or Storybook build is required.
+
+## Run locally
+
+Use Node 20.19+, 22.12+ or 24+, with Yarn 4.9.4.
+Run all commands from this directory.
+
+```sh
+yarn install --immutable
+yarn dev
+```
+
+On Windows networks that route external traffic through an automatic (PAC)
+proxy, use `yarn.cmd dev:windows` instead. The launcher resolves the current
+Windows proxy for GitHub, Figma and Google, enables Node's environment proxy
+support and Windows certificate store, and keeps locally bypassed Jira/JFrog hosts direct. The configured
+proxy service must be running. This launcher requires Node 24.5+ or 22.21+;
+`yarn dev` remains available for other environments.
+
+GitHub Packages requires `YARN_NPM_AUTH_TOKEN` with `read:packages` and SSO
+authorization for `quartzds`. Set the variable locally before installing;
+never store its value in the repository. Yarn does not read the npm user token automatically.
+On Windows, use `yarn.cmd` if PowerShell blocks `yarn.ps1`.
+
+The UI runs on http://127.0.0.1:5173 and the API on port 4179.
+If the UI port is occupied, Vite reports the available port it selected.
+Configure integrations in `.env` using `.env.example` as the reference.
+Keep credentials outside version control. Any relative credential-file path
+must resolve from this project root.
+
+## Validate
+
+```sh
+yarn test
+yarn build
+```
+
+The build is generated in `dist/`. Deploy the frontend together with the API,
+or configure your host to forward `/api` requests to the server.
+
+## Structure
+
+```text
+src/                 Dashboard UI, components and metric calculations
+server/              Read-only integration API, connectors and their tests
+docs/quartz/         Imported Quartz reference documents, grouped by topic
+index.html           Vite entry point
+vite.config.js       Icon asset resolution and local API proxy
+.env.example         Integration configuration template
+scripts/             Local development launchers
+yarn.lock            Locked application dependencies
+LICENSES/            Retained license texts
+```
+
+Tests remain beside the code they cover. Imported references are not part of
+the build; see [docs/quartz/README.md](docs/quartz/README.md).
+
+## Agents and skills
+
+VS Code discovers Quartz Orchestrator, Designer, Developer and Reviewer from
+`.github/agents/`. Their specialized skills and reference resources are in
+`.github/skills/`; the legacy `qds` router is optional. Imported flat copies
+remain in `docs/quartz/` for provenance, not agent discovery.
+
+Reference versions must be checked against the installed packages. A cached
+API or icon reference is not proof of support in a different release.
+
+Quartz Core `1.1.0-beta.1` is pinned under the `@quartzds/core-next` alias for native
+table sorting. Brand assets use SE tokens `1.1.2`, Core icons `1.1.0` and General
+icons `1.1.1`.
+
+## Migration backup
+
+The pre-migration archive is in the parent directory:
+`core-foundations-dashboard-before-standalone-20261106-175020.zip`.
+It contains source files, references and local configuration, including `.env`.
+Treat it as sensitive. Dependencies, generated builds and `.git` are excluded;
+Git history remains in this project. No remote repository was changed.

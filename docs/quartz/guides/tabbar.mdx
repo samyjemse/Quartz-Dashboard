@@ -1,0 +1,281 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+intent: Use
+
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+
+# Content overview
+summary:
+  Detailed guide to checkbox properties, covering text, checked state,
+  indeterminate, disabled, inline layout, required, and size variations.
+answersTo:
+  - What properties are available for checkboxes?
+  - How do I set checkbox text?
+  - How do I control checkbox checked state?
+  - What is the indeterminate state?
+  - How do I disable a checkbox?
+  - What is the inline property used for?
+  - How do I mark a checkbox as required?
+topics:
+  - Checkbox properties
+  - Text labels
+  - Checked state
+  - Indeterminate state
+  - Disabled state
+  - Inline layout
+  - Size variations
+---
+
+import { TwoCols } from '@site/src/Columns'
+import { Careful, Do, Dont, Example } from '@site/src/DoDont'
+import StencilApiTable from '@site/src/StencilApiTable'
+import stencilDocs from '@quartzds/core/docs.json'
+
+## Available component properties
+
+<StencilApiTable
+  componentTag="qds-checkbox"
+  category="props"
+  data={stencilDocs}
+/>
+
+## Property details
+
+### Text
+
+The `text` property defines the label displayed next to the checkbox control.
+This text communicates the purpose or action associated with the checkbox to
+users.
+
+Note: The `text` property is critical for accessibility and must always carry
+meaningful content. Labels should be descriptive enough that users relying on
+assistive technologies understand the checkbox's purpose.
+
+```tsx live
+<qds-checkbox text="Check this box to consent."></qds-checkbox>
+```
+
+### Checked
+
+The `checked` attribute sets the initial checked state of the checkbox. Use this
+property to control whether the checkbox appears selected or unselected by
+default.
+
+```tsx live
+<qds-checkbox
+  text="I agree to the terms and conditions."
+  checked
+></qds-checkbox>
+```
+
+#### Usability guidelines
+
+- Pre-select checkboxes only when it reflects the expected or recommended option
+- Avoid pre-selecting checkboxes in forms unless there's a strong reason (e.g.,
+  "I agree to terms" should typically not be pre-selected)
+- Clearly communicate to users why a checkbox is pre-selected
+
+#### Accessibility guidelines
+
+- The checked state is automatically announced by screen readers
+- Ensure the state change is accompanied by clear visual feedback for all users
+
+### Indeterminate
+
+The `indeterminate` property displays a checkbox in an indeterminate (partially
+checked) state. This is useful when a checkbox controls multiple sub-options
+where only some are selected. For example:
+
+```tsx live
+<div class="qds-controls qds-related">
+  <qds-checkbox indeterminate text="Parent option"></qds-checkbox>
+  <div class="qds-controls qds-related qds-tree-indent">
+    <qds-checkbox checked text="Option 1"></qds-checkbox>
+    <qds-checkbox text="Option 2"></qds-checkbox>
+    <qds-checkbox checked text="Option 3"></qds-checkbox>
+    <qds-checkbox text="Option 4"></qds-checkbox>
+    <qds-checkbox text="Option 5"></qds-checkbox>
+  </div>
+</div>
+```
+
+### Disabled
+
+The `disabled` property prevents users from interacting with the checkbox. Use
+this when a checkbox is not applicable, or when a required condition has not
+been met.
+
+```tsx live
+<qds-checkbox text="Checkbox" disabled></qds-checkbox>
+```
+
+### Inline
+
+The `inline` property adjusts the checkbox's layout for use within inline or
+flowing content. This ensures proper vertical alignment when the checkbox
+appears alongside text or other inline elements.
+
+```tsx live
+<div class="qds-controls qds-related flex-row justify-between">
+  <qds-checkbox inline text="Remember my choice"></qds-checkbox>
+  <div class="qds-controls qds-related flex-row">
+    <qds-button importance="emphasized" text="Save"></qds-button>
+    <qds-button text="Don't save"></qds-button>
+  </div>
+</div>
+```
+
+#### Usability guidelines
+
+- Use `inline` when placing checkboxes within paragraphs, sentences, or flowing
+  text
+- The inline layout maintains consistent vertical alignment with surrounding
+  text
+- Avoid using `inline` for grouped checkbox lists; use regular block layout for
+  better scannability
+
+#### Accessibility guidelines
+
+- The inline layout doesn't affect the accessibility of the checkbox
+- Ensure the checkbox remains properly labeled and announced in inline contexts
+
+### Required
+
+Use the `required` property to mark a checkbox as mandatory in a form. This
+helps users understand that the checkbox must be checked before form submission.
+
+```tsx live
+<form class="qds-controls qds-related">
+  <qds-checkbox required text="I agree to the terms"></qds-checkbox>
+  <qds-button text="Submit"></qds-button>
+</form>
+```
+
+### CheckboxOnly
+
+Use the `checkboxOnly` property to hide the text label while maintaining the
+checkbox's functionality. This is useful in layouts with limited space, where
+only the checkbox control is needed visually.
+
+:::important
+
+The `text` property must still be provided even when `checkboxOnly` is enabled,
+as it is used as the `aria-label` for accessibility purposes.
+
+:::
+
+```tsx live
+<qds-checkbox text="CheckboxOnly" checkboxOnly></qds-checkbox>
+```
+
+#### Usability guidelines
+
+- Use `checkboxOnly` when space is limited, such as in compact lists or tables
+- Ensure there is sufficient context for users to understand the purpose of the
+  checkbox without visible text
+- Combine with tooltips or adjacent labels if the meaning is unclear from
+  context alone
+
+#### Accessibility guidelines
+
+- Always provide descriptive `text` content that clearly describes the
+  checkbox's purpose, even when visually hidden
+- The hidden text serves as the `aria-label` for screen reader users, so it must
+  be meaningful and contextually appropriate
+- Consider the visual layout to ensure keyboard navigation remains intuitive for
+  all users
+
+### Size
+
+Checkboxes follow the transversal [Control size][size-principle] principles. The
+checkbox component adapts to different sizes to match the scale and context of
+your layout. Use the default size unless your design requires a specific
+context.
+
+```tsx live
+<div class="qds-controls qds-related">
+  <qds-checkbox text="Checkbox" size="small"></qds-checkbox>
+  <qds-checkbox text="Checkbox" size="standard"></qds-checkbox>
+  <qds-checkbox text="Checkbox" size="large"></qds-checkbox>
+</div>
+```
+
+#### Usability guidelines
+
+- Use the standard size for most applications and form layouts
+- Maintain consistent sizing across related checkbox lists for visual coherence
+- Ensure checkboxes are large enough to be easily clickable on all devices,
+  especially mobile
+
+#### Accessibility guidelines
+
+- Regardless of size, checkboxes must meet minimum touch target sizes (typically
+  44×44 pixels) for accessibility
+- Ensure text labels are properly scaled with the checkbox size for readability
+
+## Themes and responsiveness
+
+Quartz offers different modes to customize the component’s appearance:
+
+- two collections with four modes for different **platforms**
+- two modes for **themes**.
+
+:::tip Figma tip
+
+In Figma, the mode change is done via the Apply variable mode icon button within
+the Appearance section in the right-hand panel:
+
+![](figma-tip-variable-mode.webp)
+
+:::
+
+### Platforms
+
+Quartz offers distinct desktop and mobile versions of its components for
+improved accessibility and usability. The differences include: spacing, gaps,
+padding, font sizes, trigger sizes, etc.
+
+<TwoCols>
+  
+<Example chipText='Smartphone • 320–767px' chipIcon='mobile-phone' contentClassName="qds-platform-mobile" theme="light">
+
+![](https://placehold.co/322x200/webp?text=Smartphone%0Acode%20example)
+
+</Example>
+
+<Example chipText='Desktop • > 1280px' chipIcon='laptop-front' theme="light">
+
+![](https://placehold.co/322x200/webp?text=Desktop%0Acode%20example)
+
+</Example>
+
+</TwoCols>
+
+### Themes
+
+Quartz components are available in both Light and Dark mode for all their
+variants.
+
+<TwoCols>
+
+<Example chipText='Light'  chipIcon='sun' theme="light">
+
+![](https://placehold.co/322x200/webp?text=Light%20theme%0Acode%20example)
+
+</Example>
+
+<Example chipText='Dark'  chipIcon='moon' theme="dark">
+
+![](https://placehold.co/322x200/black/gray/webp?text=Dark%20theme%0Acode%20example)
+
+</Example>
+
+</TwoCols>
+
+[size-principle]: /learn/design-essentials/controls#size/

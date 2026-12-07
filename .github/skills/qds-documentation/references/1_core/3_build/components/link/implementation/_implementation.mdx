@@ -1,0 +1,110 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Writing settings
+intent: Use
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+
+# Content overview
+summary:
+  Implementation guide for the Link component, covering importing, API reference
+  for events and methods, and customization tips for inline and standalone
+  links.
+answersTo:
+  - How do I import the Link component?
+  - What events do Link components emit?
+  - What methods are available for Link components?
+  - How do I set a custom width for standalone links?
+  - How do I indicate external links?
+  - What are implementation tips for Link components?
+topics:
+  - Link importing
+  - Events API
+  - Methods API
+  - Inline links
+  - Standalone links
+  - Custom width
+  - External links
+---
+
+import CherryPickComponent from '@site/src/CherryPickComponent'
+import stencilDocs from '@quartzds/core/docs.json'
+import StencilApiTable from '@site/src/StencilApiTable'
+
+## Inline link
+
+### Importing
+
+<CherryPickComponent component="inlinelink"></CherryPickComponent>
+
+### API
+
+#### Events
+
+<StencilApiTable
+  componentTag="qds-inline-link"
+  category="events"
+  data={stencilDocs}
+/>
+
+#### Methods
+
+<StencilApiTable
+  componentTag="qds-inline-link"
+  category="methods"
+  data={stencilDocs}
+/>
+
+### Implementation tips
+
+Use `rel="external"` for links that open in a new tab or navigate to an external
+site. This signals that behavior to users and assistive technologies.
+
+## Standalone link
+
+### Importing
+
+<CherryPickComponent component="standalonelink"></CherryPickComponent>
+
+### API
+
+#### Events
+
+<StencilApiTable
+  componentTag="qds-standalone-link"
+  category="events"
+  data={stencilDocs}
+/>
+
+#### Methods
+
+<StencilApiTable
+  componentTag="qds-standalone-link"
+  category="methods"
+  data={stencilDocs}
+/>
+
+### Custom width
+
+By default, links size themselves to fit their content. Use the `width` CSS
+property as you usually do to set a custom width.
+
+For example, you can use the `w-full` or `flex-1` utility classes from our
+[Tailwind preset](/build/installation/web-platform-setup#install-tailwind):
+
+```jsx live
+<div class="qds-controls qds-unrelated">
+  <qds-button text="Default fitting behavior"></qds-button>
+  <qds-button text="Full width" class="w-full"></qds-button>
+  <div class="qds-controls qds-related flex-row w-full">
+    <qds-button class="flex-1" text="Flex"></qds-button>
+    <qds-button class="flex-1" text="Layout"></qds-button>
+    <qds-button class="flex-1" text="Buttons"></qds-button>
+  </div>
+</div>
+```

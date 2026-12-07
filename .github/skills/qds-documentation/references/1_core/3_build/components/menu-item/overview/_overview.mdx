@@ -1,0 +1,327 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Writing settings
+intent: Discover
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+
+# Content overview
+summary:
+  The menu item component is used for navigation or command menus, often within
+  dropdowns or submenus. This overview covers its anatomy, usage guidelines,
+  design best practices, and writing recommendations.
+answersTo:
+  - What is the purpose of the menu item component?
+  - When should I use a menu item vs. a list item or action item?
+  - What are the key elements of the menu item anatomy?
+  - What are the design guidelines for maintaining consistency in menu items?
+  - How should I write labels for menu items to ensure clarity and usability?
+  - What are the best practices for using icons in menu items?
+  - How do I handle long menu item labels that exceed the available space?
+topics:
+  - Menu item usage and purpose
+  - Menu item vs. list item vs. action item
+  - Anatomy of the menu item component
+  - Design guidelines for consistency and alignment
+  - Writing guidelines for menu item labels
+  - Icon usage and best practices
+  - Handling label truncation and tooltips
+---
+
+import { TwoCols } from '@site/src/Columns'
+import { Careful, Do, Dont, Example } from '@site/src/DoDont'
+import StorybookComponentPreview from '@site/src/StorybookComponentPreview'
+
+> A menu item is a selectable option within a menu. The component allows the
+> user to navigate through submenu items, or open a different page (within the
+> same website).
+
+<StorybookComponentPreview
+  component="menuitem"
+  story="menu-item"
+></StorybookComponentPreview>
+
+## General usage
+
+### When to use
+
+In Quartz, the menu item appears in two instances:
+
+#### The menu
+
+This is the main navigational element, higher up in the UI design hierarchy.
+
+Use the menu to:
+
+- activate (or de-activate) options in a dropdown menu in a customization panel
+- allow navigating to a different page
+
+#### The submenu
+
+The subordinate element that appears within the main menu.
+
+Use the submenu to:
+
+- create a hierarchy in a dropdown menu
+- nest submenu panels in order to divide the content
+
+### Common mistakes
+
+<TwoCols>
+
+<div>
+
+#### Menu item vs. list item
+
+Menu items are used for navigation or command menus. They often appear in a
+distinct interaction pattern (e.g. a dropdown). Use list items to present data,
+or organized content.
+
+</div>
+
+<div>
+
+#### Menu item vs. action item
+
+If the user needs to open another menu, use the menu item. If the action is
+solely related to a specific item, and isn’t intended for navigation, use the
+action item.
+
+</div>
+
+</TwoCols>
+
+## Anatomy
+
+Each Quartz component is built on the atomic design approach. Elements
+highlighted refer to nested components that come from Quartz Open.
+
+<figure className="qds-main-subsection qds-theme-light">
+
+![](anatomy.webp)
+
+<figcaption>Anatomy of the `qds-menu-item` component</figcaption>
+</figure>
+
+1. Container
+2. Icon (optional)
+3. Title
+4. Action icon (optional)
+5. Focus ring
+6. Shortcut (optional)
+7. Active icon
+
+## Guidelines
+
+:::info Images may not match actual Quartz components
+
+The guidelines demonstrate recommended and discouraged practices concerning the
+use of a component. They shouldn’t be viewed as templates.
+
+:::
+
+### Design guidelines
+
+#### Maintain consistent sizing
+
+Keep your menu items the same size. This ensures visual harmony and provides a
+consistent reading experience.
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-maintain-sizing-consistency.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-maintain-sizing-consistency.webp)
+
+</Do>
+
+</TwoCols>
+
+#### Keep items aligned
+
+Consistent alignment of all elements - icons, checkboxes, text - ensures visual
+harmony and an easier reading experience.
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-keep-items-aligned.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-keep-items-aligned.webp)
+
+</Do>
+
+</TwoCols>
+
+#### Use appropriate icons
+
+Clear, familiar iconography is important to help represent the purpose and
+result of the action. Avoid abstract, gimmicky icons to minimize the risk of
+confusion.
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-use-appropriate-icons.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-use-appropriate-icons.webp)
+
+</Do>
+
+</TwoCols>
+
+<TwoCols>
+
+<div>
+
+#### Truncate with tooltips
+
+Your menu labels should be short (one to three words max). If the label does
+exceed a certain length, apply truncation with an ellipsis (“...”). A tooltip
+will display the full text on hover, in focus states, and for the long press on
+mobile.
+
+:::info
+
+The tooltip has set default behavior. It should be placed according to the
+component's position.
+
+:::
+
+</div>
+
+<Example theme="light">
+
+![](neutral-truncate-with-tooltips.webp)
+
+</Example>
+
+</TwoCols>
+
+<TwoCols>
+
+<div>
+
+#### Use in dropdown menu only
+
+Menu items should only be used in lists within a dropdown menu. They shouldn’t
+function as standalone elements.
+
+</div>
+
+<Example theme="light">
+
+![](neutral-use-in-dropdown-menu-only.webp)
+
+</Example>
+
+</TwoCols>
+
+### Writing guidlines
+
+Make sure to review the general guidelines for **Writing for User Interface.**
+
+#### Keep it short
+
+Single words or simple phrases should be enough for most menu labels. Whenever
+possible, avoid full sentences or long, compound phrases.
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-keep-it-short.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-keep-it-short.webp)
+
+</Do>
+
+</TwoCols>
+
+#### Keep it simple
+
+Your labels should be clear, concise and easy to understand. Go for plain
+language (like “get” instead of “obtain”). Avoid jargon, acronyms, idioms or
+phrasal verbs.
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-keep-it-simple.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-keep-it-simple.webp)
+
+</Do>
+
+</TwoCols>
+
+<TwoCols>
+
+<div>
+
+#### Keep it consistent
+
+Make sure that you write menu labels that are consistent grammatically. If you
+use a noun for one label, use nouns for all of them.
+
+</div>
+
+<Dont theme="light">
+
+![](dont-keep-it-consistent.webp)
+
+</Dont>
+
+</TwoCols>
+
+#### Use sentence case
+
+To maintain consistency, accessibility, and readability, we recommend writing
+all menu item labels in sentence case (“Buy now”) rather than title case (“Buy
+Now”).
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-use-sentence-case.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-use-sentence-case.webp)
+
+</Do>
+
+</TwoCols>

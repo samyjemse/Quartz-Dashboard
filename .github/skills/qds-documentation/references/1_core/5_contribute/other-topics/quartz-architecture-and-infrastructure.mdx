@@ -1,0 +1,1619 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: Quartz architecture and infrastructure
+
+# Writing settings
+intent: Learn
+voice: Authoritative
+tone: Formal
+density: Detailed
+audience: Expert
+
+# Content overview
+summary:
+  Understand how Quartz is architected across system layers, Figma spaces,
+  GitHub infrastructure, brand assets, documentation pipelines, and publishing
+  workflows.
+answersTo:
+  - What are the architectural principles of Quartz?
+  - How is Quartz organized into layers?
+  - What is the multi-tiered approach in Quartz?
+  - How does Quartz ensure consistency and flexibility?
+  - What are the roles of Core, Prisms, and Facets in Quartz?
+  - How are Figma and GitHub used in Quartz?
+  - What are the advanced technical workflows in Quartz?
+topics:
+  - Quartz architecture
+  - Multi-tiered approach
+  - Core foundations
+  - Prisms foundations
+  - Facets
+  - Figma workflows
+  - GitHub workflows
+---
+
+import IconHeader from '@site/src/IconHeader'
+
+<IconHeader icon="compasses">
+
+# Quartz architecture and infrastructure
+
+A comprehensive overview of the Quartz design system's architecture.
+
+</IconHeader>
+
+Quartz is built around foundational architectural principles applied through the
+entire system. Although they're classical software engineering principles, we
+apply them to other domains as well, creating a consistent "framework" for
+managing the various complexities of a large-scale design system.
+
+This page first explain those abstract architectural principles, then describes
+how they're applied to the different areas of the design system: Figma, GitHub
+Cloud, and GitHub Enterprise. Finally, a few advanced technical workflows going
+through multiple spaces are also described.
+
+There are many diagrams illustrating along these lines. The following symbols
+are used consistently accross the diagrams:
+
+| Symbol | Definition                                                                                                                                          |
+| ------ | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 🔒     | This asset is **private/internal**. It can be accessed only by Schneider Electric's employees and contractors.                                      |
+| 👤     | This asset has **customized** access (selected persons or teams)                                                                                    |
+| 🌐     | This asset is **public**. It can be accessed by anyone on the Internet.                                                                             |
+| 🔒/🌐  | Some elements of the assets are private, some others are public—this happens because this page remains high-level and do not disclose every detail. |
+
+Additional symbols are explained just before they're used.
+
+## System architecture
+
+Quartz Open architecture has two major goals:
+
+- provide an answer to the conflicting needs of **company-wide consistency** and
+  **product-level flexibility**
+- ensure the system can reach a **very large scale** without breaking its
+  foundations
+
+### Multi-tiered approach
+
+Quartz borrows the multi-tier architectural principles from software
+engineering. This a long-proven architectural concept that address the
+scalability and flexibility challenges.
+
+Quartz architecture is organized around the following layers:
+
+```mermaid
+block
+
+classDef label fill:none,stroke:none,font-family:Nunito,font-weight:bold
+classDef facet fill:#008029,stroke:none,color:white,font-weight:normal
+classDef prism fill:#005C1E,stroke:none,color:white,font-weight:normal
+classDef core fill:#003310,stroke:none,color:white,font-weight:normal
+
+columns 5
+
+Facets facet1("Facet") facet2("Facet") facet3("Facet") facet4("Facet")
+Prisms prism1("Prism foundations"):2 prism2("Prism foundations"):2
+Core core("Core foundations"):4
+
+class Facets,Prisms,Core label
+class core core
+class prism1,prism2 prism
+class facet1,facet2,facet3,facet4 facet
+```
+
+- the _Core_ layer provides the **universal foudations** that applies to the
+  entire system (guidelines, components and patterns)
+- the _Prisms_ layer provides **product-type foundations** that applies to large
+  sets of products (navigation patterns, common components and patterns)
+- the _Facets_ layer mutualize the **business expertise** shared by small groups
+  of products (specialized guidelines, components and patterns)
+
+This approach improves **consistency** in the following ways:
+
+- the _Core foundations_ are used by all products
+- the _Prism foundations_ are used by large amount of products
+- the system is the _single source of truth_
+
+It also provides **flexibility** in the following ways:
+
+- the _Prism foundations_ are a first level of specialization
+- the _Facets_ are easy to contribute
+- the whole system is _brand-agnostic_ (see further)
+
+### Architectural principles
+
+This multi-tiered approach is foundational to every aspect of the system, as
+described in the following sections.
+
+#### Scope
+
+```mermaid
+block
+
+classDef label fill:none,stroke:none,font-family:Nunito,font-weight:bold
+classDef facet fill:#008029,stroke:none,color:white,font-weight:normal
+classDef prism fill:#005C1E,stroke:none,color:white,font-weight:normal
+classDef core fill:#003310,stroke:none,color:white,font-weight:normal
+
+columns 5
+
+Narrow facet1("Facet") facet2("Facet") facet3("Facet") facet4("Facet")
+space prism1("Prism foundations"):2 prism2("Prism foundations"):2
+Global core("Core foundations"):4
+Global-->Narrow
+
+class Global,Narrow label
+class core core
+class prism1,prism2 prism
+class facet1,facet2,facet3,facet4 facet
+```
+
+#### Content orientation
+
+```mermaid
+block
+
+classDef label fill:none,stroke:none,font-family:Nunito,font-weight:bold
+classDef facet fill:#008029,stroke:none,color:white,font-weight:normal
+classDef prism fill:#005C1E,stroke:none,color:white,font-weight:normal
+classDef core fill:#003310,stroke:none,color:white,font-weight:normal
+
+columns 5
+
+UX facet1("Facet") facet2("Facet") facet3("Facet") facet4("Facet")
+space prism1("Prism foundations"):2 prism2("Prism foundations"):2
+UI core("Core foundations"):4
+UI-->UX
+
+class UI,UX label
+class core core
+class prism1,prism2 prism
+class facet1,facet2,facet3,facet4 facet
+```
+
+#### Dependencies
+
+```mermaid
+block
+
+classDef facet fill:#008029,stroke:none,color:white,font-weight:normal
+classDef prism fill:#005C1E,stroke:none,color:white,font-weight:normal
+classDef core fill:#003310,stroke:none,color:white,font-weight:normal
+
+columns 4
+
+facet1("Facet") facet2("Facet") facet3("Facet") facet4("Facet")
+space:4
+prism1("Prism foundations"):2 prism2("Prism foundations"):2
+space:4
+core("Core foundations"):4
+
+facet1 -- "builds on top of" --> prism1
+facet2 --> prism1
+facet3 --> prism2
+facet4 --> prism2
+
+prism1 -- "builds on top of" --> core
+prism2 --> core
+
+class core core
+class prism1,prism2 prism
+class facet1,facet2,facet3,facet4 facet
+```
+
+#### Decoupled lifecycles
+
+```mermaid
+block
+
+classDef label fill:none,stroke:none,font-family:Nunito,font-weight:bold
+classDef facet fill:#008029,stroke:none,color:white,font-weight:normal
+classDef prism fill:#005C1E,stroke:none,color:white,font-weight:normal
+classDef core fill:#003310,stroke:none,color:white,font-weight:normal
+
+columns 5
+
+Fast("Fast ➰➰➰➰➰") facet1("Facet") facet2("Facet") facet3("Facet") facet4("Facet")
+Slow("Slow ➰➰➰") prism1("Prism foundations"):2 prism2("Prism foundations"):2
+Slower("Slower ➰➰") core("Core foundations"):4
+
+class Fast,Slow,Slower label
+class core core
+class prism1,prism2 prism
+class facet1,facet2,facet3,facet4 facet
+```
+
+#### Quality assurance
+
+```mermaid
+block
+
+classDef label fill:none,stroke:none,font-family:Nunito,font-weight:bold
+classDef facet fill:#008029,stroke:none,color:white,font-weight:normal
+classDef prism fill:#005C1E,stroke:none,color:white,font-weight:normal
+classDef core fill:#003310,stroke:none,color:white,font-weight:normal
+
+columns 5
+
+Standard facet1("Facet") facet2("Facet") facet3("Facet") facet4("Facet")
+space prism1("Prism foundations"):2 prism2("Prism foundations"):2
+Highest core("Core foundations"):4
+Highest-->Standard
+
+class Standard,Highest label
+class core core
+class prism1,prism2 prism
+class facet1,facet2,facet3,facet4 facet
+```
+
+#### Ownership
+
+```mermaid
+block
+
+classDef label fill:none,stroke:none,font-family:Nunito,font-weight:bold
+classDef facet fill:#008029,stroke:none,color:white,font-weight:normal
+classDef prism fill:#005C1E,stroke:none,color:white,font-weight:normal
+classDef core fill:#003310,stroke:none,color:white,font-weight:normal
+
+columns 5
+
+Facets("Facet teams") facet1("Facet") facet2("Facet") facet3("Facet") facet4("Facet")
+Prisms("Prism teams") prism1("Prism foundations"):2 prism2("Prism foundations"):2
+Core("Core team") core("Core foundations"):4
+
+class Facets,Prisms,Core label
+class core core
+class prism1,prism2 prism
+class facet1,facet2,facet3,facet4 facet
+```
+
+#### Documentation
+
+Documentation is implemented as a unified website for the whole system. Its
+navigation reflects the multi-tiered architecture:
+
+- _Prisms_ are top-level areas (navigation level 1)
+- _Facets_ have a dedicated space inside their hosting _Prism_ (navigation
+  level 2)
+- _Core_ is the default area and also provides system-wide content
+
+#### Brands
+
+Brands are **decoupled** from the rest of the system and provide several assets.
+Other modules of the system depends on them to display properly.
+
+This provide several benefits:
+
+- We can open source the _Generic brand_ (a fake brand identity) for external
+  users to be able to use the system, and keep _other Schneider Electric's owned
+  brands_ private to protect their copyright and identity.
+- External users of the system can create their own brand package without having
+  to rebuild any other part of the system.
+- This ease the creation of _white labelled_ digital products that customers can
+  customize with their own identity.
+
+Brand packages must provide at least _Design tokens_ and a _Core icon library_,
+as they are required to make the rest of the system display properly. Everything
+else is optional:
+
+```mermaid
+block
+
+classDef label fill:none,stroke:none,color:white,font-family:Nunito,font-weight:bold
+classDef repo fill:#0075A3,stroke:none,color:white,font-weight:normal
+classDef mandatory fill:#005C80,stroke:none,color:white,font-weight:normal
+classDef optional fill:none,stroke:white,stroke-dasharray:8 4,color:white,font-weight:normal
+
+columns 3
+
+block:generic
+  columns 1
+  brand_generic("Generic brand")
+  generic_tokens("Design tokens")
+  generic_icons_core("Core icon library")
+  space
+  space
+  space
+end
+
+block:se
+  columns 1
+  brand_se("SE brand")
+  se_tokens("Design tokens")
+  se_icons_core("Core icon library")
+  se_icons_general("General icon library")
+  se_fonts("Fonts")
+  se_assets("Assets")
+end
+
+block:other
+  columns 1
+  brand_others("Other brands")
+  other_tokens("Design tokens")
+  other_icons_core("Core icon library")
+  other_icons_general("Another icon library")
+  space
+  other_assets("Assets")
+end
+
+class brand_generic,brand_se,brand_others label
+class generic,se,other repo
+class generic_tokens,generic_icons_core,se_tokens,se_icons_core,other_tokens,other_icons_core mandatory
+class se_icons_general,se_fonts,se_assets,other_icons_general,other_assets optional
+```
+
+## Figma space
+
+The Figma space organization reflects the architectural principles described
+before, integrating into the Schneider Electric's private _Figma Enterprise_
+space.
+
+:::note Figma assets are all 🔒 Private
+
+As of now, all Figma assets are only available to Schneider Electric employees
+and contractors.
+
+This may change in the future, when we have a clear publication strategy with
+the outside world.
+
+:::
+
+### Visual glossary
+
+```mermaid
+flowchart LR
+
+classDef hidden display:none
+
+subgraph team["A **Figma team**"]
+  space1:::hidden
+  subgraph project1["A **Figma Project**"]
+    file1("A **Figma file**")
+  end
+end
+
+subgraph se-libs["**Global SE Figma space**"]
+  space2:::hidden
+  lib1(["A **component library**"])
+end
+
+space1 ~~~ space2
+file1 -. publishes .-> lib1
+```
+
+| Shape                      | Meaning               | Definition                                                     |
+| -------------------------- | --------------------- | -------------------------------------------------------------- |
+| **Purple rectangle**       | **Team**              | The first level in Figma organizational hierarchy              |
+|                            | **Project**           | The second level in Figma hierarchy                            |
+| **Blue rectangle**         | **File**              | The smallest unit of content in Figma hierarchy.               |
+| **Blue pill**              | **Component library** | A component library that can be used in other Figma files.     |
+| **Arrow**<br/>A → B        | **Dependency**        | A dependency relationship: A requires B to perform its duties. |
+| **Dashed arrow**<br/>A ⇢ B | **Production**        | A publication relationship: A produces and publishes B.        |
+
+### Overview
+
+All Figma assets related to Quartz live in the _Quartz workspace_. The teams
+organization reflect the architectural principles described before:
+
+```mermaid
+flowchart TD
+
+classDef area fill:#C9B6D438, stroke:#7A3898, color:#7A3898
+
+team-core[👤 Core team]:::area
+team-websites[👤 Websites team]:::area
+team-apps[👤 Applications team]:::area
+team-brand-se[👤 SE brand]:::area
+team-brand-other[👤 Other brands...]:::area
+team-brand-generic[👤 Generic brand]:::area
+team-docs[👤 Documentation team]:::area
+subgraph team-public["🔒 Quartz Design System"]
+  public-core[Core]:::area
+  public-websites[Websites]:::area
+  public-apps[Applications]:::area
+  public-brand-se[SE brand]:::area
+  public-brand-other[Other brands...]:::area
+
+  public-websites & public-apps --> public-core --> public-brand-se
+end
+
+team-apps -.-> public-apps
+team-websites -.-> public-websites
+team-core -..-> public-core
+team-brand-se -...-> public-brand-se
+team-brand-other -...-> public-brand-other
+```
+
+:::todo Figma organization needs review
+
+This organization has to be reviewed and approved by all the design leads.
+
+:::
+
+#### Teams
+
+| Team                     | Visibility                       | Description                                                                                                  |
+| ------------------------ | -------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| **Quartz Design System** | 🔒 Internal                      | The space in which all assets are published for designers to consume.                                        |
+| **Core team**            | 👤 Core owners and contributors  | The space in which the Core prism and facets teams can organize, explore and iterate on design.              |
+| **Applications team**    | 👤 Prism owners and contributors | The space in which the Applications prism and facets teams can organize, explore and iterate on design.      |
+| **Websites team**        | 👤 Prism owners and contributors | The space in which the Websites prism and facets teams can organize, explore and iterate on design.          |
+| **Documentation team**   | 👤 All contributors              | The centralized space to work on documentation content and assets that will be exported to the docs website. |
+| **Brand teams**          | 👤 Brand owners and contributors | The space in which a brand team can organize, explore and iterate on design.                                 |
+
+### Quartz Design System space
+
+This space contains all the assets that are published for designers to consume.
+It reflects the architectural principles described before:
+
+```mermaid
+flowchart TB
+
+templates(Quartz design templates)
+
+subgraph core[Core]
+  core-lib(["Core | Foundations"])
+  core-facet1(["Core | Facet1"])
+  core-facet2(["Core | Facet..."])
+end
+
+subgraph websites[Websites]
+  websites-lib(["Websites | Foundations"])
+  websites-facet1(["Websites | Facet1"])
+  websites-facet2(["Websites | Facet..."])
+end
+
+subgraph applications[Applications]
+  applications-lib(["Applications | Foundations"])
+  applications-facet1(["Applications | Facet1"])
+  applications-facet2(["Applications | Facet..."])
+end
+
+subgraph brand-se[SE Brand]
+  se-assets(["SE | Assets"])
+  se-icons-general(["SE | General icons"])
+end
+
+subgraph brand-other[Other Brand]
+  other-assets(["_Brand_ | Assets"])
+  other-icons-general(["_Brand_ | General icons"])
+end
+
+templates --> websites & applications & core
+websites & applications --> core
+core --> brand-se
+core -. optionally .-> brand-other
+```
+
+#### Quartz design templates
+
+The _Quartz design templates_ file is a unified view of all the components and
+patterns available in the whole system. Designers can use it as a portal to
+explore everything that's available, as well as copy/paste read-to-use examples
+(a.k.a. _templates_).
+
+#### Core libraries
+
+The _Core libraries_ space contains the libraries that can be used to build any
+digital product:
+
+| File                    | Description                                                                             |
+| ----------------------- | --------------------------------------------------------------------------------------- |
+| **Core \| Foundations** | The Core foundations library, containing essential components for all digital products. |
+| **Core \| _Facet..._**  | Optional facet libraries containing additional components for all digital products.     |
+
+#### Websites libraries
+
+The _Websites libraries_ space contains the libraries that can be used to build
+any digital product:
+
+| File                        | Description                                                                         |
+| --------------------------- | ----------------------------------------------------------------------------------- |
+| **Websites \| Foundations** | The Websites foundations library, containing essential components for all websites. |
+| **Websites \| _Facet..._**  | Optional facet libraries containing additional components for websites.             |
+
+#### Applications libraries
+
+The _Applications libraries_ space contains the libraries that can be used to
+build any digital product:
+
+| File                            | Description                                                                                 |
+| ------------------------------- | ------------------------------------------------------------------------------------------- |
+| **Applications \| Foundations** | The Applications foundations library, containing essential components for all applications. |
+| **Applications \| _Facet..._**  | Optional facet libraries containing additional components for applications.                 |
+
+### Core team space
+
+The Core team space is the workspace used by the core team and contributors to
+build core libraries:
+
+```mermaid
+flowchart LR
+
+classDef area fill:#C9B6D438, stroke:#7A3898, color:#7A3898
+
+subgraph team-core[👤 Core team]
+  core-pm[Product management]:::area
+  core-foundations[Foundations]:::area
+  core-facet1["Facet > Facet1"]:::area
+  core-facet2["Facet > ..."]:::area
+end
+
+subgraph team-public["🔒 Quartz Design System"]
+  subgraph public-core[Core]
+    public-core-lib(["Core | Foundations"])
+    public-core-facet1(["Core | Facet1"])
+    public-core-facet2(["Core | Facet..."])
+  end
+end
+
+core-foundations -.-> public-core-lib
+core-facet1 -.-> public-core-facet1
+core-facet2 -.-> public-core-facet2
+```
+
+| Project                | Description                                                        |
+| ---------------------- | ------------------------------------------------------------------ |
+| **Product management** | Product management presentations, diagrams, boards, etc.           |
+| **Foundations**        | A space to explore and draft foundational components and patterns. |
+| **Facet > ...**        | Spaces for individual facets.                                      |
+
+### Prism teams spaces
+
+The Prism teams spaces follow the same organisation as the Core team space.
+
+### Brand teams spaces
+
+The brand teams spaces are workspaces used by their respective maintainers and
+contributors to build the brand assets:
+
+```mermaid
+flowchart LR
+
+classDef area fill:#C9B6D438, stroke:#7A3898, color:#7A3898
+
+team-brand-generic[👤 Generic brand]:::area
+team-brand-se[👤 SE brand]:::area
+team-brand-other[👤 Other brands...]:::area
+
+subgraph team-public["🔒 Quartz Design System"]
+  public-brand-se[SE brand]:::area
+  public-brand-other[Other brands...]:::area
+end
+
+team-brand-se -.-> public-brand-se
+team-brand-other -.-> public-brand-other
+```
+
+:::important Core icon libraries are _hidden_ in team spaces
+
+_Core icons_ are a small set of mandatory icons used internally by components
+(for example, the down chevron of a drop-down button).
+
+They're **not meant to be used directly by the consumers** of these components,
+so we keep them in their respective team spaces. They're published with a
+**visibility limited to the brand team members**, so that they're the only ones
+to consume core icons inside component.
+
+:::
+
+#### SE brand space
+
+The SE brand team space is the workspace used by the Schneider Electric brand
+owners and contributors to build the SE assets:
+
+```mermaid
+flowchart LR
+
+classDef area fill:#C9B6D438, stroke:#7A3898, color:#7A3898
+
+subgraph team-brand-se[👤 SE brand]
+  se-assets["Assets"]:::area
+  se-icons["Icon libraries"]:::area
+  se-icons-core(["SE | Core icons"])
+end
+
+subgraph team-public["🔒 Quartz Design System"]
+  subgraph public-brand-se[SE brand]
+    public-se-assets(["SE | Assets"])
+    public-se-icons(["SE | General icons"])
+  end
+end
+
+se-assets -..-> public-se-assets
+se-icons -..-> public-se-icons
+se-icons -.-> se-icons-core
+```
+
+| Asset                | Type    | Description                                            |
+| -------------------- | ------- | ------------------------------------------------------ |
+| **Assets**           | Project | A space to explore and draft the brand assets.         |
+| **Icon libraries**   | Project | A space to explore and draft the brand icon libraries. |
+| **SE \| Core icons** | Library | The library of _Core icons_ for the brand.             |
+
+#### Other brand spaces
+
+The other brands spaces follow the same organisation as the SE brand space.
+
+#### Generic brand space
+
+The generic brand space only contains the **Generic | Core icons** file,
+containing the assets to generate the SVG files feeding the `generic-icons-core`
+NPM package:
+
+```mermaid
+flowchart LR
+
+subgraph figma[🔒 Figma]
+  subgraph figma-brand-generic[👤 Generic brand]
+    figma-generic-icons-core("Generic | Core icons")
+  end
+end
+
+subgraph ghc[🌐/🔒 GitHub Cloud]
+  subgraph git[🌐 brand-generic]
+    git-icons-core[icons-core]
+  end
+  subgraph ghpk[🔒 GH Packages @quartzds]
+    ghpk-icons-core([🌐 generic-icons-core])
+  end
+  git-icons-core --> ghpk-icons-core
+end
+
+figma-generic-icons-core -. Export SVGs .-> git-icons-core
+```
+
+:::important Do not publish as a Figma library
+
+This file is **not published as a Figma library**, so that no Figma user is able
+to consume these icons in the Schneider Electric environment.
+
+:::
+
+### Documentation team space
+
+The documentation team space contains draft content and assets that are exported
+to the documentation website:
+
+```mermaid
+flowchart TB
+
+subgraph figma-docs[👤 Documentation team]
+  figma-docs-core-draft["Core | Draft contents"]
+  figma-docs-websites-draft["Websites | Draft contents"]
+  figma-docs-apps-draft["Applications | Draft contents"]
+  figma-docs-assets("Graphical assets")
+
+  figma-docs-core-draft & figma-docs-websites-draft & figma-docs-apps-draft -. produces .-> figma-docs-assets
+end
+```
+
+| File                               | Description                                                                                               |
+| ---------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| **Core \| Draft contents**         | A space to explore and draft the Core foundations and facets documentation contents.                      |
+| **Websites \| Draft contents**     | A space to explore and draft the Websites foundations and facets documentation contents.                  |
+| **Applications \| Draft contents** | A space to explore and draft the Applications foundations and facets documentation contents.              |
+| **Graphical assets**               | Centralizes **all graphical assets** in one place, to easily re-export them to the documentation website. |
+
+These contents are manually exported to the documentation website repositories:
+
+```mermaid
+flowchart TB
+
+classDef area fill:#C9B6D438, stroke:#7A3898, color:#7A3898
+classDef content stroke-dasharray:8 4
+
+subgraph figma[🔒 Figma]
+  figma-docs[Documentation drafts]:::area
+end
+
+subgraph ghc[🌐/🔒 GHEC]
+  ghc-docs-source-repo[🔒 documentation-website]
+end
+
+subgraph ghc-docs-public-repo-pages[🌐/🔒 GHEC Pages]
+  ghc-public-website{{🌐 Public documentation}}
+  ghc-internal-website{{🔒 Staging + Pull Request documentation preview}}
+end
+
+subgraph int-hosting[🔒 Internal hosting]
+  int-website{{🔒 Internal documentation}}
+end
+
+figma-docs -.-> ghc-docs-source-repo
+ghc-docs-source-repo --> ghc-public-website & ghc-internal-website & int-website
+```
+
+:::note
+
+This diagram is simplified on the technical side. See the [Documentation
+publishing][docs-internal-deploy] section for an in-depth description of how
+documentation contents are technically organized and deployed.
+
+:::
+
+## GitHub Cloud infrastructure
+
+Quartz is hosted mainly on the _GitHub Enterprise Cloud_ space, which is a
+private space within the [public github.com infrastructure][github]:
+
+```mermaid
+---
+title: 🌐 github.com
+---
+flowchart TB
+
+subgraph gh["🌐 Public space"]
+  subgraph gh-org["🌐 Public organization"]
+    direction LR
+    gh-repo1("🌐 Public repository")
+    gh-repo2("🌐 Other public repos...")
+  end
+end
+
+subgraph ghc-se["🔒 SE enterprise space"]
+  subgraph ghc-qds["🔒 Quartz org. space"]
+    direction LR
+    ghc-qds-internal("🔒 An internal repository")
+    ghc-qds-public("🌐 A public repository")
+  end
+end
+```
+
+:::note
+
+We shorten its name to **GitHub Cloud** to avoid confusion with the internal
+_GitHub Enterprise Server_ on-premise platform hosted inside the SE network.
+
+:::
+
+This following sections describe the areas, repositories, and assets managed in
+this space.
+
+### Visual glossary
+
+```mermaid
+flowchart LR
+
+subgraph area1["An **abstract area** contains..."]
+  repo1("A **repository**")
+  repo2(another one)
+  repo1 -- depends on --> repo2
+end
+
+subgraph registry["An **asset registry** hosts..."]
+  asset1(["A **package**"])
+  asset2{{"A "**website**"}}
+end
+
+repo2 -. publishes .-> asset1 & asset2
+```
+
+| Shape                      | Meaning           | Definition                                                                                                     |
+| -------------------------- | ----------------- | -------------------------------------------------------------------------------------------------------------- |
+| **Purple rectangle**       | **Abstract area** | A conceptual group to help understanding the high-level organization of the system. They may exist in reality. |
+| **Blue rectangle**         | **Repository**    | A git repository containing source code or assets.                                                             |
+| **Blue pill**              | **NPM package**   | An NPM package for developers.                                                                                 |
+| **Blue angled rectangle**  | **Website**       | A website.                                                                                                     |
+| **Arrow**<br/>A → B        | **Dependency**    | A dependency relationship: A requires B to perform its duties.                                                 |
+| **Dashed arrow**<br/>A ⇢ B | **Production**    | A generation/publication relationship: A produces B.                                                           |
+
+### Overview
+
+From a high-level perspective, the GitHub Cloud space is organized into several
+abstract areas containing
+
+```mermaid
+flowchart TB
+
+classDef area fill:#C9B6D438, stroke:#7A3898, color:#7A3898
+
+subgraph libs[Component libraries]
+  direction TB
+  core[Quartz Core]:::area
+  websites[Websites prism]:::area
+  apps[Applications prism]:::area
+
+  websites --> core
+  apps --> core
+end
+
+brands[Brands]:::area
+docs[Documentation]:::area
+other[Other]:::area
+
+libs --> brands
+docs --> libs
+docs --> brands
+```
+
+| System area             | Purpose                                                                                                                              |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| **Component libraries** | The heart of the system, hosting and publishing all the components.                                                                  |
+| **Brands**              | Monorepos for all the supported brands.                                                                                              |
+| **Documentation**       | The main user documentation<br/>**Note**: see the specific chapter on [Documentation infrastructure](#documentation-infrastructure). |
+| **Other**               | Other system-wide repositories to organize work and tooling.                                                                         |
+
+### Component libraries
+
+Component libraries are the primary assets of the system, directly consumed by
+developers to build their products.
+
+#### Repositories
+
+Component libraries organization reflects the architectural principles described
+before:
+
+```mermaid
+flowchart TB
+
+subgraph core[Quartz Core]
+  direction TB
+  core-foundations(🌐 core-foundations)
+  core-data-vizualisation(🌐 core-data-vizualisation)
+  core-facets(🌐 core-...)
+
+  core-data-vizualisation --> core-foundations
+  core-facets --> core-foundations
+end
+
+subgraph websites[Websites prism]
+  direction TB
+  websites-foundations(🌐 websites-foundations)
+  web-shop(🔒 web-shop)
+  web-facets(🔒 web-...)
+
+  web-shop --> websites-foundations
+  web-facets --> websites-foundations
+end
+
+subgraph applications[Applications prism]
+  direction TB
+  applications-foundations(🌐 applications-foundations)
+  apps-advisors(🔒 apps-advisors)
+  apps-facets(🔒 app-...)
+
+  apps-advisors --> applications-foundations
+  apps-facets --> applications-foundations
+end
+
+websites --> core
+applications --> core
+```
+
+|                        | Repository                            | Visibility        | Purpose                                                                                                                                           |
+| ---------------------- | ------------------------------------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Quartz Core**        | `core-foundations`                    | 🌐 Public         | Foundational components and helper classes that can be used system-wide.                                                                          |
+|                        | `core-data-visualization`, `core-...` | 🌐 Mostly public  | Core facets, providing specialized components and helpers that can **still be used system-wide**.                                                 |
+| **Websites prism**     | `websites-foundations`                | 🌐 Public         | Foundational components and helper classes that can be used in the _Webistes_ prism scope.                                                        |
+|                        | `web-shop`, `web-...`                 | 🔒 Mostly private | Facets, providing components and helpers that can be used within their specific product scope, building on top of the `websites-foundations`.     |
+| **Applications prism** | `applications-foundations`            | 🌐 Public         | Foundational components and helper classes that can be used in the _Applications_ prism scope.                                                    |
+|                        | `apps-shop`, `apps-...`               | 🔒 Mostly private | Facets, providing components and helpers that can be used within their specific product scope, building on top of the `applications-foundations`. |
+
+#### core-foundations
+
+The `core-foundations` repository is a monorepos providing components for all
+the supported web frameworks, as well as a Storybook website demoing the
+components and patterns it provides:
+
+```mermaid
+flowchart LR
+
+classDef area fill:#C9B6D438, stroke:#7A3898, color:#7A3898
+
+subgraph git[Git monorepo]
+  git-core[core]
+  git-core-angular[core-angular]
+  git-core-react[core-react]
+  git-core-vue[core-vue]
+  git-core-storybook[core-storybook]
+end
+
+subgraph ghpk[🔒 GH Packages @quartzds]
+  ghpk-core([🌐 core])
+  ghpk-core-angular([🌐 core-angular])
+  ghpk-core-react([🌐 core-react])
+  ghpk-core-vue([🌐 core-vue])
+  ghpk-tailwind-preset([🌐 tailwind-preset])
+end
+
+subgraph ghp[🌐 GH Cloud Pages]
+  ghp-core-storybook{{🌐 Core Storybook}}
+end
+
+npm[🌐 Public NPM]:::area
+se-registry[🔒 SE internal registry]:::area
+
+ghpk -.-> npm & se-registry
+
+git-core --> ghpk-core
+git-core-angular --> ghpk-core-angular
+git-core-react --> ghpk-core-react
+git-core-vue --> ghpk-core-vue
+
+git-core-storybook --> ghp-core-storybook
+```
+
+| Asset             | Type        | Visibility | Purpose                                                                               |
+| ----------------- | ----------- | ---------- | ------------------------------------------------------------------------------------- |
+| `core`            | NPM package | 🌐 Public  | Library of Core web components and helper functions.                                  |
+| `core-angular`    | NPM package | 🌐 Public  | Wrappers of the `core` web components improving their use with the Angular framework. |
+| `core-react`      | NPM package | 🌐 Public  | Wrappers of the `core` web components improving their use with the React framework.   |
+| `core-vue`        | NPM package | 🌐 Public  | Wrappers of the `core` web components improving their use with the Vue framework.     |
+| `tailwind-preset` | NPM package | 🌐 Public  | An optional preset configuration for the Tailwind CSS framework.                      |
+| Core storybook    | Website     | 🌐 Public  | Storybook website demonstrating the `core` web components.                            |
+
+#### Prism foundations
+
+The Prism foundations repositories (`websites-foundations` and
+`applications-foundations`) follow the exact same organisation as the
+`core-foundations`.
+
+:::todo To be confirmed
+
+Prism foundations are expected to be open-source.
+
+:::
+
+#### Facet repositories
+
+Facet repositories belong to either a Prism scope or the Core scope. Depending
+on their scope and purpose, they can be either 🔒 private (prism facets) or 🌐
+public (core facets).
+
+:::todo Open to evolution
+
+Because facets must be easy to contribute to, we do not enforce any specific
+techincal architecture or platform. This may change in the future, based on
+contributor's feedback.
+
+:::
+
+### Brands
+
+Brands are standalone monorepos that hosts all the visual styles and assets that
+express their identity. In order to work properly, component libraries need to
+be paired with one of the available brands.
+
+Quartz supports any number of brands, 🌐 public or 🔒 private, as well as
+specific tooling to help generating and maintaining their assets:
+
+```mermaid
+flowchart TB
+
+classDef area fill:#C9B6D438, stroke:#7A3898, color:#7A3898
+
+libs[Component libraries]:::area
+docs[Documentation]:::area
+
+subgraph brands[Brands]
+  direction TB
+  brand-generic(🌐 brand-generic)
+  brand-se(🔒 brand-se)
+  brand-others(🔒 brand-...)
+
+  subgraph tools[Tools]
+    icon-generator(🌐 icon-generator)
+    sd-extensions(🌐 style-dictionary-extensions)
+    sync-tools(🌐 _Upcoming sync tools_)
+    storybook-helpers(🌐 _Upcoming Storybook tools_)
+  end
+
+  brand-generic --> tools
+  brand-se --> tools
+  brand-others --> tools
+end
+
+libs --> brands
+docs --> libs
+docs --> brands
+```
+
+| Repository                    | Visibility | Purpose                                                                                                            |
+| ----------------------------- | ---------- | ------------------------------------------------------------------------------------------------------------------ |
+| `brand-generic`               | 🌐 Public  | Fake example brand exposing the mandatory brand assets required to use the system.                                 |
+| `brand-se`, `brand-...`       | 🔒 Private | Real assets for various brands owned by Schneider Electric.                                                        |
+| `icon-generator`              | 🌐 Public  | A tool to transform a set of icons into multiple formats, and generate metadata to present in the brand Storybook. |
+| `style-dictionary-extensions` | 🌐 Public  | A set of Style Dictionary custom transforms and helpers to transform JSON tokens into various dev assets.          |
+| _Upcoming sync tools_         | 🌐 Public  | A set of helpers to keep brands in sync with the reference Schneider Electric repository.                          |
+| _Upcoming Storybook tools_    | 🌐 Public  | A set of components and views to help building a Storybook website for brands.                                     |
+
+#### Generic brand
+
+The `brand-generic` repository is an **🌐 open-source fake brand** demonstrating
+the minimum assets required to make the components display properly:
+
+```mermaid
+flowchart LR
+
+classDef area fill:#C9B6D438, stroke:#7A3898, color:#7A3898
+
+subgraph git[Git monorepo]
+  git-icons-core[icons-core]
+  git-tokens[tokens]
+end
+
+subgraph ghpk[🔒 GH Packages @quartzds]
+  ghpk-icons-core([🌐 generic-icons-core])
+  ghpk-tokens([🌐 generic-tokens])
+end
+
+npm[🌐 Public NPM]:::area
+se-registry[🔒 SE internal registry]:::area
+
+ghpk -. sync to .-> npm & se-registry
+
+git-icons-core --> ghpk-icons-core
+git-tokens --> ghpk-tokens
+```
+
+| Asset                | Type        | Visibility | Purpose                                                                          |
+| -------------------- | ----------- | ---------- | -------------------------------------------------------------------------------- |
+| `generic-icons-core` | NPM package | 🌐 Public  | Mandatory icons use internally by the components.                                |
+| `generic-tokens`     | NPM package | 🌐 Public  | Mandatory _design tokens_ exported into various formats (CSS, Swift, XML, etc.). |
+
+#### Schneider Electric brand
+
+The 🔒 private `brand-se` repository is providing the Schneider Electric
+identity elements:
+
+```mermaid
+flowchart LR
+
+classDef area fill:#C9B6D438, stroke:#7A3898, color:#7A3898
+
+subgraph git[Git monorepo]
+  git-assets[assets]
+  git-fonts[fonts]
+  git-icons-core[icons-core]
+  git-icons-general[icons-general]
+  git-tokens[tokens]
+  git-storybook[storybook]
+end
+
+subgraph ghpk[🔒 GH Packages @quartzds]
+  ghpk-assets([🔒 se-assets])
+  ghpk-fonts([🔒 se-fonts])
+  ghpk-icons-core([🔒 se-icons-core])
+  ghpk-icons-general([🔒 se-icons-general])
+  ghpk-tokens([🔒 se-tokens])
+end
+
+subgraph ghp[Internal GHE Pages]
+  ghp-storybook{{🔒 SE brand storybook}}
+end
+
+se-registry[🔒 SE internal registry]:::area
+
+ghpk -. sync to .-> se-registry
+
+git-assets --> ghpk-assets
+git-fonts --> ghpk-fonts
+git-icons-core --> ghpk-icons-core
+git-icons-general --> ghpk-icons-general
+git-tokens --> ghpk-tokens
+
+git-storybook -. internal sync (see further) ..-> ghp-storybook
+```
+
+| Asset              | Type        | Visibility | Purpose                                                                          |
+| ------------------ | ----------- | ---------- | -------------------------------------------------------------------------------- |
+| `se-assets`        | NPM package | 🔒 Private | Library of graphic assets (logos, illustrations) for the SE brand.               |
+| `se-fonts`         | NPM package | 🔒 Private | Library of custom fonts and related helpers for the SE brand.                    |
+| `se-icons-core`    | NPM package | 🔒 Private | Mandatory icons use internally by the components, in the SE brand style.         |
+| `se-icons-general` | NPM package | 🔒 Private | General SE icon library for digital use (beyond Quartz).                         |
+| `se-tokens`        | NPM package | 🔒 Private | Mandatory _design tokens_ exported into various formats (CSS, Swift, XML, etc.). |
+| SE brand storybook | Website     | 🔒 Private | Storybook website demonstrating the SE brand assets in this monorepo.            |
+
+:::important
+
+The `brand-se` repository is the **reference brand implementation** for the
+mandatory `tokens` and `icons-core` packages.
+
+For external consumers, the `brand-generic` is kept in sync with the latest
+changes from `brand-se`. Other brands must keep in sync as well. Helper tools
+may be provided in the future (see further).
+
+:::
+
+#### Other brands
+
+Other brands must provide at least the same assets as the _Generic brand_. They
+can also use the _SE brand_ as an example of all the assets that can be
+provided.
+
+All brands owned by Schneider Electric must be kept 🔒 private.
+
+#### Brand tools
+
+```mermaid
+flowchart LR
+
+classDef area fill:#C9B6D438, stroke:#7A3898, color:#7A3898
+
+subgraph tools[Tools]
+  git-icon-generator[icon-generator]
+  git-style-dictionary-extensions[style-dictionary-extensions]
+end
+
+subgraph ghpk[🔒 GH Packages @quartzds]
+  ghpk-icon-generator([🌐 icon-generator])
+  ghpk-style-dictionary-extensions([🌐 style-dictionary-extensions])
+end
+
+npm[🌐 Public NPM]:::area
+se-registry[🔒 SE internal registry]:::area
+
+git-icon-generator --> ghpk-icon-generator
+git-style-dictionary-extensions --> ghpk-style-dictionary-extensions
+ghpk -. sync to .-> npm & se-registry
+```
+
+| Asset                         | Type        | Visibility | Purpose                                                                                                            |
+| ----------------------------- | ----------- | ---------- | ------------------------------------------------------------------------------------------------------------------ |
+| `icon-generator`              | NPM package | 🌐 Public  | A tool to transform a set of icons into multiple formats, and generate metadata to present in the brand Storybook. |
+| `style-dictionary-extensions` | NPM package | 🌐 Public  | A set of Style Dictionary custom transforms and helpers to transform JSON tokens into various dev assets.          |
+| _Upcoming sync tools_         | NPM package | 🌐 Public  | A set of helpers to keep brands in sync with the reference Schneider Electric repository.                          |
+| _Upcoming Storybook tools_    | NPM package | 🌐 Public  | A set of components and views to help building a Storybook website for brands.                                     |
+
+### Other repositories
+
+These are general-purpose repositories without direct dependency to other
+repositories:
+
+| Repository | Visibility | Purpose                                                                       |
+| ---------- | ---------- | ----------------------------------------------------------------------------- |
+| `.github`  | 🔒 Private | GitHub configuration and project management tooling (templates, labels, etc.) |
+| `general`  | 🔒 Private | System-wide tasks and internal wiki (no code)                                 |
+| `tooling`  | 🌐 Public  | Developer and release tools common configurations (linting, etc.)             |
+
+### Access rights management
+
+Access rights are organized in a hierarchy of groups reflecting the system
+architecture, plus specialized access based on roles.
+
+:::todo This has to be reviewed and confirmed with Core developers
+
+:::
+
+## GitHub Enterprise infrastructure
+
+Schneider Electric has an internal on-premise _GitHub Enterprise Server_
+instance, accessible only to its employees and contractors.
+
+This private space is used only for the following needs:
+
+- host the _internal documentation_ contents and host the internal website
+  instances
+- mirror the private brand repositories from GitHub Cloud in order to deploy
+  their Storybook website internally
+- mirror the GitHub Cloud Packages into the internal package registry
+
+The _Advanced workflows_ sections explain these processes in depth.
+
+### Repositories
+
+| Repository                                     | Purpose                                                                                                         |
+| ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `brand-se`                                     | Mirror of its GitHub Cloud counterpart, used to [deploy the brand Storybook internally][brand-storybook-deploy] |
+| `internal-hosting-sync` <br/>(anonymized name) | Repository in charge of [deploying the internal production website][docs-internal-deploy].                      |
+
+### Access rights
+
+Because GitHub Enterprise is a specialized space, access rights are granted on a
+case-by-case basis.
+
+## Advanced workflows
+
+### NPM packages publishing
+
+The Quartz ecosystem produces many public or internal NPM packages. Depending on
+their scope, they're released in different registries:
+
+- [Public NPM registry][npmjs]: open-sourced packages
+- [Private GitHub Cloud Packages registry][ghc-packages]: private and
+  open-source packages
+- SE Internal registry: internal mirror of GitHub Cloud Packages
+
+All NPM packages are produced by repositories from the GitHub Cloud space—none
+from the GitHub Enterprise space.
+
+:::important GitHub Cloud Packages is the source of truth
+
+**All packages** are published on GitHub Cloud Packages, with the **internal
+visibility**. Other registries are partial or complete mirrors of it.
+
+:::
+
+Quartz uses [`semantic-release`][semantic-release] and
+[`multi-semantic-release`][multi-semantic-release] to publish its packages to
+the different registries. See the [Developing for Quartz > Versioning
+code][versioning] page for detailed version management workflow.
+
+#### Open-source packages
+
+Open-source packages are first published in parallel to the Public NPM registry
+and the Private GitHub Cloud Packages Registry. Then they're mirrored to the
+internal NPM registry through a scheduled sync CI script:
+
+```mermaid
+sequenceDiagram
+
+box 🔒 GitHub Cloud
+  participant ghc-repo as 🌐/🔒 Code repository
+  participant ghc-packages as 🔒 GH Packages Registry
+end
+
+participant npm as 🌐 Public NPM Registry
+
+par multi-semantic-release
+  ghc-repo ->> ghc-packages: publish package
+  ghc-repo ->> npm: publish package
+end
+
+box 🔒 GH Enterprise
+  participant ghe-sync-repo as 🔒 sync-github-packages<br/>(CI script)
+end
+
+box 🔒 Internal area
+  participant se-internal-registry as 🔒 Internal NPM registry
+end
+
+loop Scheduled sync or manual run
+  activate ghe-sync-repo
+  ghe-sync-repo ->> ghc-packages: pull latest Quartz packages
+  ghc-packages -->> ghe-sync-repo: NPM packages
+  ghe-sync-repo ->> se-internal-registry: publish new packages
+  deactivate ghe-sync-repo
+end
+```
+
+#### Private packages
+
+Private packages are published only to the Private GitHub Cloud Packages
+Registry. Then they're mirrored to the internal NPM registry through a scheduled
+sync CI script:
+
+```mermaid
+sequenceDiagram
+
+box 🔒 GitHub Cloud
+  participant ghc-repo as 🔒 Code repository
+  participant ghc-packages as 🔒 GH Packages Registry
+end
+
+ghc-repo ->> ghc-packages: publish package
+
+box 🔒 GH Enterprise
+  participant ghe-sync-repo as 🔒 sync-github-packages<br/>(CI script)
+end
+
+box 🔒 Internal area
+  participant se-internal-registry as 🔒 Internal NPM registry
+end
+
+loop Scheduled sync or manual run
+  activate ghe-sync-repo
+  ghe-sync-repo ->> ghc-packages: pull latest Quartz packages
+  ghc-packages -->> ghe-sync-repo: NPM packages
+  ghe-sync-repo ->> se-internal-registry: publish new packages
+  deactivate ghe-sync-repo
+end
+```
+
+### Documentation publishing
+
+Quartz documentation is provided for two different audiences:
+
+- public audience (the Internet)
+- internal audience (Schneider Electric employees and contractors)
+
+Because its contents do not change very often, documentation is provided as
+static websites generated by [Docusaurus][]. Static websites require a minimal
+hosting infrastructure and are also easier to secure, as they don't require a
+backend application or a database.
+
+To resolve the need for _public vs. private_ contents, we generate several
+versions of the documentation from the internal [`documentation-website`
+repository][documentation-website-repo] source code, using [special
+admonitions][visibility-admonitions] to filter out content that is only internal
+or external.
+
+Each generated version is saved to a branch then published to a specific
+hosting:
+
+| Branch name                 | Folder        | Purpose              | Published URL                              | Visibility        |
+| --------------------------- | ------------- | -------------------- | ------------------------------------------ | ----------------- |
+| `gh-pages/public/prod`      | `(root)`      | Public production    | https://quartz.se.com <br/> (external DNS) | Public            |
+| `gh-pages/internal/prod`    | `(root)`      | Internal production  | https://quartz.se.com <br/> (internal DNS) | Internal          |
+| `gh-pages/internal/staging` | `(root)`      | Private staging      | Undisclosed                                | Quartz teams only |
+|                             | `__PR-#ID__/` | Pull Request preview | Undisclosed/\_\_PR-#ID\_\_/                | Quartz teams only |
+
+:::note Acronyms
+
+To keep the diagrams simpler, the following acronyms are used:
+
+- _🌐/🔒 GHEC_: public/internal GitHub Enterprise Cloud space (e.g. github.com)
+- _🔒 GHES_: internal GitHub Enterprise Server space
+
+:::
+
+This approach adds some complexity to the infrastructure, though:
+
+```mermaid
+flowchart TB
+
+classDef area fill:#C9B6D438, stroke:#7A3898, color:#7A3898
+classDef content stroke-dasharray:8 4
+
+subgraph figma[🔒 Figma]
+  figma-docs[Documentation drafts]:::area
+end
+
+subgraph ghc[🌐/🔒 GHEC]
+  ghc-docs-source-repo[🔒 documentation-website]
+  ghc-docs-public-repo[🌐 quartzds.github.io]
+end
+
+subgraph ghc-docs-public-repo-pages[🌐/🔒 GHEC Pages]
+  ghc-public-website{{🌐 Public documentation}}
+  ghc-internal-website{{🔒 Staging + Pull Request documentation preview}}
+end
+
+subgraph ghe[🔒 GHES]
+  ghe-int-sync[🔒 internal-hosting-sync]
+end
+
+subgraph int-hosting[🔒 Internal hosting]
+  int-website{{🔒 Internal documentation}}
+end
+
+figma-docs -.-> ghc-docs-source-repo
+ghc-docs-public-repo --> ghc-public-website
+ghc-docs-source-repo -. gh-pages/public/prod<br>(scheduled sync) .-> ghc-docs-public-repo
+ghc-docs-source-repo -. gh-pages/internal/staging .-> ghc-internal-website
+ghc-docs-source-repo -. gh-pages/internal/prod<br>(scheduled sync) .-> ghe-int-sync
+ghe-int-sync --> int-website
+```
+
+#### Editing and previewing draft content
+
+Content is edited in branches of the [`documentation-website`
+repository][documentation-website-repo], locally on author's computer. By
+convention, the branch name should reflect the information architecture of the
+docs. For example: `core/build/components/qds-new-component`.
+
+When a satisfying draft is ready to be reviewed, the author opens a Pull Request
+to merge the draft branch into the `main` branch (or `next` if changes need
+review from a larger audience). A preview version for that PR is automatically
+built and published internally (the link to that generated preview is added in a
+comment):
+
+```mermaid
+sequenceDiagram
+
+box [ 🔒 GHEC ] documentation-website
+  participant ghc-git-draft-branch as [ branch ]<br>editing branch
+  participant ghc-git-next as [ branch ]<br>next
+  participant ghc-ci-pr-preview as [ CI ]<br>Internal PR preview
+  participant ghc-git-gh-pages as [ branch ]<br>gh-pages/internal/staging
+end
+
+box 🔒 GHEC Pages
+  participant ghc-pages as Staging website
+end
+
+loop
+  ghc-git-draft-branch ->> ghc-git-draft-branch: edits
+end
+
+ghc-git-draft-branch ->> ghc-git-next: pull request
+ghc-git-next -->> ghc-ci-pr-preview: on pull request
+activate ghc-ci-pr-preview
+ghc-ci-pr-preview ->> ghc-ci-pr-preview: build PR preview
+ghc-ci-pr-preview ->> ghc-git-gh-pages: push to '__PR-ID__' subfolder
+deactivate ghc-ci-pr-preview
+ghc-git-gh-pages -->> gh-pages: auto-deploy
+```
+
+When merging the PR to the `next` branch, the staging version is updated and the
+PR preview is deleted:
+
+```mermaid
+sequenceDiagram
+
+box [ 🔒 GHEC ] documentation-website
+  participant ghc-git-draft-branch as [ branch ]<br>editing branch
+  participant ghc-git-next as [ branch ]<br>next
+  participant ghc-ci-staging as [ CI ]<br>Internal staging
+  participant ghc-ci-pr-cleanup as [ CI ]<br>Internal PR cleanup
+  participant ghc-git-gh-pages as [ branch ]<br>gh-pages/internal/staging
+end
+
+box 🔒 GHEC Pages
+  participant ghc-pages as Staging website
+end
+
+loop
+  ghc-git-draft-branch ->> ghc-git-draft-branch: edits
+end
+
+ghc-git-draft-branch ->> ghc-git-next: merge PR
+
+par
+
+ghc-git-next -->> ghc-ci-staging: on push
+activate ghc-ci-staging
+ghc-ci-staging ->> ghc-ci-staging: build staging version
+ghc-ci-staging ->> ghc-git-gh-pages: push to root
+deactivate ghc-ci-staging
+
+ghc-git-next -->> ghc-ci-pr-cleanup: on PR close
+activate ghc-ci-pr-cleanup
+ghc-ci-pr-cleanup ->> ghc-git-gh-pages: delete '__PR-ID__' subfolder
+deactivate ghc-ci-pr-cleanup
+
+end
+
+ghc-git-gh-pages -->> gh-pages: auto-deploy
+```
+
+#### Publishing production content
+
+To release production websites, the `next` branch is merged into the `main`
+branch. Both internal and public versions are built, and pushed to their
+respective production branches:
+
+```mermaid
+sequenceDiagram
+
+box [ 🔒 GHEC ] documentation-website
+  participant ghc-git-next as [ branch ]<br>next
+  participant ghc-git-main as [ branch ]<br>main
+  participant ghc-ci-internal-prod as [ CI ]<br>Internal production
+  participant ghc-ci-public-prod as [ CI ]<br>Public production
+  participant ghc-git-gh-pages-internal as [ branch ]<br>gh-pages/internal/prod
+  participant ghc-git-gh-pages-public as [ branch ]<br>gh-pages/public/prod
+end
+
+ghc-git-next ->> ghc-git-main: merge
+
+par
+
+ghc-git-main -->> ghc-ci-internal-prod: on push
+activate ghc-ci-internal-prod
+ghc-ci-internal-prod ->> ghc-ci-internal-prod: build
+ghc-ci-internal-prod ->> ghc-git-gh-pages-internal: push
+deactivate ghc-ci-internal-prod
+
+and
+
+ghc-git-main -->> ghc-ci-public-prod: on push
+activate ghc-ci-public-prod
+ghc-ci-public-prod ->> ghc-ci-public-prod: build
+ghc-ci-public-prod ->> ghc-git-gh-pages-public: push
+deactivate ghc-ci-public-prod
+
+end
+```
+
+Eventually, internal production and public production repositories will sync and
+release the websites:
+
+```mermaid
+sequenceDiagram
+
+box [ 🔒 GHEC ] documentation-website
+  participant ghc-git-gh-pages-internal as [ branch ]<br>gh-pages/internal/prod
+end
+
+box [ 🔒 GHES ] internal-hosting-sync
+  participant internal-ci-sync as [ CI ]<br>Sync from<br>documentation-website
+end
+
+box [ 🔒 Internal hosting ]
+  participant internal-hosting-prod as Internal production website
+end
+
+loop Scheduled sync or manual run
+  internal-ci-sync -->> ghc-git-gh-pages-internal: pull changes
+  activate internal-ci-sync
+  internal-ci-sync ->> internal-hosting-prod: deploy changes
+  deactivate internal-ci-sync
+end
+```
+
+```mermaid
+sequenceDiagram
+
+box [ 🔒 GHEC ] documentation-website
+  participant ghc-git-gh-pages-public as [ branch ]<br>gh-pages/public/prod
+end
+
+box [ 🌐 GHEC ] quartzds.github.io
+  participant ghc-ci-sync as [ CI ]<br>Sync from <br>documentation-website
+end
+
+box 🌐 GHEC Pages
+  participant ghc-pages-public as Public production website
+end
+
+loop Scheduled sync or manual run
+  ghc-ci-sync -->> ghc-git-gh-pages-public: pull changes
+  activate ghc-ci-sync
+  ghc-ci-sync ->> ghc-pages-public: deploy changes
+  deactivate ghc-ci-sync
+end
+```
+
+### Brands storybook publishing
+
+Brands repositories are monorepos that release two types of assets:
+
+- NPM packages
+- A Storybook website (to demo the available brand assets)
+
+NPM packages follow the [publishing process described
+previously][npm-publishing].
+
+Their Storybook website publishing follows the same strategy as the internal
+documentation website:
+
+- the git repository is mirrored in the GitHub Enterprise space
+- changes are periodically synced and redeployed as needed
+
+```mermaid
+sequenceDiagram
+
+box 🔒 GH Cloud / brand-*
+  participant ghc-git-main as main branch
+end
+
+box 🔒 GH Enterprise / brand-* mirror
+  participant ghe-ci-main-sync as CI Sync & merge<br/>main branch<br/>from GH Cloud
+  participant ghe-git-main as main branch
+  participant ghe-ci-deploy as CI deploy script
+end
+
+participant ghe-pages as 🔒 GHE / GH Pages
+
+loop Scheduled sync or manual run
+  activate ghe-ci-main-sync
+  ghe-ci-main-sync ->> ghc-git-main: pull to cloud-sync branch
+  ghc-git-main -->> ghe-ci-main-sync: changes
+  ghe-ci-main-sync ->> ghe-git-main: merge into main
+  deactivate ghe-ci-main-sync
+end
+
+ghe-git-main -->> ghe-ci-deploy: on push
+activate ghe-ci-deploy
+ghe-ci-deploy ->> ghe-ci-deploy: build
+ghe-ci-deploy ->> ghe-pages: deploy Storybook
+deactivate ghe-ci-deploy
+```
+
+:::note
+
+Except the public `brand-generic` repository, all brand repositories are
+private.
+
+:::
+
+[github]: https://www.github.com
+[npmjs]: https://www.npmjs.com/search?q=%40quartzds
+[ghc-packages]: https://github.com/orgs/quartzds/packages
+[semantic-release]: https://semantic-release.gitbook.io/semantic-release
+[multi-semantic-release]: https://github.com/dhoulb/multi-semantic-release
+[versioning]: /contribute/developing-for-quartz/versioning/
+[docusaurus]: https://docusaurus.io/
+[npm-publishing]: #npm-packages-publishing
+[brand-storybook-deploy]: #brands-storybook-publishing
+[docs-internal-deploy]: #documentation-publishing
+[visibility-admonitions]:
+  /contribute/writing-for-quartz/docusaurus-components/visibility-admonitions/
+[documentation-website-repo]: https://github.com/quartzds/documentation-website

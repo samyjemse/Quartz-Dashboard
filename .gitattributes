@@ -1,0 +1,17 @@
+# SPDX-FileCopyrightText: © 2024 Schneider Electric
+#
+# SPDX-License-Identifier: Apache-2.0
+
+# This line does two things:
+# - forces git to use LF
+# - tell git to guess whether files are text or binary
+* text=auto eol=lf
+
+# Set the language for these files to JSON5 to ensure GitHub doesn't show the comments as errors
+/.vscode/*.json linguist-language=JSON5
+
+# Set the language for this file to Ignore-List to ensure GitHub applies the correct syntax highlighting
+/.lintignore linguist-language=Ignore-List
+
+# Keep imported reference documents out of the application language breakdown
+/docs/quartz/** linguist-documentation

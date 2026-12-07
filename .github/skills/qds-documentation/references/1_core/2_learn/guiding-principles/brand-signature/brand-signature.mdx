@@ -1,0 +1,243 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: Brand signature
+sidebar_position: 110
+
+# Writing settings
+intent: Learn
+voice: Authoritative
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+
+# Content overview
+summary:
+  Schneider Electric's brand signature consists of core visual elements—Badge,
+  Line, Circle, and Triangle—that create a cohesive visual identity across all
+  digital and hardware products.
+answersTo:
+  - What is the Schneider Electric brand signature?
+  - What are the core elements of the Life Is On representation?
+  - How is the Badge used in applications?
+  - What is the purpose of the Line element?
+  - How does the Circle indicate system status?
+  - What is the Triangle used for?
+  - How do these elements create consistency across products?
+topics:
+  - Life Is On brand essence
+  - Badge and logo usage
+  - Line for transitions and positions
+  - Circle for status indicators
+  - Triangle for pointers and tooltips
+  - Visual consistency across platforms
+  - Brand signature elements
+---
+
+import Card from '@site/src/Card'
+import { FourCols } from '@site/src/Columns'
+import IconHeader from '@site/src/IconHeader'
+import LottiePlayer from '@site/src/LottiePlayer'
+
+import BannerCircle from './banner-circle.svg'
+import BannerLine from './banner-line.svg'
+import BannerLogotype from './banner-logotype.svg'
+import BannerTriangle from './banner-triangle.svg'
+import SignatureCircle from './signature-circle.json'
+import SignatureGreen from './signature-green.json'
+import SignatureLine from './signature-line.json'
+
+<IconHeader icon="circle-vertical-line">
+
+# Brand signature
+
+Schneider Electric's visual identity is more than just a logo.
+
+It is a collection of graphical elements with specific meaning that, brought
+together, create a **cohesive brand visual signature**. This signature is shared
+across Schneider Electric products.
+
+</IconHeader>
+
+:::info Global brand guidelines
+
+For exhaustive brand guidelines, please refer to the [global brand
+portal][global-brand].
+
+:::
+
+## Life Is On
+
+Everything starts with our brand essence: **Life Is On**
+
+Schneider Electric's purpose is to empower everyone to make the most of our
+energy and resources, bridging progress and sustainability for all. At Schneider
+Electric, we call this **Life Is On**.
+
+To define a systematic visual language, we started with the Life Is On
+representation. Broken down into its key visual elements, we have the **Life
+Green**, the **Circle**, and the **Line**.
+
+<figure>
+
+![](life-is-on-elements.svg)
+
+<figcaption>The Life Green, the Line, and the Circle elements from the Life Is On representation.</figcaption>
+</figure>
+
+These simple shapes appear across Schneider Electric applications and, together
+with the logo, form the core signature elements. They create a strong and
+coherent visual landscape across applications and across hardware and software
+products.
+
+<figure>
+  <LottiePlayer src={SignatureGreen} loop autoplay />
+  <figcaption>Examples of core elements on a screen.</figcaption>
+</figure>
+
+## Signature elements
+
+Core elements that define a Schneider Electric application.
+
+<FourCols>
+  <Card heroImage={BannerLogotype} title="Badge" href="#badge">
+    Primary visual representation of our brand.
+  </Card>
+  <Card heroImage={BannerLine} title="Line" href="#line">
+    Signature element for the transitions and positions.
+  </Card>
+  <Card heroImage={BannerCircle} title="Circle" href="#circle">
+    Signature element for the statuses and states.
+  </Card>
+  <Card heroImage={BannerTriangle} title="Triangle" href="#triangle">
+    Primary visual representation of our brand.
+  </Card>
+</FourCols>
+
+### Badge
+
+The badge creates a consistent brand presence inside desktop, tablet and mobile
+applications, and it includes the brand logo:
+
+<figure>
+
+![](balloon-platforms.jpg)
+
+  <figcaption>
+    Examples of the badge on a physical product, a desktop application, and a
+    mobile application.
+  </figcaption>
+</figure>
+
+:::note Logotype guidelines
+
+For complete logotype guidelines, visit the [Schneider Electric Brand
+Platform][global-brand-logo].
+
+:::
+
+When the logo is clickable or interactive in the application header, it is
+included in a clickable badge.
+
+<figure>
+
+![](logo-badge-examples.svg)
+
+  <figcaption>Interactive logo label on light and dark themes.</figcaption>
+</figure>
+
+<figure>
+
+![](logo-badge-app-toolbar.svg)
+
+  <figcaption>
+    Interactive logo label when part of the header menu on light and dark
+    themes.
+  </figcaption>
+</figure>
+
+On mobile devices, the logo is placed in an interactive balloon:
+
+<figure>
+
+![](balloon-interactive-mobile.svg)
+
+  <figcaption>Balloon in mobile application header.</figcaption>
+</figure>
+
+### Line
+
+The line is used to signify the transition or connection on the screens. It
+always **shows users where they are**.
+
+It is therefore used in components such as tab navigation sliders and loading
+bars.
+
+<figure>
+  <LottiePlayer src={SignatureLine} loop autoplay />
+  <figcaption>The line shows the users where they are.</figcaption>
+</figure>
+
+<figure>
+
+![](line-hardware-software.jpg)
+
+  <figcaption>
+    Parallel between hardware (on the left) and software (on the right)
+  </figcaption>
+</figure>
+
+### Circle
+
+The circle is used to signify the status of the system or an element of the
+system. It always **shows the user how things are**.
+
+It is therefore used in components such as status indicators, criticality
+indicators, and steppers.
+
+<figure>
+  <LottiePlayer src={SignatureCircle} loop autoplay />
+  <figcaption>The circle shows the status of the application.</figcaption>
+</figure>
+
+<figure>
+
+![](circle-hardware-software.jpg)
+
+  <figcaption>
+    Parallel between hardware (on the left) and software (on the right)
+  </figcaption>
+</figure>
+
+### Triangle
+
+Even if the Electric Shadow pattern is not used in digital applications, the
+triangle shape has been isolated to point to certain elements of the interface.
+It indicates to the user **where the related element is**.
+
+It is therefore used for tooltip tips, map pins, and pointers in different
+visualizations.
+
+<figure>
+
+![](signature-triangle.jpg)
+
+  <figcaption>
+    The triangle indicates to the user where the related element is.
+  </figcaption>
+</figure>
+
+<figure>
+
+![](triangle-hardware-software.jpg)
+
+  <figcaption>
+    Parallel between hardware (on the left) and software (on the right)
+  </figcaption>
+</figure>
+
+[global-brand]: https://brand.se.com/
+[global-brand-logo]: https://brand.se.com/content/logo

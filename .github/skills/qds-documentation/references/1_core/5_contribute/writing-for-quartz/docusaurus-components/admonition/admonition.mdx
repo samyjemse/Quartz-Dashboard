@@ -1,0 +1,284 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: Admonition
+
+# Writing settings
+intent: Use
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Expert
+
+# Content overview
+summary:
+  Learn how to use Quartz-styled admonitions in MDX, including syntax, optional
+  titles and content, default behaviors, and the supported admonition types.
+answersTo:
+  - How do I create an admonition in Quartz documentation?
+  - How do I add or omit a title on an admonition?
+  - What happens when I do not provide an admonition title?
+  - Can admonition titles use Markdown formatting?
+  - Can an admonition have empty content?
+  - Which admonition types are available in Quartz?
+  - How are Quartz admonitions styled compared with default Docusaurus
+    admonitions?
+topics:
+  - Admonitions
+  - MDX syntax
+  - Admonition titles
+  - Admonition content
+  - Quartz documentation styles
+  - Admonition types
+  - Docusaurus writing
+---
+
+import IconHeader from '@site/src/IconHeader'
+import { TwoCols } from '@site/src/Columns'
+
+<IconHeader icon="light-bulb-on">
+
+# Admonition
+
+Highlight important information in boxes.
+
+:::careful Internal component
+
+This internal component is only available in this documentation website.
+
+:::
+
+</IconHeader>
+
+## Setup
+
+Docusaurus provides a [special Markdown syntax][docusaurus-admonitions] to
+hightlight content in boxes:
+
+```md
+:::type Optional title
+
+Don't forget empty lines around Markdown content.
+
+:::
+```
+
+This documentation website customizes the visual styles of admonitions to follow
+the Quartz visual language:
+
+:::info This is a title
+
+Don't forget empty lines around Markdown content.
+
+:::
+
+On top of that, we also use a specific list of admonition types, as described
+further below.
+
+## Title
+
+Title is optional on admonitions. It is provided just after the admonition type,
+either:
+
+- after a space character:
+
+  ```md
+  :::type My title
+
+  Don't forget empty lines around Markdown content.
+
+  :::
+  ```
+
+- within square brackets:
+
+  ```md
+  :::type[My title]
+
+  Don't forget empty lines around Markdown content.
+
+  :::
+  ```
+
+### Default title
+
+If you don't provide one, a default title will be used, depending on the type:
+
+<TwoCols className="items-start">
+
+```md
+:::note
+
+A note with its default title.
+
+:::
+```
+
+:::note
+
+A note with its default title.
+
+:::
+
+```md
+:::note To be confirmed with the Core team
+
+A note with a custom title.
+
+:::
+```
+
+:::note To be confirmed with the Core team
+
+A note with a custom title.
+
+:::
+
+</TwoCols>
+
+### Title formatting
+
+You can use Markdown formatting in the title, but keep in mind that some
+admonition types will enforce some formatting:
+
+<TwoCols className="items-start">
+
+```md
+:::info Some types **allow** title formatting
+
+Don't forget empty lines around Markdown content.
+
+:::
+```
+
+:::info Some types **allow** title formatting
+
+Don't forget empty lines around Markdown content.
+
+:::
+
+```md
+:::careful Others **enforce** bold titles
+
+Don't forget empty lines around Markdown content.
+
+:::
+```
+
+:::careful Others **enforce** bold titles
+
+Don't forget empty lines around Markdown content.
+
+:::
+
+</TwoCols>
+
+## Content
+
+Admonition content is optional, too. Empty content can make sense with some
+admonition types. If you don't provide content, you must still add one empty
+line within the block:
+
+<TwoCols className="items-start">
+
+```md
+:::todo To be confirmed with the core team
+
+:::
+```
+
+:::todo To be confirmed with the core team
+
+:::
+
+</TwoCols>
+
+## Admonition types
+
+### Positive feedback
+
+:::success
+
+This is the `:::success` admonition style.
+
+:::
+
+:::rule
+
+This is the `:::rule` admonition style.
+
+:::
+
+### Low criticality
+
+:::note
+
+This is the `:::note` admonition style.
+
+:::
+
+:::soon
+
+This is the `:::soon` admonition style.
+
+:::
+
+### Medium criticality
+
+:::info
+
+This is the `:::info` admonition style.
+
+:::
+
+:::tip
+
+This is the `:::tip` admonition style.
+
+:::
+
+:::faq
+
+This is the `:::success` admonition style.
+
+:::
+
+### High criticality
+
+:::important
+
+This is the `:::important` admonition style.
+
+:::
+
+:::careful
+
+This is the `:::careful` admonition style.
+
+:::
+
+### Very high criticality
+
+:::danger
+
+This is the `:::danger` admonition style.
+
+:::
+
+:::experimental
+
+This is the `:::experimental` admonition style.
+
+:::
+
+:::todo
+
+This is the `:::todo` admonition style.
+
+:::
+
+[docusaurus-admonitions]:
+  https://docusaurus.io/docs/markdown-features/admonitions

@@ -1,0 +1,96 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+intent: Use
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+
+# Content overview
+summary:
+  Implementation guide for button component, covering importing, API reference,
+  truncation behavior, and custom width configuration.
+answersTo:
+  - How do I import the button component?
+  - What properties are available for buttons?
+  - What events do buttons emit?
+  - What methods are available on buttons?
+  - How does truncation work for buttons?
+  - How do I set a custom width for buttons?
+  - What are implementation tips for buttons?
+topics:
+  - Button importing
+  - Properties API
+  - Events API
+  - Methods API
+  - Text truncation
+  - Custom width
+  - Tailwind utility classes
+---
+
+import CherryPickComponent from '@site/src/CherryPickComponent'
+import stencilDocs from '@quartzds/core/docs.json'
+import StencilApiTable from '@site/src/StencilApiTable'
+
+## Importing
+
+<CherryPickComponent component="QdsButton"></CherryPickComponent>
+
+## API
+
+### Properties
+
+<StencilApiTable
+  componentTag="qds-button"
+  category="props"
+  data={stencilDocs}
+/>
+
+### Events
+
+<StencilApiTable
+  componentTag="qds-button"
+  category="events"
+  data={stencilDocs}
+/>
+
+### Methods
+
+<StencilApiTable
+  componentTag="qds-button"
+  category="methods"
+  data={stencilDocs}
+/>
+
+## Implementation tips
+
+### Truncation
+
+Quartz components all come with specified truncation behavior.
+
+```jsx live
+<qds-button class="w-[100px]" text="A long text for button"></qds-button>
+```
+
+### Custom width
+
+By default, buttons size themselves to fit their content. Use the `width` CSS
+property as you usually do to set a custom width.
+
+For example, you can use the `w-full` or `flex-1` utility classes from our
+[Tailwind preset](/build/installation/web-platform-setup#install-tailwind):
+
+```jsx live
+<div class="qds-controls qds-unrelated">
+  <qds-button text="Default fitting behavior"></qds-button>
+  <qds-button text="Full width" class="w-full"></qds-button>
+  <div class="qds-controls qds-related flex-row w-full">
+    <qds-button class="flex-1" text="Flex"></qds-button>
+    <qds-button class="flex-1" text="Layout"></qds-button>
+    <qds-button class="flex-1" text="Buttons"></qds-button>
+  </div>
+</div>
+```

@@ -1,0 +1,64 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+intent: Use
+
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+
+# Content overview
+summary:
+  Implementation guide for dropdown component, covering importing, API reference
+  for properties, events, and methods.
+answersTo:
+  - How do I import the dropdown component?
+  - What properties are available for dropdowns?
+  - What events do dropdowns emit?
+  - What methods are available on dropdowns?
+  - How do I implement dropdowns in my project?
+topics:
+  - Dropdown importing
+  - Properties API
+  - Events API
+  - Methods API
+  - Component implementation
+  - Web components
+---
+
+import stencilDocs from '@quartzds/core/docs.json'
+import CherryPickComponent from '@site/src/CherryPickComponent'
+import StencilApiTable from '@site/src/StencilApiTable'
+
+## Importing
+
+<CherryPickComponent component="QdsDropdown"></CherryPickComponent>
+
+## API
+
+### Properties
+
+<StencilApiTable
+  componentTag="qds-dropdown"
+  category="props"
+  data={stencilDocs}
+/>
+
+### Events
+
+<StencilApiTable
+  componentTag="qds-dropdown"
+  category="events"
+  data={stencilDocs}
+/>
+
+### Methods
+
+<StencilApiTable
+  componentTag="qds-dropdown"
+  category="methods"
+  data={stencilDocs}
+/>

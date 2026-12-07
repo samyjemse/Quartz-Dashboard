@@ -1,0 +1,540 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: Sustainability
+sidebar_position: 240
+toc_max_heading_level: 2
+
+# Writing settings
+intent: Learn
+voice: Authoritative
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+
+# Content overview
+summary:
+  Quartz supports sustainability through efficient design patterns, optimized
+  assets, dark themes, and guidance for reducing the environmental footprint of
+  digital products.
+answersTo:
+  - What does sustainability mean for digital products?
+  - Why is sustainability important for Schneider Electric?
+  - What does Quartz do out-of-the-box to support sustainability?
+  - How can you choose sustainable hosting?
+  - How do you optimize images and content for sustainability?
+  - What development practices reduce environmental impact?
+  - How do colors affect energy consumption on screens?
+topics:
+  - Digital carbon footprint
+  - Green hosting and local hosting
+  - Image and content optimization
+  - Sustainable development practices
+  - Energy-efficient color choices
+  - Video and audio optimization
+  - Code optimization and compression
+---
+
+import GuidingPrinciple from '@site/src/GuidingPrinciple'
+import IconHeader from '@site/src/IconHeader'
+
+import ColorPowerConsumption from './color-power-consumption.svg'
+
+<IconHeader icon="leaf">
+
+# Sustainability
+
+Our mission at Schneider Electric is to sustain resources and reduce CO2
+emissions, including through the way we build our digital solutions.
+
+Small changes in the way we design and build interfaces can reduce the
+environmental footprint of digital products.
+
+</IconHeader>
+
+## What does sustainability mean for digital products?
+
+Building more sustainable digital products means reducing the carbon footprint
+required to design, maintain, and use them.
+
+Although the impact is often invisible, the Internet has a significant carbon
+footprint. Teams should account for that impact when making design and
+implementation decisions.
+
+## Why sustainability is important
+
+At Schneider Electric, Sustainability and Efficiency are part of our DNA and at
+the core of everything we do.
+
+We are committed to sustainability through our [Schneider Sustainability Impact
+(SSI)][se-ssi] program where we plan to become a **net-zero company by 2030**.
+
+In 2022, we signed the [Planet Tech'Care][planet-tech-care] manifesto committing
+to reduce our digital solutions' environmental footprint.
+
+Building more sustainable digital products often means optimizing for
+efficiency, which in turn can lead to more performant and robust solutions.
+
+## Quartz's pledge to sustainability
+
+Using Quartz already supports several sustainability goals. Building interfaces
+with Quartz improves reusability, longevity, quality, and scalability.
+
+What Quartz does out-of-the-box:
+
+- We use a static-site generator (SSG) for this website.
+- We use Lottie for animations.
+- We support a dark theme by default.
+- We use SVGs for icons and illustrations.
+- We use system fonts, plus Nunito from Google Fonts.
+- We distribute Quartz libraries and assets through a public CDN.
+- We ship the Quartz development library in multiple optimized forms.
+- You can use a single component without downloading the full library.
+- You can optimize application bundling by excluding unused components.
+- You can use a lazy-loading-enabled version of Quartz from a CDN.
+
+## What you can do in your project
+
+### General strategy
+
+<GuidingPrinciple
+  title="Responsible marketing and communication"
+  icon="book-opened"
+  highImpact
+>
+
+To live up to **Impact Company** principles, we **must lead with exemplarity**
+with **responsible marketing and communications** on sustainability-related
+keywords, terms and notions and claims to avoid greenwashing. We must **raise
+awareness and educate each other** to be cautious and equipped with the right
+understanding of how to claim and communicate sustainability.
+
+**Greenwashing** consists of over-emphasizing an environmental or social claim
+or de-emphasizing negative impact. It can mislead consumers and incurs
+reputational and legal risks.
+
+The [Responsible marketing][responsible-marketing-website] webpage serves as a
+sustainability communications help desk, bringing together guidelines and
+training for sustainability messaging.
+
+To deep dive:
+
+- Take the [Responsible Sustainability
+  Marketing][responsible-marketing-training] now available on My LearningLink
+- Find the [Responsible Marketing and Communications
+  Guidelines][responsible-marketing-guidelines] (version 2 coming soon)
+
+</GuidingPrinciple>
+
+<GuidingPrinciple
+  title="Choose your hosting wisely"
+  icon="cloud-check"
+  quickWin highImpact
+>
+
+**Green hosting**: green web hosting refers to digital product hosts that
+actively try to carry out sustainable initiatives, which means that hosts give
+back to the environment through renewable energy or carbon offsets. These are
+replenished using naturally occurring resources such as the sunlight, wind, or
+even water.
+
+**Local hosting**: local hosting can reduce the distance data must travel and
+the energy required to deliver it. If you know where your users are located,
+consider a local hosting provider in that region. Talk to your project team and
+prefer hosting providers that power their servers with 100% renewable energy.
+The Green Web Foundation can help you find a green host near your users.
+
+</GuidingPrinciple>
+
+<GuidingPrinciple
+  title="Access internal resources on sustainability"
+  quickWin highImpact
+>
+
+At Schneider Electric, we have a Sustainability community of experts. Visit the
+Teams channel (in French)
+
+Follow courses on [Schneider Electric Sustainability
+School][se-sustainability-school]
+
+Check the [Responsible marketing][responsible-marketing-website] webpage for
+Sustainability communications help desk, regrouping guidelines, and training
+around our sustainability messaging.
+
+</GuidingPrinciple>
+
+### Build for efficiency
+
+<GuidingPrinciple
+  kicker="User experience"
+  title="Analyze features usage and remove those that are not used"
+  highImpact
+>
+
+- Conduct user research and usability testing
+- Track website traffic by using analytics service
+
+</GuidingPrinciple>
+
+<GuidingPrinciple
+  kicker="User experience"
+  title="Optimize the information architecture"
+  highImpact
+>
+
+Structure your site's information architecture to be intuitive for target users.
+Tree-test it with real users.
+
+</GuidingPrinciple>
+
+<GuidingPrinciple
+  kicker="User experience"
+  title="Think mobile-first"
+  icon="mobile-phone"
+  highImpact
+>
+
+Choosing a mobile-first approach can reduce unnecessary loading and help teams
+prioritize essential content and behavior from the start.
+
+Learn more about [mobile-first design][mobile-first-design].
+
+</GuidingPrinciple>
+
+<GuidingPrinciple
+  kicker="Development"
+  title="Only transit useful data over the network"
+  highImpact quickWin inQuartz
+>
+
+Send only the data the client application will actually use. This can speed up
+the application, reduce parsing and storage work, and lower memory usage.
+
+</GuidingPrinciple>
+
+### Optimize the content
+
+<GuidingPrinciple
+  kicker="User interface"
+  title="Optimize image size and format"
+  icon="page-jpg"
+  highImpact quickWin inQuartz
+>
+
+Images are often one of the most energy-intensive parts of a digital product.
+Large images slow down websites and weaken the user experience.
+
+Bitmap images often constitute most of the bytes downloaded, just ahead of the
+CSS and JavaScript libraries.
+
+Optimize images by decreasing file size. Create a good balance between
+compression quality and file size.
+
+Here are some tools to help you:
+
+- [TinyJpg][tiny-jpg]: WebP/Jpeg/PNG online compressor
+- [Dither it!][dither-it]: Dithering tool for optimized images
+- [Text-Image][]: Convert image into ASCII
+
+</GuidingPrinciple>
+
+<GuidingPrinciple
+  kicker="User interface"
+  title="Use the right font"
+  quickWin inQuartz
+>
+
+Every font requires an HTTP request and can weigh as much as an optimized image
+(177 KB for uncompressed Roboto).
+
+Use system fonts as the first option. Font services such as Google Fonts can be
+an acceptable second option. Nunito comes from Google Fonts. Avoid custom fonts
+when possible, because they can add significant weight to a website.
+
+</GuidingPrinciple>
+
+<GuidingPrinciple
+  kicker="User interface"
+  title="Compress documents"
+  icon="spring-compress"
+  quickWin
+>
+
+A 7.8 MB .doc file will be 30% smaller (5.5 MB) once compressed (WinZip default
+compression).
+
+Compress all the documents that may be downloaded from a web page, except when
+compressing has no obvious benefits (e.g. a PDF perfectly optimized for the
+internet).
+
+</GuidingPrinciple>
+
+<GuidingPrinciple
+  kicker="User interface"
+  title="Optimize PDFs"
+  quickWin
+>
+
+PDFs contain enough formatting information to look the same on every device and
+program that can open them. However, the drawback of this is that PDFs can be
+large documents.
+
+Ensure that PDFs are correctly optimized for the internet (e.g., sampling rate
+and compression ratio of images, embedded fonts, and resolution).
+
+</GuidingPrinciple>
+
+<GuidingPrinciple
+  kicker="User interface"
+  title="Adapt videos to the viewing environment"
+  quickWin inQuartz
+>
+
+A 15-second user guide filmed at 1680 x 1050 can be 49 MB when unoptimized, 3 MB
+when optimized for 1024 x 720, and 1.2 MB when optimized for 480 x 320.
+
+Optimize them outside of the website during post-production and avoid autoplay.
+If it's not possible, use services like YouTube or Vimeo.
+
+See [this article][optimizing-video] for in-depth recommendations and example
+tools.
+
+</GuidingPrinciple>
+
+<GuidingPrinciple
+  kicker="User interface"
+  title="Adapt sounds to the listening environment"
+  quickWin
+>
+
+Audio files can be large and use up lots of bandwidth.
+
+Choose one of the three formats that work across platforms: MP3, AAC, and
+Vorbis. They apply fine-tuned compression algorithms that significantly reduce
+file size.
+
+</GuidingPrinciple>
+
+<GuidingPrinciple
+  kicker="User interface"
+  title="Reduce the Colors"
+  quickWin inQuartz
+>
+
+Colors do not consume the same amount of energy to display on LED-based screens:
+
+<figure>
+
+{' '}
+
+<ColorPowerConsumption />
+
+  <figcaption>
+    Power consumption of the primary colors. From lowest to greatest
+    consumption: black, red, green, blue, and white.
+  </figcaption>
+</figure>
+
+A sustainable website does not need to be entirely dark or monochrome. Aim for a
+practical balance between accessibility and lower-energy colors.
+
+Today's two main device screens are Liquid Crystal Display (LCD) and Organic
+Light-Emitting Diode (OLED or AMOLED) displays. OLED displays are increasing in
+popularity, so we will focus on OLED in the following.
+
+**Low consuming colors**
+
+- Darker colors need less energy to illuminate, therefore using a dark mode
+  website on those devices would save energy.
+- What could be surprising is that red is less energy consuming than green and
+  blue.
+- Gradients are great to use as a visual element or background to make the
+  design more fun and alive and can be low in energy consumption if you choose
+  colors wisely.
+
+**High consuming colors**
+
+- Lighter colors are the highest energy-consuming colors but they are also
+  accessible colors. White could be good to keep as a text color, but otherwise
+  try to minimize white as much as you can.
+- Blue and green are very aesthetically pleasing colors and widely used,
+  especially our brand's signature green. Unfortunately, they are also high
+  energy consumption colors. If you are going for blue/green, go for a darker
+  blue/green instead!
+
+</GuidingPrinciple>
+
+<GuidingPrinciple
+  kicker="User interface"
+  title="Compress videos"
+  highImpact
+>
+
+Videos often account for a large share of page weight. Start by asking whether
+video is necessary on the page or whether another format could achieve the same
+goal.
+
+If you need to use videos on your website, make sure to **remove auto-play**.
+
+If you want to use a large animated GIF you can convert it to a video file that
+is smaller in file size. [This article][replace-gifs-with-video] explains how to
+move from a GIF to a video file.
+
+</GuidingPrinciple>
+
+<GuidingPrinciple
+  kicker="User interface"
+  title="Optimize icons and illustrations"
+  subtitle="Images often constitute most of the bytes downloaded."
+  icon="scenery"
+  quickWin inQuartz
+>
+
+**Use the SVG format instead of PNG**. SVGs are much smaller in size and are not
+likely to slow down your website.
+
+**Note**: Figma exports unoptimized SVG files. Use specialized plugins like
+[TinyImage Compressor][figma-tiny-image-plugin] or [SVG
+Export][figma-svg-export-plugin] to export highly optimized SVG files (around
+40% smaller file size).
+
+Also, **resize images upfront, outside the browser**. Avoid simply resizing the
+display of large images using HTML or CSS.
+
+When possible, generate basic shapes in CSS3 rather than using images (e.g.
+rounded corners).
+
+</GuidingPrinciple>
+
+### Optimize the implementation
+
+<GuidingPrinciple
+  kicker="Development"
+  title="Avoid expensive JavaScript/CSS animations"
+  icon="arrows-left-right-slash"
+  quickWin inQuartz
+>
+
+Avoid using animations as much as possible, and only do so when absolutely
+necessary. Only employ the opacity and transform CSS3 properties as well as the
+related functions: translate, rotate, scale, and transform.
+
+</GuidingPrinciple>
+
+<GuidingPrinciple
+  kicker="Development"
+  title="Minimize the number of CSS files and compress them"
+  icon="spring-compress"
+  quickWin inQuartz
+>
+
+If several style sheets are used on all the pages of the site, concatenate them
+in a single file and group similar CSS declarations together.
+
+</GuidingPrinciple>
+
+<GuidingPrinciple
+  kicker="Development"
+  title="Compress JavaScript libraries"
+  icon="spring-compress"
+  quickWin inQuartz
+>
+
+If several JavaScript files are used across the site, concatenate them into a
+single file.
+
+Minimize javascript files through specialized tools to:
+
+- remove unnecessary white spaces
+- remove unnecessary line breaks
+- remove unnecessary semicolons
+- shorten local variable names
+
+</GuidingPrinciple>
+
+<GuidingPrinciple
+  kicker="Development"
+  title="Use abbreviated CSS notations"
+  quickWin inQuartz
+>
+
+Declare several properties in one shot, with a unique declaration instead of
+using several separated declarations for each property (e.g. use background
+instead of background-color+background-image+ background-repeat +
+background-position).
+
+</GuidingPrinciple>
+
+<GuidingPrinciple
+  kicker="Development"
+  title="Provide a CSS for printing"
+  highImpact
+>
+
+Reduce the number of printed pages and indirectly the ecological footprint of
+the website by hiding unnecessary elements to keep only the content with an
+ink-efficient font (e.g. Century Gothic).
+
+</GuidingPrinciple>
+
+<GuidingPrinciple
+  kicker="Development"
+  title="Outsource CSS and JavaScript"
+  quickWin inQuartz
+>
+
+Ensure that CSS files and JavaScript code are separate from the page's HTML
+code, with the exception of any configuration variables for JavaScript objects.
+
+</GuidingPrinciple>
+
+<GuidingPrinciple
+  kicker="Development"
+  title="Use conditional comments"
+  highImpact quickWin
+>
+
+If specific resources need to be sent to certain browsers, use conditional
+comments so that other browsers do not download those resources unnecessarily.
+
+</GuidingPrinciple>
+
+<GuidingPrinciple
+  kicker="Development"
+  title="Always optimize your code"
+  icon="arrows-left-right-slash"
+  highImpact
+>
+
+There are numerous other practices to optimize your code for performance and
+lower energy consumption. [This article][optimize-code-performance] provides
+general recommendations that apply to most programming environments.
+
+</GuidingPrinciple>
+
+[se-ssi]:
+  https://download.schneider-electric.com/files?p_enDocType=White+Paper&p_File_Name=Schneider+Sustainability+Impact+2021-25.pdf&p_Doc_Ref=SSI_2021_25
+[planet-tech-care]: https://planet-techcare.green/en/
+[se-sustainability-school]: https://web.edapp.com
+[mobile-first-design]:
+  https://www.uxpin.com/studio/blog/a-hands-on-guide-to-mobile-first-design/
+[tiny-jpg]: https://tinyjpg.com/
+[dither-it]: https://ditherit.com/
+[text-image]: https://www.text-image.com/
+[optimizing-video]: https://www.mightybytes.com/blog/optimizing-video/
+[replace-gifs-with-video]: https://web.dev/replace-gifs-with-videos/
+[figma-tiny-image-plugin]:
+  https://www.figma.com/community/plugin/789009980664807964
+[figma-svg-export-plugin]:
+  https://www.figma.com/community/plugin/814345141907543603
+[optimize-code-performance]:
+  https://dev.to/roy8/how-to-optimize-your-code-for-performance-1km5
+[responsible-marketing-website]:
+  https://brand.se.com/content/responsible-marketing
+[responsible-marketing-training]:
+  https://schneider-electric.csod.com/ui/lms-learning-details/app/course/8ee667c1-ae1d-46ae-a41c-134fa3e3823f
+[responsible-marketing-guidelines]:
+  https://brand.se.com/asset-viewer?asset_id=1136

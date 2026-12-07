@@ -1,0 +1,525 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: Columns
+
+# Writing settings
+intent: Use
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Expert
+
+# Content overview
+summary:
+  Learn how to build responsive two-, three-, and four-column layouts in MDX,
+  including ratios, content grouping, alignment, hierarchy levels, and advanced
+  layout options.
+answersTo:
+  - How do I use the Columns components in Quartz documentation?
+  - How do I create two-, three-, or four-column layouts?
+  - How do I control the ratio of TwoCols layouts?
+  - How do Markdown blocks behave inside Columns components?
+  - How do I align or center column content?
+  - How do hierarchy levels affect column spacing?
+  - Which advanced options are available on Columns components?
+topics:
+  - Columns components
+  - Responsive layouts
+  - TwoCols ratios
+  - Markdown grouping
+  - Content alignment
+  - Content hierarchy
+  - Layout helpers
+---
+
+import IconHeader from '@site/src/IconHeader'
+import Card from '@site/src/Card'
+import { TwoCols, ThreeCols, FourCols } from '@site/src/Columns'
+
+<IconHeader icon="window-multi-column">
+
+# Columns
+
+Organize content in up to four responsive columns.
+
+:::tip Columns are responsive
+
+Resize your browser window to see how the examples on this page reflow based on
+the screen size.
+
+:::
+
+</IconHeader>
+
+## Setup
+
+First, import the components you need at the top of your markdown content:
+
+```md title="myPage.mdx"
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+title: My markdown page
+---
+
+import { TwoCols, ThreeCols, FourCols } from '@site/src/Columns'
+```
+
+:::careful Mind the `{` curly braces `}`!
+
+Because the column layout components are grouped into the same package, we must
+add curly braces around the name of the components we import, even if we import
+a single one:
+
+```jsx
+import { TwoCols } from '@site/src/Columns'
+```
+
+:::
+
+Then, add the opening and closing tags to your content with two empty lines
+between:
+
+{/* prettier-ignore-start */}
+```jsx
+<TwoCols>
+
+</TwoCols>
+```
+{/* prettier-ignore-end */}
+
+Finally, add the blocks of content between the tags, separated with empty lines:
+
+```jsx
+<TwoCols>
+  <Card title="This is the content of the **first** column"></Card>
+  <Card title="This is the content of the **second** column"></Card>
+</TwoCols>
+```
+
+<TwoCols>
+  <Card title="This is the content of the **first** column" />
+  <Card title="This is the content of the **second** column" />
+</TwoCols>
+
+### Columns are grids
+
+From a technical perspective, column components are actually _grid_: if you
+provide more children than the number of columns, they will wrap to the next
+line and align with the columns above.
+
+This can be convenient when the same pattern repeats on the page—you don't have
+to add column components multiple times:
+
+```jsx
+<TwoCols ratio="2-3">
+  <Card title="This is the content of the **first** column, first row"></Card>
+  <Card title="This is the content of the **second** column, first row"></Card>
+  <Card title="This is the content of the **first** column, second row"></Card>
+  <Card title="This is the content of the **second** column, second row">
+    Let's add some content to make this card taller than its siblings and see
+    how they're laid out.
+  </Card>
+</TwoCols>
+```
+
+<TwoCols ratio="2-3">
+  <Card title="This is the content of the **first** column, first row" />
+  <Card title="This is the content of the **second** column, first row" />
+  <Card title="This is the content of the **first** column, second row" />
+  <Card title="This is the content of the **second** column, second row">
+    Let's add some content to make this card taller than its siblings and see
+    how they're laid out.
+  </Card>
+</TwoCols>
+
+Because of that underlying _grid_ layout, content is stretched to fit columns
+and rows dimensions, as demonstrated above. This brings a good visual balance
+and is fine in most of the cases.
+
+However, if you need to **align column content to the top** (column heights may
+become different), you can use Tailwind's `items-start` class as follows:
+
+```jsx
+<TwoCols ratio="2-3" className="items-start">
+  <Card title="This is the content of the **first** column"></Card>
+  <Card title="This is the content of the **second** column">
+    Let's add some content to make this card taller than its siblings and see
+    how they're laid out. We will make it much much much much much much much
+    much much much much much much much much much longer!
+  </Card>
+</TwoCols>
+```
+
+<TwoCols ratio="2-3" className="items-start">
+  <Card title="This is the content of the **first** column"></Card>
+  <Card title="This is the content of the **second** column">
+    Let's add some content to make this card taller than its siblings and see
+    how they're laid out. We will make it much much much much much much much
+    much much much much much much much much much longer!
+  </Card>
+</TwoCols>
+
+### Column content
+
+Column content can be either Markdown content or other components like
+[Cards][card]. You can reason about your content in "blocks" that are
+distributed accross the columns, one block per column.
+
+Every _component_ (like card) is considered a block and will fill exactly one
+column, like in the previous examples.
+
+In Markdown, a block is created every time you skip a line. Paragraphs are a
+typical example:
+
+{/* prettier-ignore-start */}
+```jsx
+<TwoCols ratio="2-3">
+
+Don't forget to add an empty line before the first Markdown content. 
+This is the first paragraph, which will occupy the first column.
+
+This is the second paragraph, which will occupy the second column. 
+Don't forget to add an empty line after the last Markdown content.
+
+</TwoCols>
+```
+{/* prettier-ignore-end */}
+
+<TwoCols ratio="2-3">
+
+Don't forget to add an empty line before the first Markdown content. This is the
+first paragraph, which will occupy the first column.
+
+This is the second paragraph, which will occupy the second column. Don't forget
+to add an empty line after the last Markdown content.
+
+</TwoCols>
+
+If you need to **group several Markdown elements** into one column, you must
+wrap them between `<div></div>` tags to make them a single block. This is useful
+when you want to group a title with some prose:
+
+{/* prettier-ignore-start */}
+```jsx
+<TwoCols ratio="2-3">
+
+<Card title="This card is a component, thus a block"></Card>
+
+<div>
+
+### A Markdown title
+
+With some prose after it. All the Markdown content is wrapped into `<div></div>`
+to group them as one block. Don't forget empty lines around Markdown content.
+
+Note that we can get a similar visual result by using a [_subdued_
+Card][card-subdued] component here instead.
+
+</div>
+
+</TwoCols>
+```
+{/* prettier-ignore-end */}
+
+<TwoCols ratio="2-3">
+
+<Card title="This card component is a block" />
+
+<div>
+
+#### A Markdown title
+
+With some prose after it. All the Markdown content is wrapped into `<div></div>`
+to group them as one block. Don't forget empty lines around Markdown content.
+
+Note that we can get a similar visual result by using a [_subdued_
+Card][card-subdued] component here instead.
+
+</div>
+
+</TwoCols>
+
+### Center vertically
+
+Set the `center` flag to center column contents vertically:
+
+{/* prettier-ignore-start */}
+```jsx
+<TwoCols ratio="2-3" center>
+
+Don't forget to add an empty line before the first Markdown content. 
+This is the first paragraph, which will occupy the first column.
+We will make it much longer than its sibling to see how column
+contents will align vertically.
+
+This is the second paragraph, which will occupy the second column. 
+Don't forget to add an empty line after the last Markdown content.
+
+</TwoCols>
+```
+{/* prettier-ignore-end */}
+
+<TwoCols ratio="2-3" center>
+
+Don't forget to add an empty line before the first Markdown content. This is the
+first paragraph, which will occupy the first column. We will make it much longer
+than its sibling to see how column contents will align vertically.
+
+This is the second paragraph, which will occupy the second column. Don't forget
+to add an empty line after the last Markdown content.
+
+</TwoCols>
+
+## Number of columns
+
+The name of the component tells the number of columns that will be displayed.
+
+### Two
+
+```jsx
+<TwoCols>
+  <Card title="First column" />
+  <Card title="Second column" />
+</TwoCols>
+```
+
+<TwoCols>
+  <Card title="First column" />
+  <Card title="Second column" />
+</TwoCols>
+
+### Three
+
+```jsx
+<ThreeCols>
+  <Card title="First column" />
+  <Card title="Second column" />
+  <Card title="Third column" />
+</ThreeCols>
+```
+
+<ThreeCols>
+  <Card title="First column" />
+  <Card title="Second column" />
+  <Card title="Third column" />
+</ThreeCols>
+
+### Four
+
+```jsx
+<FourCols>
+  <Card title="First column" />
+  <Card title="Second column" />
+  <Card title="Third column" />
+  <Card title="Fourth column" />
+</FourCols>
+```
+
+<FourCols>
+  <Card title="First column" />
+  <Card title="Second column" />
+  <Card title="Third column" />
+  <Card title="Fourth column" />
+</FourCols>
+
+## Two columns ratio
+
+The `<TwoCols>` has a special `ratio` property that allows to specify the ratio
+its columns to accomdate different layout needs.
+
+This ratio only applies when the maximum with is available for columns content.
+It will automatically fall back to equally sized columns on smaller screen
+sizes.
+
+Look at the examples below to pick the one that works best for your needs.
+They're sorted from shortest left column to largest.
+
+:::tip What are these numbers?
+
+Think of them as _lego blocks_: each number indicates the _size_ of its matching
+block. The sum of the numbers tells how many blocks will fit in the available
+width.
+
+Technically speaking, they're _fraction of the leftover width_, as defined by
+[the CSS grid _fr_ unit][css-grid-fr].
+
+:::
+
+### 1-5 (sixths)
+
+```jsx
+<TwoCols ratio="1-5">
+  <Card title="First column" />
+  <Card title="Second column" />
+</TwoCols>
+```
+
+<TwoCols ratio="1-5">
+  <Card title="First column" />
+  <Card title="Second column" />
+</TwoCols>
+
+### 1-4 (fifths)
+
+```jsx
+<TwoCols ratio="1-4">
+  <Card title="First column" />
+  <Card title="Second column" />
+</TwoCols>
+```
+
+<TwoCols ratio="1-4">
+  <Card title="First column" />
+  <Card title="Second column" />
+</TwoCols>
+
+### 1-3 (fourths)
+
+```jsx
+<TwoCols ratio="1-3">
+  <Card title="First column" />
+  <Card title="Second column" />
+</TwoCols>
+```
+
+<TwoCols ratio="1-3">
+  <Card title="First column" />
+  <Card title="Second column" />
+</TwoCols>
+
+### 2-3 (fifths)
+
+```jsx
+<TwoCols ratio="2-3">
+  <Card title="First column" />
+  <Card title="Second column" />
+</TwoCols>
+```
+
+<TwoCols ratio="2-3">
+  <Card title="First column" />
+  <Card title="Second column" />
+</TwoCols>
+
+## Advanced options
+
+These options help adjusting to specific contexts. Use them with care and ask
+for a developer review.
+
+### Level in the hierarchy
+
+Column components use the three levels of the [content hierarchy][] to set their
+margins and gap.
+
+:::important Use the appropriate level
+
+Quartz content hierarchy defines sizing and spacing styles for each level. Make
+sure to use the appropriate level based on your content, not aesthetics.
+
+:::
+
+#### Section (default)
+
+The _section_ level is the default. For example, use it to organize cards (e.g.
+subsections) in your content flow:
+
+{/* prettier-ignore-start */}
+```jsx
+<TwoCols>
+  <Card title="First column" />
+  <Card title="Second column" />
+</TwoCols>
+```
+{/* prettier-ignore-end */}
+
+<TwoCols>
+  <Card title="First column" />
+  <Card title="Second column" />
+</TwoCols>
+
+#### Root
+
+The _root_ level is mostly used internally by the [Icon header][] component. You
+should probably not use it directly.
+
+{/* prettier-ignore-start */}
+```jsx
+<TwoCols level="root">
+  <Card title="First column" />
+  <Card title="Second column" />
+</TwoCols>
+```
+{/* prettier-ignore-end */}
+
+<TwoCols level="root">
+  <Card title="First column" />
+  <Card title="Second column" />
+</TwoCols>
+
+#### Subsection
+
+The _subsection_ level is mostly used internally by the [Guiding principle][]
+and the [Icon header][] components. You should probably not use it directly.
+
+{/* prettier-ignore-start */}
+```jsx
+<Card title="This is a card/subsection">
+<TwoCols level="subsection" ratio="2-3" nomargin>
+
+This is the content of the **first** column. Lorem ipsum dolor sit amet. Or whatever.
+
+This is the content of the **second** column. Lorem ipsum dolor sit amet. Or whatever.
+
+</TwoCols>
+</Card>
+```
+{/* prettier-ignore-end */}
+
+<Card title="This is a card/subsection">
+<TwoCols level="subsection" ratio="2-3" nomargin>
+
+This is the content of the **first** column. Lorem ipsum dolor sit amet. Or
+whatever.
+
+This is the content of the **second** column. Lorem ipsum dolor sit amet. Or
+whatever.
+
+</TwoCols>
+</Card>
+
+### No margin
+
+Set the `nomargin` flag to remove the default vertical margins of the icon
+header:
+
+{/* prettier-ignore-start */}
+```jsx
+<IconHeader nomargin icon="magic-wand">
+
+Don't forget empty lines around Markdown content.
+
+</IconHeader>
+```
+{/* prettier-ignore-end */}
+
+### Custom classes
+
+Use the `className` property to set additional classes to the container,
+typically Tailwind layout helpers. This should be a last resort when nothing
+else works.
+
+[css-grid-fr]: https://developer.mozilla.org/en-US/docs/Web/CSS/flex_value
+[content hierarchy]: /learn/design-essentials/content-hierarchy/
+[Icon header]: /contribute/writing-for-quartz/docusaurus-components/icon-header/
+[Guiding principle]:
+  /contribute/writing-for-quartz/docusaurus-components/guiding-principle/
+[Card]: /contribute/writing-for-quartz/docusaurus-components/card/
+[card-subdued]:
+  /contribute/writing-for-quartz/docusaurus-components/card/#subdued

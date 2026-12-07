@@ -1,0 +1,247 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: Designing for Quartz
+sidebar_position: 40
+
+# Writing settings
+intent: Grow
+voice: Useful
+tone: Casual
+density: Detailed
+audience: Expert
+
+# Content overview
+summary:
+  A guide for designers contributing to Quartz, covering required skills,
+  tooling access (Figma, GitHub), environment setup, and best practices for
+  designing components and patterns.
+answersTo:
+  - What skills are required to design for Quartz?
+  - How do I request access to Figma for Quartz contributions?
+  - What are the steps to set up my design environment for Quartz?
+  - How do I verify my Figma setup for Quartz contributions?
+  - What are the best practices for designing in Quartz?
+  - How do I request a GitHub license for Quartz contributions?
+  - What tools are recommended for designing Quartz components?
+topics:
+  - Figma setup
+  - Design skills
+  - Tooling access
+  - Environment setup
+  - Best practices
+  - Design systems
+  - Tokens Studio
+---
+
+:::tip This section is for contributors
+
+If you're looking for how to **use** Quartz to build your product, please jump
+to the [Figma setup][figma-setup] page in the _Build_ section.
+
+:::
+
+:::important Schneider Electric employees and contractors only
+
+Even if we share openly how we manage design in Quartz, only SE employees and
+contractors can access and contribute to the internal SE Figma space.
+
+:::
+
+First of all, **thank you for contributing to the Quartz Open design system
+💎**!
+
+This page tells you what you need to start designing for Quartz: the [skills][]
+to learn and deepen, how to [request access][request-access] to our tooling, and
+[how to set up your environment][env-setup].
+
+Then, you should read on the other topics in this section:
+
+- the [Versioning Figma assets][versioning] page explains how to manage changes
+  during the lifecycle of your contribution;
+- learn the tools and good practices to [design][designing], [test][testing] and
+  [document][documenting] components and patterns;
+- the [naming conventions][naming-conventions] page tells you how to name assets
+  consistently with the rest of the system;
+- finally, library owners will learn how to [make a release][releasing].
+
+We suggest following them in order, but feel free to jump straight to the topic
+that matters most to your current task.
+
+## Expected skills
+
+You will need the following skills to work in the Quartz ecosystem.
+
+### Mandatory
+
+Most of your design work will be done in [Figma][], so you must master its
+[fundamental usage][figma-fundamentals], including:
+
+- [Layers][figma-layers]
+- [Styling][figma-styles]
+- [Typography][figma-typo]
+- [Prototyping][figma-proto]
+- [Libraries][figma-libs]
+
+### Recommended
+
+Advanced knowledge on [building a Design System][figma-build-ds] with Figma:
+
+- [Styles][figma-build-styles]
+- [Components][figma-build-components]
+- [Design tokens][figma-build-tokens] principles
+- [Variables][figma-build-variables]
+- [Creating libraries][figma-build-libs] and [managing them][figma-manage-libs]
+
+If you work on _prism libraries_, you may benefit from learning and using the
+[Tokens Studio][tokens-studio] Figma plugin.
+
+## Request access to our tooling
+
+### Figma license
+
+::::internal
+
+Getting your Figma license happens in two stages. First, download the [Project
+recharge agreement][se-recharge] file and ask your manager to fill it and get
+the approval from its finance controller.
+
+Once you get the signed approval back, fill in the [Developer Experience Global
+Tools Request][request-dx-tools] as follows:
+
+- What is your request related to? `Figma access request`
+- Please select the kind of request `Editor seats`
+- Please specify the type of Editor seats `Design FULL`
+- Enter the Cost Center details for the charge back `<Ask your manager>`
+- The Workspace you would join `Quartz`
+- Name of your Line of Business `<Ask your manager>`
+- How long do you need Figma FULL (Editor) License? `Long term`
+- Please enter the business justification
+  `I want to contribute to the Quartz Design System`
+- Check _I acknowledge that I consulted and got agreement from my HR or Finance
+  controller on Figma license cost to be charged back._
+- In the _Please attach the agreement of your HR or Finance controller_ section,
+  click the _Upload_ button to attach the signed recharge approval.
+
+::::
+
+### GitHub licenses
+
+You also need to request access to our GitHub spaces as explained in the
+[developer setup instructions][dev-licenses].
+
+## Set up your environment
+
+### Install the tools
+
+Although you can [use Figma directly in a browser][figma], we recommend
+[installing the desktop app][figma-apps] and the [mobile app][figma-apps] (for
+testing).
+
+### Check that everything works
+
+1. Log in with your Schneider Electric Figma account. You should see the
+   "Schneider Electric" organization.
+2. Create a new design file in your drafts
+3. Open the _Libraries_ dialog (Alt+3), then:
+   - search for "quartz open", and enable the "Core library" if it is not
+     already
+   - search for "global icons". Enable the "SE Global icons" library if it is
+     not already
+4. Create a frame on the canvas, then in the "Design" panel:
+   - in the "Fill" section, click the "Apply styles and variables" button
+   - in the "Libraries" panel of the drop-down, the "Core library" should be
+     selected
+   - search for "background" and select "main/background"
+5. In the "Assets" panel, search for "qds-button". Drag and drop an instance of
+   it in the frame, then:
+   - set the "importance" property to "emphasized"
+   - enable the "icon" property on the button
+   - open the "icon-name" instance selector: it should point to the "SE Global
+     icons" library
+   - search for "airplane" and select "paper-airplane-3d"
+6. Select the parent frame. In the "Design" panel, click the "Variable mode"
+   button:
+   - you should see two collections: "Theme" and "Platform"
+   - in "Theme", select "Dark": the background and the button colors should
+     update accordingly
+   - in "Platform", select "Desktop website": the button label font should
+     change to "Arial rounded" (it's subtle to notice).
+
+If all these steps worked...
+
+:::success
+
+You're ready to start contributing to Quartz!
+
+:::
+
+## Best practices
+
+Quartz is a **large ecosystem of complementary modules** with [shared
+ownership][shared-ownership]. With many people contributing to it, the system
+can quickly become a mess.
+
+**Consistent quality is crucial for our consumers**. They will build habits and
+expectations as they use more and more elements of the ecosystem. That's why we
+**follow the best standards and practices** from the open source world.
+
+Good practices are provided along the pages of this section. That way, you will
+learn them while studying a specific topic.
+
+:::tip We can always improve the way we work
+
+Please first experiment with our standards. If you think there are things we can
+improve, feel free to raise the topic with the Quartz core team. Once we all
+agree on the improvement, we will document and generalize it as the new
+standard.
+
+:::
+
+[figma-setup]: /build/installation/figma-setup/
+[skills]: #expected-skills
+[request-access]: #request-access-to-our-tooling
+[env-setup]: #set-up-your-environment
+[versioning]: /contribute/designing-for-quartz/versioning/
+[designing]: #/contribute/designing-for-quartz/designing/
+[testing]: #/contribute/designing-for-quartz/testing/
+[documenting]: #/contribute/designing-for-quartz/documenting/
+[releasing]: /contribute/designing-for-quartz/releasing/
+[naming-conventions]: #/contribute/designing-for-quartz/naming-conventions/
+[figma]: https://www.figma.com
+[figma-fundamentals]:
+  https://help.figma.com/hc/en-us/categories/360002051613-Get-started
+[figma-layers]:
+  https://help.figma.com/hc/en-us/sections/15330116720791-Work-with-layers
+[figma-styles]:
+  https://help.figma.com/hc/en-us/sections/4403936088215-Properties
+[figma-typo]: https://help.figma.com/hc/en-us/sections/360006606853-Typography
+[figma-proto]:
+  https://help.figma.com/hc/en-us/sections/360006534454-Prototypes-and-animations
+[figma-libs]:
+  https://help.figma.com/hc/en-us/sections/15331811041175-Use-libraries
+[figma-build-ds]:
+  https://help.figma.com/hc/en-us/sections/23536356509975-Build-design-systems
+[figma-build-styles]:
+  https://help.figma.com/hc/en-us/sections/4403928368535-Styles
+[figma-build-components]:
+  https://help.figma.com/hc/en-us/sections/4403935997847-Components
+[figma-build-tokens]:
+  https://help.figma.com/hc/en-us/articles/18490793776023-Update-1-Tokens-variables-and-styles
+[figma-build-variables]:
+  https://help.figma.com/hc/en-us/sections/14506605769879-Variables
+[figma-build-libs]:
+  https://help.figma.com/hc/en-us/sections/15331757950487-Create-and-share-libraries
+[figma-manage-libs]:
+  https://help.figma.com/hc/en-us/sections/15331818040727-Manage-your-libraries
+[tokens-studio]: https://tokens.studio/plugin
+[dev-licenses]: /contribute/developing-for-quartz/#request-access-to-our-tooling
+[figma-apps]: https://www.figma.com/fr-fr/downloads/
+[shared-ownership]: #/contribute/contributor-onboarding/quartz-governance/
+[se-recharge]:
+  https://schneiderelectric-my.sharepoint.com/:w:/g/personal/sesa121298_se_com/EdL0xPF8G_1Ev9gUjGwBNWoB7zj384W4hNoj23q1LsmHdg?e=OkX6Hq
+[request-dx-tools]:
+  https://schneider.service-now.com/supportatschneider?id=sc_cat_item&sys_id=6cfb26cd1b8cc114dd1199bd2e4bcb12

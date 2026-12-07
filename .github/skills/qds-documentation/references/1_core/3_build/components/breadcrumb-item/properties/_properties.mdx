@@ -1,0 +1,131 @@
+---
+# SPDX-FileCopyrightText: © 2025 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+---
+
+import { TwoCols } from '@site/src/Columns'
+import { Careful, Do, Dont, Example } from '@site/src/DoDont'
+import stencilDocs from '@quartzds/core/docs.json'
+import StencilApiTable from '@site/src/StencilApiTable'
+
+- Breadcrumbs follow the transversal [Control size][size-principle] principles.
+  Use the `standard` size unless you're in one of the specific contexts
+  described on that page.
+- Breadcrumbs follow the transversal [Importance][] principle through the
+  `importance` property. Use the `standard` importance for the majority of
+  breadcrumbs.
+
+## Available component properties
+
+<StencilApiTable
+  componentTag="qds-breadcrumb-item"
+  category="props"
+  data={stencilDocs}
+/>
+
+## Property details
+
+### Text
+
+The `text` property defines the breadcrumb item's displayed text.
+
+```tsx live
+<qds-breadcrumb-item text="Example"></qds-breadcrumb-item>
+```
+
+### Href
+
+This defines the URL that the inline link points to. Inline links aren't
+restricted to HTTP-based URLs — they can use any URL scheme supported by
+browsers.
+
+:::note
+
+The divider icon will only show up on breadcrumb items that are given a href.
+You shouldn't add a divider to the last item on the list. The presence of this
+property will turn the breadcrumb item from a `li` into an `a` tag.
+
+:::
+
+```tsx live
+<div class="inline-flex" style={{ gap: '10px' }}>
+  <qds-breadcrumb-item
+    text="Example"
+    href="https://www.example.com/page.html"
+  ></qds-breadcrumb-item>
+  <qds-breadcrumb-item text="Last"></qds-breadcrumb-item>
+</div>
+```
+
+## Design-only properties
+
+Also known as Figma-related properties, these parameters are necessary to make
+the designed component look like a developed one. Interactive components, for
+instance, are implemented with native states such as hover, pressed, etc. These
+have to be recreated in Figma as well.
+
+Quartz offers a set of customizable properties to tailor the component to your
+needs.
+
+## Themes and responsiveness
+
+Quartz offers different modes to customize the component’s appearance:
+
+- two collections with four modes for different **platforms**
+- two modes for **themes**.
+
+:::tip Figma tip
+
+In Figma, the mode change is done via the **Apply variable mode** icon button
+within the **Appearance** section.
+
+![](figma-tip-variable-mode.webp)
+
+:::
+
+### Platforms
+
+Quartz offers distinct desktop and mobile versions of its components for
+improved accessibility and usability. The differences include: spacing, gaps,
+padding, font sizes, trigger sizes, etc.
+
+<TwoCols>
+  
+<Example chipText='Smartphone • 320–767px' chipIcon='mobile-phone' contentClassName="qds-platform-mobile">
+
+![](platform-smartphone-1x.webp)
+
+</Example>
+
+<Example chipText='Desktop • > 1280px' chipIcon='laptop-front'>
+
+![](platform-desktop-1x.webp)
+
+</Example>
+
+</TwoCols>
+
+### Themes
+
+Quartz components are available in both Light and Dark mode for all their
+variants.
+
+<TwoCols>
+
+<Example chipText='Light' contentClassName="qds-theme-light" chipIcon='sun'>
+
+![](theme-light-1x.webp)
+
+</Example>
+
+<Example chipText='Dark' contentClassName="qds-theme-dark" chipIcon='moon'>
+
+![](theme-dark-1x.webp)
+
+</Example>
+
+</TwoCols>
+
+[importance]: /learn/design-essentials/importance/
+[size-principle]: /learn/design-essentials/controls#size/

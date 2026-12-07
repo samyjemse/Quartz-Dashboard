@@ -1,0 +1,67 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: Configure npm registry
+
+# Writing settings
+intent: Use
+voice: Useful
+tone: Neutral
+density: Concise
+audience: Beginner
+
+# Content overview
+summary:
+  Instructions for configuring npm registry access to Quartz packages, including
+  JFrog setup for internal users and public npm access for external users.
+answersTo:
+  - How do I access Quartz npm packages from inside Schneider Electric?
+  - How do I configure JFrog registry for Quartz packages?
+  - How do I access Quartz packages from outside Schneider Electric?
+  - Where can I find Quartz packages on public CDNs?
+  - What is the .npmrc configuration for Quartz?
+topics:
+  - npm registry configuration
+  - JFrog access
+  - Internal package access
+  - Public npm packages
+  - CDN availability
+---
+
+::::internal
+
+Quartz assets can only be accessed from the Schneider Electric intranet, either
+by connecting physically from a site or by using the VPN.
+
+Use the "Set Me Up" button available on the [`qds-npm-prod-global` JFrog
+artifactory][jfrog] to get detailed instructions on how to make the `@quartzds`
+scope point to the JFrog registry at
+`https://global-artifacts.se.com/artifactory/api/npm/qds-npm-prod-global/`.
+
+For example with NPM, add the following lines to the `.npmrc` file at the root
+of your user folder (for example, `C:\Users\SESA123456`):
+
+```txt
+//global-artifacts.se.com/artifactory/api/npm/qds-npm-prod-global/:_authToken=<YOUR_JFROG_TOKEN>
+@quartzds:registry=https://global-artifacts.se.com/artifactory/api/npm/qds-npm-prod-global/
+```
+
+Replace `<YOUR_JFROG_TOKEN>` with the token you generated on JFrog.
+
+::::
+
+::::external
+
+People outside Schneider Electric can use the open-source packages released on
+the public [npmjs.com](https://www.npmjs.com/).
+
+They're also available on public CDNs like [unpkg](https://unpkg.com/) and
+[jsDelivr](https://www.jsdelivr.com/).
+
+::::
+
+[jfrog]:
+  https://global-artifacts.se.com/ui/repos/tree/General/qds-npm-prod-global

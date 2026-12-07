@@ -1,0 +1,295 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: Icon header
+
+# Writing settings
+intent: Use
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Expert
+
+# Content overview
+summary:
+  Learn how to use the IconHeader component to create standardized page and
+  section headers with icons, hierarchy-aware formatting, and optional layout
+  overrides.
+answersTo:
+  - How do I use the IconHeader component?
+  - How do I add an icon to an IconHeader?
+  - Which hierarchy levels does IconHeader support?
+  - How should the Markdown heading level match the IconHeader level?
+  - How does lead paragraph styling work in a root-level IconHeader?
+  - How do I remove IconHeader margins?
+  - How do I customize IconHeader layout with extra classes?
+topics:
+  - IconHeader component
+  - Page headers
+  - Section headers
+  - Content hierarchy
+  - Lead paragraphs
+  - Margins
+  - Custom classes
+---
+
+import IconHeader from '@site/src/IconHeader'
+
+<IconHeader icon="window-full-screen">
+
+# Icon header
+
+Standardized header with icon and lead text.
+
+Mostly used for page headers, but also have options for content headers.
+
+</IconHeader>
+
+## Setup
+
+First, import the IconHeader component at the top of your Markdown content:
+
+{/* lint disable no-multiple-toplevel-headings */}
+
+```md title="myPage.mdx"
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+title: My markdown page
+---
+
+import IconHeader from '@site/src/IconHeader'
+```
+
+{/* lint enable no-multiple-toplevel-headings */}
+
+Then, add the `<IconHeader>` component in your content:
+
+{/* prettier-ignore-start */}
+```jsx
+<IconHeader...options... >
+
+Don't forget empty lines around Markdown content.
+
+</IconHeader>
+```
+{/* prettier-ignore-end */}
+
+## Icon
+
+Use the `icon` property to display a large colorful icon to the left of the
+header. Give the name of an icon from the global library:
+
+{/* prettier-ignore-start */}
+```jsx
+<IconHeader icon="magic-wand">
+
+Don't forget empty lines around Markdown content.
+
+</IconHeader>
+```
+{/* prettier-ignore-end */}
+
+## Level in the hierarchy
+
+Icon header can be used with the three levels of the [content hierarchy][].
+
+:::important Use the appropriate level
+
+Quartz content hierarchy defines sizing and spacing styles for each level. Make
+sure to use the appropriate level based on your content, not aesthetics.
+
+:::
+
+### Root (default)
+
+The _root_ level is the default option, as the primary purpose of this component
+is to display a page header:
+
+{/* prettier-ignore-start */}
+```jsx
+<IconHeader icon="magic-wand">
+
+# Page title
+
+An icon header at the _root_ level.
+
+The first paragraph uses a larger font size. 
+Icon and content are vertically centered.
+
+</IconHeader>
+```
+{/* prettier-ignore-end */}
+
+<IconHeader icon="magic-wand">
+
+{/* <!-- lint disable --> */}
+
+# Page title
+
+{/* <!-- lint enable --> */}
+
+An icon header at the _root_ level.
+
+The first paragraph uses a larger font size. Icon and content are vertically
+centered.
+
+</IconHeader>
+
+{/* <!-- lint disable --> */}
+
+### Section
+
+{/* <!-- lint enable --> */}
+
+The _section_ level can be used to add an introductory icon to a section of the
+content:
+
+{/* prettier-ignore-start */}
+```jsx
+<IconHeader icon="magic-wand" level="section">
+
+## This is the section title
+
+This is an icon header at the _section_ level.
+
+Icon and content are vertically aligned to the top.
+
+</IconHeader>
+```
+{/* prettier-ignore-end */}
+
+<IconHeader icon="magic-wand" level="section">
+
+## This is the section title
+
+This is an icon header at the _section_ level.
+
+Icon and content are vertically aligned to the top.
+
+</IconHeader>
+
+### Subsection
+
+The _subsection_ level can be used to add an introductory icon to a subsection
+of the content:
+
+{/* prettier-ignore-start */}
+```jsx
+<IconHeader icon="magic-wand" level="subsection">
+
+### This is the subsection title
+
+This is an icon header at the _subsection_ level.
+Note that the subsection level always has a _subdued_ importance.
+
+Icon and content are vertically aligned to the top.
+
+</IconHeader>
+```
+{/* prettier-ignore-end */}
+
+<IconHeader icon="magic-wand" level="subsection">
+
+### This is the subsection title
+
+This is an icon header at the _subsection_ level. Note that the subsection level
+always has a _subdued_ importance.
+
+Icon and content are vertically aligned to the top.
+
+</IconHeader>
+
+## Content
+
+An icon header can have any content, as it's pure Markdown. However, it's
+typically made up of a title, a lead paragraph, and a regular paragraph. Custom
+styles are automatically applied if you follow this structure.
+
+### Title
+
+If you use a title, make sure to match the level of the Markdown title with the
+level of the icon header:
+
+- _root_ level: use a top-level heading (ex: `# Page title`)—note that there
+  must be only one top-level heading at the top of the page.
+- _section_ level: use a level 2 heading (ex: `## Section title`)
+- _subsection_ level: use a level 3 heading (ex: `### Subsection title`)
+
+### Lead paragraph
+
+Only at the _root_ level, the first paragraph uses a larger font size to make it
+lead the page:
+
+{/* prettier-ignore-start */}
+```jsx
+<IconHeader icon="magic-wand">
+
+# Page title (root level)
+
+This paragraph is leading the page with a larger font size to introduce the page
+topic.
+
+Limit that leading paragraph to one resonably short sentence. You can add more
+details to the introduction in the following paragraphs.
+
+</IconHeader>
+```
+{/* prettier-ignore-end */}
+
+<IconHeader icon="magic-wand">
+
+{/* <!-- lint disable --> */}
+
+# Page title
+
+{/* <!-- lint enable --> */}
+
+This paragraph is leading the page with a larger font size to introduce the page
+topic.
+
+Limit that leading paragraph to one resonably short sentence. You can add more
+details to the introduction in the following paragraphs.
+
+</IconHeader>
+
+{/* <!-- lint disable --> */}
+
+### Regular content
+
+{/* <!-- lint enable --> */}
+
+In every other case, the content uses regular formatting, as demonstrated above.
+
+## Advanced options
+
+These options help adjusting to specific contexts. Use them with care and ask
+for a developer review.
+
+### No margin
+
+Set the `nomargin` flag to remove the default vertical margins of the icon
+header:
+
+{/* prettier-ignore-start */}
+```jsx
+<IconHeader nomargin icon="magic-wand">
+
+Don't forget empty lines around Markdown content.
+
+</IconHeader>
+```
+{/* prettier-ignore-end */}
+
+### Custom classes
+
+Use the `className` property to set additional classes to the container,
+typically Tailwind layout helpers. This should be a last resort when nothing
+else works.
+
+[content hierarchy]: /learn/design-essentials/content-hierarchy/

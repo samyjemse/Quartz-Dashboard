@@ -1,0 +1,136 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+intent: Discover
+
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+---
+
+import { TwoCols } from '@site/src/Columns'
+import { Careful, Do, Dont, Example } from '@site/src/DoDont'
+import StorybookComponentPreview from '@site/src/StorybookComponentPreview'
+
+> A loading spinner is a UI component used to indicate that a process or action
+> is currently underway, but the system needs time to complete it. It visually
+> informs users that the system is busy, and that they should wait until the
+> process is finished.
+
+<StorybookComponentPreview
+  component="loader"
+  story="loader"
+></StorybookComponentPreview>
+
+## General usage
+
+### When to use
+
+- When a process duration is unknown or can't be measured (e.g., fetching data
+  from an API)
+- For actions that take time and don’t provide progress feedback
+- To block user interaction during system-driven operations (e.g., saving,
+  submitting, or loading critical content)
+
+### Common mistakes
+
+<TwoCols>
+
+<div>
+
+#### Loader vs. progress bar
+
+The indeterminate progress bar and loader both indicate uncertain loading times.
+Quartz suggests using the loader in tighter spaces where the progress bar may be
+too small to be effective.
+
+</div>
+
+</TwoCols>
+
+## Anatomy
+
+Each Quartz component is built on the atomic design approach. Elements
+highlighted refer to nested components that come from Quartz Open.
+
+<figure className="qds-main-subsection qds-theme-light">
+
+![](anatomy.webp)
+
+<figcaption>Anatomy of the `qds-loader` component</figcaption>
+</figure>
+
+1. Loading spinner
+2. Status icon
+
+## Guidelines
+
+:::info Images may not match actual Quartz components
+
+The guidelines demonstrate recommended and discouraged practices concerning the
+use of a component. They shouldn’t be viewed as templates.
+
+:::
+
+### Design guidelines
+
+<div className="hidden"> {/* Remove this line to restore the guideline below */}
+
+<TwoCols>
+
+<div>
+
+#### An embedded component
+
+The loader is embedded by default in the button and icon button. When these have
+a loading state, the loader will automatically display.
+
+</div>
+
+<Example theme="light">
+
+![](neutral-an-embedded-component.webp)
+
+</Example>
+
+</TwoCols>
+
+</div> {/* Remove this line to restore the guideline above */}
+
+#### Use it in wide spaces
+
+The loader is currently recommended for large areas, when it's not directly
+integrated into the components.
+
+<TwoCols>
+
+<Example theme="light">
+
+![](neutral-use-it-in-wide-spaces-1.webp)
+
+</Example>
+
+<Example theme="light">
+
+![](neutral-use-it-in-wide-spaces-2.webp)
+
+</Example>
+
+</TwoCols>
+
+### Writing guidelines
+
+For general copy guidelines, review the page **Writing for user interface**.
+
+The loader may or may not come with text. For instances where you wish to
+communicate somethig while loading, we recommend:
+
+- Single verb in **gerund** form, such as "Loading..." "Uploading file...",
+  "Submitting form..."
+- Short phrases describing what's happening ("Saving your data...", "Uploading
+  file...")
+- An ellipsis ("...") at the end to signal a continuous, unfinished action
+- Sentence case

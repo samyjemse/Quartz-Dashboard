@@ -1,0 +1,8 @@
+response_id,product,recommendation,satisfaction
+synthetic-01,product-a,10,5
+synthetic-02,product-a,8,4
+synthetic-03,product-b,2,2
+synthetic-04,product-b,9,3
+synthetic-05,unmapped-product,6,
+synthetic-duplicate,product-a,10,5
+synthetic-duplicate,product-a,1,1

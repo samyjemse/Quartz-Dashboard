@@ -1,0 +1,198 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+intent: Use
+
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+
+# Content overview
+summary:
+  Detailed guide to chip properties, covering selectable vs closable types,
+  text, icons, size, checked state, and disabled state.
+answersTo:
+  - What properties are available for chips?
+  - What is the difference between selectable and closable chips?
+  - How do I set chip text?
+  - How do I add icons to chips?
+  - What size variations are available?
+  - How do I set a chip as checked?
+  - How do I disable a chip?
+topics:
+  - Chip properties
+  - Selectable chips
+  - Closable chips
+  - Text labels
+  - Icon configuration
+  - Size variations
+  - Checked state
+---
+
+import { TwoCols } from '@site/src/Columns'
+import { Careful, Do, Dont, Example } from '@site/src/DoDont'
+import stencilDocs from '@quartzds/core/docs.json'
+import StencilApiTable from '@site/src/StencilApiTable'
+
+## Available component properties
+
+<StencilApiTable componentTag="qds-chip" category="props" data={stencilDocs} />
+
+## Property details
+
+### Selectable vs. Closable
+
+The `qds-chip` element is an interactive element supporting two behaviors:
+
+- the **selectable** type toggles a checkmark on and off
+- the **closable** type shows a close icon on its right edge.
+
+#### Selectable
+
+Selectable chips are useful when users need to make selections from a list of
+options, and may want to change their selection before finalizing their choices.
+Chips are selectable by default.
+
+```jsx live
+<qds-chip type="selectable" text="Selectable chip"></qds-chip>
+```
+
+#### Closable
+
+Featuring a close icon, these chips enable users to remove them individually
+with a simple click, making them perfect for items that users may want to delete
+one at a time.
+
+```jsx live
+<qds-chip type="closable" text="Closable chip"></qds-chip>
+```
+
+### Text
+
+This property defines the label within the component.
+
+```tsx live
+<qds-chip text="This is a live code example"></qds-chip>
+```
+
+### Icon
+
+Use the `icon-name` property to display an icon to the left on the chip. Quartz
+will look into the `default` icon library unless you specify another library
+using the `icon-library` property.
+
+In Figma, enable the `🅵 icon` toggle to see the `icon-name` property. See the
+[Usage > Icons][] instructions for more details.
+
+{/* prettier-ignore-start */}
+
+```jsx live
+<qds-chip icon-name="draggable" icon-library="core" text="close"></qds-chip>
+```
+
+{/* prettier-ignore-end */}
+
+### Size
+
+Chips follow the transversal [control size][size-principle] principles. Use the
+`standard` size unless you're in one of the specific contexts described on that
+page.
+
+```jsx live
+<div class="qds-controls qds-related">
+  <label class="qds-controls qds-related flex flex-row">
+    <qds-label inline text="Standard size:"></qds-label>
+    <qds-chip text="Select me"></qds-chip>
+  </label>
+  <label class="qds-controls-large qds-related flex flex-row">
+    <qds-label inline size="large" text="Large size:"></qds-label>
+    <qds-chip size="large" text="Select me"></qds-chip>
+  </label>
+  <label class="qds-controls-small qds-related flex flex-row">
+    <qds-label inline size="small" text="Small size:"></qds-label>
+    <qds-chip size="small" text="Select me"></qds-chip>
+  </label>
+</div>
+```
+
+### Checked
+
+Use the `checked` attribute to display the chip in a selected state.
+
+```jsx live
+<qds-chip checked text="checked chip"></qds-chip>
+```
+
+### Disabled
+
+Use the `disabled` attribute to disable the chip. Clicks will be suppressed
+until the disabled state is removed.
+
+```jsx live
+<qds-chip disabled text="Disabled"></qds-chip>
+```
+
+## Themes and responsiveness
+
+Quartz offers different modes to customize the component’s appearance:
+
+- two collections with four modes for different **platforms**
+- two modes for **themes**.
+
+:::tip Figma tip
+
+In Figma, the mode change is done via the Apply variable mode icon button within
+the Appearance section in the right-hand panel:
+
+![](figma-tip-variable-mode.webp)
+
+:::
+
+### Platforms
+
+Quartz offers distinct desktop and mobile versions of its components for
+improved accessibility and usability. The differences include: spacing, gaps,
+padding, font sizes, trigger sizes, etc.
+
+<TwoCols>
+  
+<Example chipText='Smartphone • 320–767px' chipIcon='mobile-phone' contentClassName="qds-platform-mobile" theme="light">
+
+![](https://placehold.co/322x200/webp?text=Smartphone%0Acode%20example)
+
+</Example>
+
+<Example chipText='Desktop • > 1280px' chipIcon='laptop-front' theme="light">
+
+![](https://placehold.co/322x200/webp?text=Desktop%0Acode%20example)
+
+</Example>
+
+</TwoCols>
+
+### Themes
+
+Quartz components are available in both Light and Dark mode for all their
+variants.
+
+<TwoCols>
+
+<Example chipText='Light'  chipIcon='sun' theme="light">
+
+![](https://placehold.co/322x200/webp?text=Light%20theme%0Acode%20example)
+
+</Example>
+
+<Example chipText='Dark'  chipIcon='moon' theme="dark">
+
+![](https://placehold.co/322x200/black/gray/webp?text=Dark%20theme%0Acode%20example)
+
+</Example>
+
+</TwoCols>
+
+[size-principle]: /learn/design-essentials/controls#size/
+[Usage > Icons]: /build/usage/icons/#icon-properties-in-components/

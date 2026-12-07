@@ -1,0 +1,304 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+intent: Discover
+
+voice: Useful
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+
+# Content overview
+summary:
+  Overview of the action item component, covering usage guidelines, anatomy,
+  design and writing guidelines with examples and best practices.
+answersTo:
+  - What is an action item component?
+  - When should I use an action item?
+  - What is the difference between action item and list item?
+  - What is the difference between action item and menu item?
+  - What is the anatomy of an action item?
+  - What are the design guidelines for action items?
+  - What are the writing guidelines for action item labels?
+topics:
+  - Action item definition
+  - When to use action items
+  - Action item vs list item
+  - Action item vs menu item
+  - Component anatomy
+  - Design guidelines
+  - Writing guidelines
+---
+
+import { TwoCols } from '@site/src/Columns'
+import { Careful, Do, Dont, Example } from '@site/src/DoDont'
+import StorybookComponentPreview from '@site/src/StorybookComponentPreview'
+import { QdsInlineLink } from '@quartzds/core-react'
+import useBaseUrl from '@docusaurus/useBaseUrl'
+
+> The action item is a single, selectable option within a menu. It's meant to
+> trigger actions.
+
+<StorybookComponentPreview
+  component="actionitem"
+  story="action-item"
+></StorybookComponentPreview>
+
+## General usage
+
+### When to use
+
+To add an item to an interactive list, so the user can perform an action.
+
+### Common mistakes
+
+<TwoCols>
+
+<div>
+
+#### Action item vs. list item
+
+If the item is supposed to display status content, choose a list item. If the
+item represents an action users might want to take, such as Edit or Delete,
+choose the action item.
+
+</div>
+
+<div>
+
+#### Action item vs. menu item
+
+If the item opens another menu, then use the menu item. If the action is related
+to a specific UI element and doesn’t involve navigation, then go with the action
+item.
+
+</div>
+
+<div>
+
+#### Action item vs. button
+
+An action item is a call to action, just like a button. However, it must be
+integrated into a list. It cannot be used as a standalone element.
+
+</div>
+
+</TwoCols>
+
+## Anatomy
+
+Each Quartz component is built on the atomic design approach. Elements
+highlighted refer to nested components that come from Quartz Open.
+
+<figure className="qds-main-subsection qds-theme-light">
+
+![](anatomy.webp)
+
+<figcaption>Anatomy of the `qds-action-item` component</figcaption>
+</figure>
+
+1. Container
+2. Icon (optional)
+3. Label
+4. Action icon (optional)
+5. Focus ring
+
+## Guidelines
+
+:::info Images may not match actual Quartz components
+
+The guidelines demonstrate recommended and discouraged practices concerning the
+use of a component. They shouldn’t be viewed as templates.
+
+:::
+
+### Design guidelines
+
+#### Maintain consistent sizing
+
+Keep your action items the same size. This ensures visual harmony and provides a
+consistent reading experience.
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-maintain-consistent-sizing.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-maintain-consistent-sizing.webp)
+
+</Do>
+
+</TwoCols>
+
+<div>
+
+#### Use appropriate icons
+
+Clear, familiar iconography is important to help represent the purpose and
+result of the action. Avoid abstract, gimmicky icons to minimize the risk of
+confusion.
+
+</div>
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-use-appropriate-icons.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-use-appropriate-icons.webp)
+
+</Do>
+
+</TwoCols>
+
+<TwoCols>
+
+<div>
+
+#### Truncate with tooltips
+
+Your labels should be short (one to three words max). If the label does exceed a
+certain length, apply truncation with an ellipsis (“...”). A tooltip will
+display the full text on hover, in focus states, and for the long press on
+mobile.
+
+:::info
+
+The tooltip has set default behavior. It should be placed according to the
+component's position.
+
+:::
+
+</div>
+
+<Example theme="light">
+
+![](neutral-truncate-with-tooltips.webp)
+
+</Example>
+
+</TwoCols>
+
+<div>
+
+#### Use in dropdown menu only
+
+Action items shouldn't function as standalone components.
+
+</div>
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-use-in-dropdown-menu-only.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-use-in-dropdown-menu-only.webp)
+
+</Do>
+
+</TwoCols>
+
+### Writing guidelines
+
+For general copy guidelines, review the page Writing for user interface.
+
+#### Keep it short
+
+Single words or simple phrases should be enough to describe an action. Avoid
+full sentences or long, compound phrases.
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-keep-it-short.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-keep-it-short.webp)
+
+</Do>
+
+</TwoCols>
+
+#### Keep it simple
+
+Your labels should be clear, concise and easy to understand. Go for plain
+language (like “get” instead of “obtain”). Avoid jargon, acronyms, idioms or
+phrasal verbs.
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-keep-it-simple.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-keep-it-simple.webp)
+
+</Do>
+
+</TwoCols>
+
+<TwoCols>
+
+<div>
+
+#### Use verbs
+
+All the actions in a dropdown menu should be grammatically consistent. For
+action items, use plain verbs such as “Edit,” “Delete,” “Export,” “Download.”
+
+</div>
+
+<Dont theme="light">
+
+![](dont-use-verbs.webp)
+
+</Dont>
+
+</TwoCols>
+
+#### Use sentence case
+
+To maintain consistency, accessibility and readability, we recommend writing all
+action item labels in sentence case (“Buy now”) rather than title case (“Buy
+Now”).
+
+<TwoCols>
+
+<Dont theme="light">
+
+![](dont-use-sentence-case.webp)
+
+</Dont>
+
+<Do theme="light">
+
+![](do-use-sentence-case.webp)
+
+</Do>
+
+</TwoCols>

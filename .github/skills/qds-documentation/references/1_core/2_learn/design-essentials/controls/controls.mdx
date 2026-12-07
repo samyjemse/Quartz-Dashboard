@@ -1,0 +1,200 @@
+---
+# SPDX-FileCopyrightText: © 2026 Schneider Electric
+#
+# SPDX-License-Identifier: LicenseRef-Proprietary
+
+# Page settings
+title: Controls
+sidebar_position: 150
+toc_max_heading_level: 2
+
+# Writing settings
+intent: Learn
+voice: Authoritative
+tone: Neutral
+density: Detailed
+audience: Mixed audience
+
+# Content overview
+summary:
+  Defines controls as interactive UI elements with common states and patterns,
+  covering size variations (small, standard, large), importance levels, spacing,
+  and layout considerations.
+answersTo:
+  - What are controls in the Quartz design system?
+  - What are the three main sizes for controls?
+  - When should I use small size controls?
+  - When should I use large size controls?
+  - How do controls follow the importance principle?
+  - How are controls spaced in code?
+  - What utility classes are available for control spacing?
+topics:
+  - Control definition
+  - Control sizes
+  - Standard size
+  - Small size
+  - Large size
+  - Control importance
+  - Control spacing
+---
+
+import IconHeader from '@site/src/IconHeader'
+import { TwoCols, ThreeCols } from '@site/src/Columns'
+import Card from '@site/src/Card'
+import { Do, Dont } from '@site/src/DoDont'
+
+<IconHeader icon="finger-pointing-up-arc">
+
+# Controls
+
+Common states and interaction patterns for elements that react to user actions.
+
+_Controls_ are UI elements that users can interact with. They vary widely in
+shape and purpose, but they share the common characteristics described below.
+
+</IconHeader>
+
+## Size
+
+Quartz defines three main sizes for controls: _small_, _standard_, and _large_.
+These sizes are used consistently across the design system. Controls of the same
+size display well together.
+
+<Dont
+  instructions="Mix sizes between controls"
+  contentClassName="qds-controls !flex-row flex-wrap"
+>
+  <qds-label inline text="Standard"></qds-label>
+  <qds-switch inline></qds-switch>
+  <qds-input size="large" value="Large"></qds-input>
+  <qds-button size="small" text="Small"></qds-button>
+</Dont>
+<Do
+  instructions="Use the same size between controls"
+  contentClassName="qds-controls !items-start"
+>
+  <div className="qds-controls qds-related flex-row flex-wrap">
+    <qds-label size="small" inline text="Small"></qds-label>
+    <qds-switch size="small" inline checked></qds-switch>
+    <qds-input size="small" value="Small"></qds-input>
+    <qds-button size="small" text="Small"></qds-button>
+  </div>
+  <div className="qds-controls qds-related flex-row flex-wrap">
+    <qds-label inline text="Standard"></qds-label>
+    <qds-switch inline checked></qds-switch>
+    <qds-input value="Standard"></qds-input>
+    <qds-button text="Standard"></qds-button>
+  </div>
+  <div className="qds-controls qds-related flex-row flex-wrap">
+    <qds-label size="large" inline text="Large"></qds-label>
+    <qds-switch size="large" inline checked></qds-switch>
+    <qds-input size="large" value="Large"></qds-input>
+    <qds-button size="large" text="Large"></qds-button>
+  </div>
+</Do>
+
+:::careful Do not use sizes to accommodate user preferences
+
+Quartz natively supports scaling the UI globally to accommodate user
+preferences. See the [Scaling UI][scalable-ui] page for more details.
+
+:::
+
+### Standard size
+
+Most controls on the screen use the _standard_ size. This is the reference size
+that **must be used by default**.
+
+<div className="qds-main-subsection qds-controls qds-related flex-row flex-wrap">
+  <qds-button text="A standard button"></qds-button>
+  <qds-switch
+    inline
+    text-unchecked="Disabled"
+    text-checked="Enabled"
+  ></qds-switch>
+  <qds-input type="text" value="A text input"></qds-input>
+  <qds-checkbox inline text="A checkbox" checked></qds-checkbox>
+</div>
+
+### Small size
+
+Use the _small_ size only in the following contexts:
+
+- Inside tables
+- In application toolbars
+- In application property panels
+- Additional cases will be documented here
+
+### Large size
+
+Use the _large_ size only in the following contexts:
+
+- In hero sections of websites
+- In buttons within dialogs
+- Additional cases will be documented here
+
+## Importance
+
+Some controls follow the [importance transversal principle][importance] when it
+is relevant:
+
+<figure>
+  <div className="qds-main-subsection qds-controls qds-related flex-row flex-wrap">
+    <qds-button importance="subdued" text="Subdued"></qds-button>
+    <qds-button text="Standard"></qds-button>
+    <qds-button importance="emphasized" text="Emphasized"></qds-button>
+  </div>
+  <figcaption>
+    The button control follows the transversal "importance" principle.
+  </figcaption>
+</figure>
+
+## Spacing
+
+Controls are spaced according to their size, independently of their context of
+use. This ensures visually balanced spacing.
+
+### In Figma
+
+:::soon
+
+We're upgrading our Figma libraries to use the latest features of variables.
+Stay tuned for updates!
+
+:::
+
+### In code
+
+Quartz provides utility classes for spacing controls:
+
+- `qds-controls` for standard-size controls
+- `qds-controls-small` for small-size controls
+- `qds-controls-large` for large-size controls
+
+By default, they apply a flex column layout with the _unrelated_ amount of
+spacing. You can use the optional [Tailwind utilities][tailwind] to adapt the
+layout to your needs.
+
+Combine them with the `qds-related` and `qds-unrelated` classes to define the
+[spacing][] of the controls:
+
+```jsx live
+<div class="qds-controls w-full flex-row justify-between">
+  <qds-button importance="subdued" text="Options..."></qds-button>
+  <div class="qds-controls qds-related flex-row">
+    <qds-button importance="emphasized" text="Confirm"></qds-button>
+    <qds-button text="Cancel"></qds-button>
+  </div>
+</div>
+```
+
+## Layout
+
+Control layout depends heavily on context. See the [Design patterns][] section
+for examples and layout templates.
+
+[importance]: ../importance
+[spacing]: ../spacing
+[scalable-ui]: /learn/system-foundations/multi-platform
+[tailwind]: /build/installation/web-platform-setup#install-tailwind
+[Design patterns]: #/build/design-patterns/
