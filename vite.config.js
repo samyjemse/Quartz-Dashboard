@@ -13,6 +13,7 @@ const require = createRequire(import.meta.url)
 const iconPath = (packageName, folder) => resolve(dirname(require.resolve(`${packageName}/package.json`)), folder)
 
 export default defineConfig({
+  base: process.env.DASHBOARD_BASE_PATH ?? '/',
   resolve: {
     alias: {
       '@se-core-icons': iconPath('@quartzds/se-icons-core', coreIconsFolder),

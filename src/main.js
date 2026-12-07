@@ -27,7 +27,10 @@ import { buildJfrogMetrics, buildJfrogSnapshot } from './jfrog/download-metrics.
 import { decodeCsv, parseScorecardCsv, parseScorecardWorkbook } from './scorecard/import.js'
 import { initStoryViews, setScorecardReport, showStoryView, storyViewsMarkup } from './story/views.js'
 import { initNavigation, navigationMarkup, resolveNavigation } from './navigation.js'
+import { installStaticApi } from './static-api.js'
 import './styles.css'
+
+if (import.meta.env.VITE_STATIC_API === 'true') installStaticApi(import.meta.env.BASE_URL)
 
 defineCustomElementQdsAccordion()
 defineCustomElementQdsAccordionItem()
