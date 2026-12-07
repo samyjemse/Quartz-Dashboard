@@ -24,8 +24,9 @@ import {
 import { demoDownloadRecords } from './demo-data.js'
 import { initTableSorting } from './components/table-sorting.js'
 import { buildJfrogMetrics, buildJfrogSnapshot } from './jfrog/download-metrics.js'
+import { pickLatestScorecard } from './scorecard/history.js'
 import { decodeCsv, parseScorecardCsv, parseScorecardWorkbook } from './scorecard/import.js'
-import { initStoryViews, setScorecardReport, showStoryView, storyViewsMarkup } from './story/views.js'
+import { getScorecardReport, initStoryViews, setScorecardReport, showStoryView, storyViewsMarkup } from './story/views.js'
 import { initNavigation, navigationMarkup, resolveNavigation } from './navigation.js'
 import { installStaticApi } from './static-api.js'
 import './styles.css'
@@ -2013,9 +2014,12 @@ document.querySelector('#scorecard-file').addEventListener('change', async (even
 
   try {
     const isCsv = file.type === 'text/csv' || /\.csv$/i.test(file.name)
-    const report = isCsv
-      ? parseScorecardCsv(decodeCsv(await file.arrayBuffer()))
-      : await parseScorecardWorkbook(await file.arrayBuffer())
+    const report = {
+      ...(isCsv
+        ? parseScorecardCsv(decodeCsv(await file.arrayBuffer()))
+        : await parseScorecardWorkbook(await file.arrayBuffer())),
+      importedAt: new Date().toISOString(),
+    }
     renderScorecard(report)
     setScorecardReport(report)
     status.dataset.state = 'success'
@@ -2032,6 +2036,19 @@ renderPackages(6)
 void loadJfrogDownloads()
 void refreshSourceStatuses()
 initStoryViews()
+void (async () => {
+  let published = null
+  try {
+    const response = await fetch('/api/scorecard', { cache: 'no-store' })
+    if (response.ok) published = await response.json()
+  } catch {
+    // No published survey: keep the one imported in this browser.
+  }
+  const report = pickLatestScorecard(getScorecardReport(), published)
+  if (!report) return
+  if (report !== getScorecardReport()) setScorecardReport(report)
+  renderScorecard(report)
+})()
 initNavigation(app, (selector) => {
   if (selector.startsWith('#view-')) {
     showPanel(null)
