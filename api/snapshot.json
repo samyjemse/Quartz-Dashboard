@@ -1,1 +1,71 @@
-{"generatedAt":"2026-12-07T10:30:33.461Z","results":[{"request":"/api/sources","status":200},{"request":"/api/github/releases","status":200},{"request":"/api/github/project","status":502},{"request":"/api/github/adoption","status":200},{"request":"/api/github/failures?months=3","status":200},{"request":"/api/github/actions?months=3","status":200},{"request":"/api/github/actions?months=6","status":200},{"request":"/api/github/actions?months=12","status":200},{"request":"/api/github/actions?months=12&branch=main","status":200},{"request":"/api/jfrog/downloads","status":502},{"request":"/api/jira/service-management","status":502},{"request":"/api/figma/components","status":200},{"request":"/api/figma/library-usage","status":200},{"request":"/api/ga4/content?months=3","status":502},{"request":"/api/ga4/content?months=6","status":502},{"request":"/api/ga4/content?months=12","status":502},{"request":"/api/ga4/trend?months=3","status":502},{"request":"/api/ga4/trend?months=6","status":502},{"request":"/api/ga4/trend?months=12","status":502},{"request":"/api/ga4/visitors?months=3","status":502},{"request":"/api/ga4/visitors?months=6","status":502},{"request":"/api/ga4/visitors?months=12","status":502}]}
+{
+  "generatedAt": "2026-12-07T13:43:48.773Z",
+  "endpoints": {
+    "/api/sources": {
+      "capturedAt": "2026-12-07T13:43:48.773Z"
+    },
+    "/api/github/releases": {
+      "capturedAt": "2026-12-07T13:43:48.773Z"
+    },
+    "/api/github/project": {
+      "capturedAt": "2026-12-07T13:43:48.773Z"
+    },
+    "/api/github/adoption": {
+      "capturedAt": "2026-12-07T13:43:48.773Z"
+    },
+    "/api/github/failures?months=3": {
+      "capturedAt": "2026-12-07T13:43:48.773Z"
+    },
+    "/api/github/actions?months=3": {
+      "capturedAt": "2026-12-07T13:43:48.773Z"
+    },
+    "/api/github/actions?months=6": {
+      "capturedAt": "2026-12-07T13:43:48.773Z"
+    },
+    "/api/github/actions?months=12": {
+      "capturedAt": "2026-12-07T13:43:48.773Z"
+    },
+    "/api/github/actions?months=12&branch=main": {
+      "capturedAt": "2026-12-07T13:43:48.773Z"
+    },
+    "/api/jfrog/downloads": {
+      "capturedAt": "2026-12-07T13:43:48.773Z"
+    },
+    "/api/jira/service-management": {
+      "capturedAt": "2026-12-07T13:43:48.773Z"
+    },
+    "/api/figma/components": {
+      "capturedAt": "2026-12-07T13:43:48.773Z"
+    },
+    "/api/figma/library-usage": {
+      "capturedAt": "2026-12-07T13:43:48.773Z"
+    },
+    "/api/ga4/content?months=3": {
+      "capturedAt": "2026-12-07T13:43:48.773Z"
+    },
+    "/api/ga4/content?months=6": {
+      "capturedAt": "2026-12-07T13:43:48.773Z"
+    },
+    "/api/ga4/content?months=12": {
+      "capturedAt": "2026-12-07T13:43:48.773Z"
+    },
+    "/api/ga4/trend?months=3": {
+      "capturedAt": "2026-12-07T13:43:48.773Z"
+    },
+    "/api/ga4/trend?months=6": {
+      "capturedAt": "2026-12-07T13:43:48.773Z"
+    },
+    "/api/ga4/trend?months=12": {
+      "capturedAt": "2026-12-07T13:43:48.773Z"
+    },
+    "/api/ga4/visitors?months=3": {
+      "capturedAt": "2026-12-07T13:43:48.773Z"
+    },
+    "/api/ga4/visitors?months=6": {
+      "capturedAt": "2026-12-07T13:43:48.773Z"
+    },
+    "/api/ga4/visitors?months=12": {
+      "capturedAt": "2026-12-07T13:43:48.773Z"
+    }
+  }
+}
