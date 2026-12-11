@@ -1,71 +1,71 @@
 {
-  "generatedAt": "2026-12-10T20:37:49.494Z",
+  "generatedAt": "2026-12-11T08:24:53.733Z",
   "endpoints": {
     "/api/sources": {
-      "capturedAt": "2026-12-10T20:37:49.494Z"
+      "capturedAt": "2026-12-11T08:24:53.733Z"
     },
     "/api/github/releases": {
-      "capturedAt": "2026-12-10T20:37:49.494Z"
+      "capturedAt": "2026-12-11T08:24:53.733Z"
     },
     "/api/github/project": {
-      "capturedAt": "2026-12-10T20:37:49.494Z"
+      "capturedAt": "2026-12-11T08:24:53.733Z"
     },
     "/api/github/adoption": {
-      "capturedAt": "2026-12-10T20:37:49.494Z"
+      "capturedAt": "2026-12-11T08:24:53.733Z"
     },
     "/api/github/failures?months=3": {
-      "capturedAt": "2026-12-10T20:37:49.494Z"
+      "capturedAt": "2026-12-11T08:24:53.733Z"
     },
     "/api/github/actions?months=3": {
-      "capturedAt": "2026-12-10T20:37:49.494Z"
+      "capturedAt": "2026-12-11T08:24:53.733Z"
     },
     "/api/github/actions?months=6": {
-      "capturedAt": "2026-12-10T20:37:49.494Z"
+      "capturedAt": "2026-12-11T08:24:53.733Z"
     },
     "/api/github/actions?months=12": {
-      "capturedAt": "2026-12-10T20:37:49.494Z"
+      "capturedAt": "2026-12-11T08:24:53.733Z"
     },
     "/api/github/actions?months=12&branch=main": {
-      "capturedAt": "2026-12-10T20:37:49.494Z"
+      "capturedAt": "2026-12-11T08:24:53.733Z"
     },
     "/api/jfrog/downloads": {
-      "capturedAt": "2026-12-10T08:24:19.413Z"
+      "capturedAt": "2026-12-11T08:24:53.733Z"
     },
     "/api/jira/service-management": {
-      "capturedAt": "2026-12-10T08:24:19.413Z"
+      "capturedAt": "2026-12-11T08:24:53.733Z"
     },
     "/api/figma/components": {
-      "capturedAt": "2026-12-10T20:37:49.494Z"
+      "capturedAt": "2026-12-11T08:24:53.733Z"
     },
     "/api/figma/library-usage": {
-      "capturedAt": "2026-12-10T20:37:49.494Z"
+      "capturedAt": "2026-12-11T08:24:53.733Z"
     },
     "/api/ga4/content?months=3": {
-      "capturedAt": "2026-12-10T08:24:19.413Z"
+      "capturedAt": "2026-12-11T08:24:53.733Z"
     },
     "/api/ga4/content?months=6": {
-      "capturedAt": "2026-12-10T08:24:19.413Z"
+      "capturedAt": "2026-12-11T08:24:53.733Z"
     },
     "/api/ga4/content?months=12": {
-      "capturedAt": "2026-12-10T08:24:19.413Z"
+      "capturedAt": "2026-12-11T08:24:53.733Z"
     },
     "/api/ga4/trend?months=3": {
-      "capturedAt": "2026-12-10T08:24:19.413Z"
+      "capturedAt": "2026-12-11T08:24:53.733Z"
     },
     "/api/ga4/trend?months=6": {
-      "capturedAt": "2026-12-10T08:24:19.413Z"
+      "capturedAt": "2026-12-11T08:24:53.733Z"
     },
     "/api/ga4/trend?months=12": {
-      "capturedAt": "2026-12-10T08:24:19.413Z"
+      "capturedAt": "2026-12-11T08:24:53.733Z"
     },
     "/api/ga4/visitors?months=3": {
-      "capturedAt": "2026-12-10T08:24:19.413Z"
+      "capturedAt": "2026-12-11T08:24:53.733Z"
     },
     "/api/ga4/visitors?months=6": {
-      "capturedAt": "2026-12-10T08:24:19.413Z"
+      "capturedAt": "2026-12-11T08:24:53.733Z"
     },
     "/api/ga4/visitors?months=12": {
-      "capturedAt": "2026-12-10T08:24:19.413Z"
+      "capturedAt": "2026-12-11T08:24:53.733Z"
     }
   }
 }
