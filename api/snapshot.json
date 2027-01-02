@@ -1,32 +1,32 @@
 {
-  "generatedAt": "2027-01-01T13:26:29.858Z",
+  "generatedAt": "2027-01-02T11:58:19.466Z",
   "endpoints": {
     "/api/sources": {
-      "capturedAt": "2027-01-01T13:26:29.858Z"
+      "capturedAt": "2027-01-02T11:58:19.466Z"
     },
     "/api/github/releases": {
-      "capturedAt": "2027-01-01T13:26:29.858Z"
+      "capturedAt": "2027-01-02T11:58:19.466Z"
     },
     "/api/github/project": {
-      "capturedAt": "2027-01-01T13:26:29.858Z"
+      "capturedAt": "2027-01-02T11:58:19.466Z"
     },
     "/api/github/adoption": {
-      "capturedAt": "2027-01-01T13:26:29.858Z"
+      "capturedAt": "2027-01-02T11:58:19.466Z"
     },
     "/api/github/failures?months=3": {
-      "capturedAt": "2027-01-01T13:26:29.858Z"
+      "capturedAt": "2027-01-02T11:58:19.466Z"
     },
     "/api/github/actions?months=3": {
-      "capturedAt": "2027-01-01T13:26:29.858Z"
+      "capturedAt": "2027-01-02T11:58:19.466Z"
     },
     "/api/github/actions?months=6": {
-      "capturedAt": "2027-01-01T13:26:29.858Z"
+      "capturedAt": "2027-01-02T11:58:19.466Z"
     },
     "/api/github/actions?months=12": {
-      "capturedAt": "2027-01-01T13:26:29.858Z"
+      "capturedAt": "2027-01-02T11:58:19.466Z"
     },
     "/api/github/actions?months=12&branch=main": {
-      "capturedAt": "2027-01-01T13:26:29.858Z"
+      "capturedAt": "2027-01-02T11:58:19.466Z"
     },
     "/api/jfrog/downloads": {
       "capturedAt": "2026-12-30T08:03:09.144Z"
@@ -35,10 +35,10 @@
       "capturedAt": "2026-12-30T08:03:09.144Z"
     },
     "/api/figma/components": {
-      "capturedAt": "2027-01-01T13:26:29.858Z"
+      "capturedAt": "2027-01-02T11:58:19.466Z"
     },
     "/api/figma/library-usage": {
-      "capturedAt": "2027-01-01T13:26:29.858Z"
+      "capturedAt": "2027-01-02T11:58:19.466Z"
     },
     "/api/ga4/content?months=3": {
       "capturedAt": "2026-12-30T08:03:09.144Z"
